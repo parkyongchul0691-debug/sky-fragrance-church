@@ -1227,7 +1227,130 @@ var SF_DEFAULT_VIEW = 'mobile';
   .card-fill.cf-row > div { min-width: 0; }
   .cf-quote { margin: 7px 0 0; padding: 7px 9px; border-radius: 8px; background: var(--surface); border-left: 3px solid var(--accent); font-size: 10.8px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
   .cf-quote span { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; color: var(--brand); }
+
+  /* ===== 회원 로그인 · 회원가입 (Firebase 인증) ===== */
+  .auth-area { display: inline-flex; align-items: center; gap: 6px; }
+  .util-bar .auth-area { margin-left: 10px; }
+  .auth-area [hidden] { display: none !important; }
+  .auth-btn {
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--brand); font-size: 12px; font-weight: 700;
+    line-height: 1.4; white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .auth-btn:hover { background: var(--brand-soft); border-color: var(--brand-soft); }
+  .auth-btn.auth-signup { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .auth-btn.auth-signup:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  .auth-member {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px 4px 5px;
+    border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep);
+    font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 190px;
+  }
+  .auth-member > span[data-auth-name] { overflow: hidden; text-overflow: ellipsis; }
+  .auth-avatar {
+    width: 21px; height: 21px; border-radius: 50%; flex: 0 0 auto;
+    background: var(--brand); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; line-height: 1;
+  }
+  .auth-out { border-color: transparent; background: transparent; color: var(--ink-muted); }
+  .auth-mobile { display: none; }
+  html[data-view="mobile"] .auth-desktop { display: none !important; }
+  html[data-view="mobile"] .auth-mobile { display: inline-flex; }
+  html[data-view="pc"] .auth-mobile, html.force-pc .auth-mobile { display: none !important; }
+  html[data-view="mobile"] .nav-mobile .auth-mobile {
+    position: sticky; left: 0; z-index: 3;
+    background: var(--surface); padding-right: 8px; margin-right: 2px;
+    box-shadow: 7px 0 7px -7px rgba(20, 30, 24, 0.35);
+  }
+  @media (max-width: 819px) {
+    html[data-view="auto"] .auth-desktop { display: none !important; }
+    html[data-view="auto"] .nav-mobile .auth-mobile {
+      display: inline-flex; position: sticky; left: 0; z-index: 3;
+      background: var(--surface); padding-right: 8px; margin-right: 2px;
+      box-shadow: 7px 0 7px -7px rgba(20, 30, 24, 0.35);
+    }
+  }
+  html[data-view="mobile"] .nav-mobile .auth-btn,
+  html[data-view="mobile"] .nav-mobile .auth-member { font-size: 12.5px; padding: 6px 11px; }
+  html[data-view="mobile"] .nav-mobile .auth-member { padding-left: 5px; }
+
+  /* 로그인·회원가입 모달 */
+  .auth-box { max-width: 430px; }
+  .auth-body { display: flex; flex-direction: column; }
+  .auth-google {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 14px; font-weight: 700; color: var(--ink);
+  }
+  .auth-google:hover { background: var(--surface-soft); }
+  .auth-google svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .auth-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0 12px; color: var(--ink-faint); font-size: 11.5px; font-weight: 600;
+  }
+  .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .auth-intro { margin: 0 0 2px; font-size: 13px; color: var(--ink-muted); line-height: 1.6; word-break: keep-all; }
+  .auth-label { display: block; margin: 10px 0 5px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+  .auth-hint { font-weight: 500; color: var(--ink-faint); font-size: 11.5px; }
+  .auth-input {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 14px; font-family: inherit;
+  }
+  .auth-input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(45, 82, 64, 0.12); }
+  .auth-submit {
+    width: 100%; margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+    background: var(--brand); color: #fff; font-size: 14.5px; font-weight: 800;
+  }
+  .auth-submit:hover { background: var(--brand-deep); }
+  .auth-submit:disabled, .auth-google:disabled { opacity: .55; cursor: default; }
+  .auth-msg { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: #b4402f; word-break: keep-all; }
+  .auth-msg.ok { color: var(--brand); }
+  .auth-links { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; flex-wrap: wrap; }
+  .auth-link {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-muted);
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .auth-link:hover { color: var(--brand); }
+  .auth-sep { color: var(--line); }
+  .auth-note {
+    margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
+    background: var(--accent-soft); color: #7a5327; font-size: 12px; line-height: 1.55;
+    word-break: keep-all;
+  }
+  .auth-profile { display: flex; align-items: center; gap: 12px; padding: 2px 0 6px; }
+  .auth-profile .auth-avatar { width: 44px; height: 44px; font-size: 18px; }
+  .auth-profile-name { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .auth-profile-mail { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; word-break: break-all; }
+  .auth-meta {
+    margin: 14px 0 0; padding: 11px 12px; border-radius: 10px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-muted);
+  }
+  .auth-meta div + div { margin-top: 5px; }
+  .auth-meta b { color: var(--ink); font-weight: 700; }
+  .auth-row { display: flex; gap: 8px; margin-top: 14px; }
+  .auth-row .auth-submit { margin-top: 0; }
+  .auth-ghost-btn {
+    flex: 0 0 auto; padding: 11px 16px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-muted); font-size: 13.5px; font-weight: 700;
+  }
+  .auth-ghost-btn:hover { background: var(--surface-soft); }
+  #auth-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px);
+    z-index: 90; max-width: min(92vw, 420px);
+    padding: 11px 16px; border-radius: 12px;
+    background: rgba(24, 38, 30, 0.94); color: #fff;
+    font-size: 13px; font-weight: 600; line-height: 1.5; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  #auth-toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
+<!-- Firebase SDK (회원 인증) -->
+<script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
 </head>
 <body>
 
@@ -1238,6 +1361,12 @@ var SF_DEFAULT_VIEW = 'mobile';
       <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
       <button class="view-btn" data-view-btn="pc" onclick="setView('pc')" aria-pressed="false">💻 PC버전</button>
       <button class="view-btn" data-view-btn="mobile" onclick="setView('mobile')" aria-pressed="false">📱 모바일버전</button>
+    </div>
+    <div class="auth-area auth-desktop" data-auth-area>
+      <button class="auth-btn auth-login" type="button" onclick="sfOpenAuth('login')">로그인</button>
+      <button class="auth-btn auth-signup" type="button" onclick="sfOpenAuth('signup')">회원가입</button>
+      <button class="auth-member" type="button" onclick="sfOpenAuth('info')" hidden><span class="auth-avatar" data-auth-initial>·</span><span data-auth-name>성도</span>님</button>
+      <button class="auth-btn auth-out" type="button" onclick="sfLogout()" hidden>로그아웃</button>
     </div>
   </div>
   <div class="header-inner">
@@ -1263,6 +1392,12 @@ var SF_DEFAULT_VIEW = 'mobile';
     <button class="header-cta" onclick="goTab('visit')">새가족·기도요청</button>
   </div>
   <nav class="nav-mobile" aria-label="모바일 메뉴">
+    <div class="auth-area auth-mobile" data-auth-area>
+      <button class="auth-btn auth-login" type="button" onclick="sfOpenAuth('login')">로그인</button>
+      <button class="auth-btn auth-signup" type="button" onclick="sfOpenAuth('signup')">회원가입</button>
+      <button class="auth-member" type="button" onclick="sfOpenAuth('info')" hidden><span class="auth-avatar" data-auth-initial>·</span><span data-auth-name>성도</span>님</button>
+      <button class="auth-btn auth-out" type="button" onclick="sfLogout()" hidden>로그아웃</button>
+    </div>
     <button class="nav-btn active" data-tab="home" onclick="goTab('home')">홈으로</button>
     <button class="nav-btn" data-tab="about" onclick="goTab('about')">교회소개</button>
     <button class="nav-btn" data-tab="word" onclick="goTab('word')">생명의말씀</button>
@@ -2094,6 +2229,122 @@ var SF_DEFAULT_VIEW = 'mobile';
   <div id="lightbox-cap" class="lightbox-cap"></div>
 </div>
 
+<!-- 회원 로그인 -->
+<div id="auth-login" class="modal-backdrop auth-modal" onclick="if(event.target===this) sfCloseAuth()" role="dialog" aria-modal="true" aria-labelledby="auth-login-title">
+  <div class="modal-box auth-box">
+    <div class="modal-head">
+      <h3 id="auth-login-title">로그인</h3>
+      <button class="modal-close" type="button" onclick="sfCloseAuth()" aria-label="닫기">✕</button>
+    </div>
+    <div class="auth-body">
+      <button class="auth-google" type="button" onclick="sfGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.9 6.1C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.3-4 7.2-9.9 7.2-17.5z"/><path fill="#FBBC05" d="M10.4 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.9 2.3-8.5 2.3-6.3 0-11.7-3.9-13.6-9.4l-7.9 6.1C6.4 42.6 14.6 48 24 48z"/></svg> Google로 계속하기</button>
+      <div class="auth-divider"><span>또는 이메일로</span></div>
+      <form id="login-form" onsubmit="return sfLogin(event)">
+        <label class="auth-label" for="login-email">이메일</label>
+        <input class="auth-input" id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" required>
+        <label class="auth-label" for="login-pw">비밀번호</label>
+        <input class="auth-input" id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+        <div class="auth-msg" id="login-msg" role="status" aria-live="polite"></div>
+        <button class="auth-submit" type="submit">로그인</button>
+      </form>
+      <div class="auth-links">
+        <button class="auth-link" type="button" onclick="sfOpenAuth('reset')">비밀번호를 잊으셨나요?</button>
+        <span class="auth-sep">|</span>
+        <button class="auth-link" type="button" onclick="sfOpenAuth('signup')">회원가입</button>
+      </div>
+      <p class="auth-note auth-env" hidden>지금은 앱 안의 미리보기라 로그인 서버에 연결할 수 없습니다. <b>schfch.kr</b> 홈페이지에서 회원가입·로그인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 회원가입 -->
+<div id="auth-signup" class="modal-backdrop auth-modal" onclick="if(event.target===this) sfCloseAuth()" role="dialog" aria-modal="true" aria-labelledby="auth-signup-title">
+  <div class="modal-box auth-box">
+    <div class="modal-head">
+      <h3 id="auth-signup-title">회원가입</h3>
+      <button class="modal-close" type="button" onclick="sfCloseAuth()" aria-label="닫기">✕</button>
+    </div>
+    <div class="auth-body">
+      <button class="auth-google" type="button" onclick="sfGoogle()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.9 6.1C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.3-4 7.2-9.9 7.2-17.5z"/><path fill="#FBBC05" d="M10.4 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.9 2.3-8.5 2.3-6.3 0-11.7-3.9-13.6-9.4l-7.9 6.1C6.4 42.6 14.6 48 24 48z"/></svg> Google로 시작하기</button>
+      <div class="auth-divider"><span>또는 이메일로</span></div>
+      <form id="signup-form" onsubmit="return sfSignup(event)">
+        <label class="auth-label" for="su-name">성함 <span class="auth-hint">(필수)</span></label>
+        <input class="auth-input" id="su-name" name="name" type="text" autocomplete="name" maxlength="30" placeholder="예: 박용철" required>
+        <label class="auth-label" for="su-email">이메일 <span class="auth-hint">(필수)</span></label>
+        <input class="auth-input" id="su-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" required>
+        <label class="auth-label" for="su-pw">비밀번호 <span class="auth-hint">(6자 이상)</span></label>
+        <input class="auth-input" id="su-pw" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="6자 이상" required>
+        <label class="auth-label" for="su-pw2">비밀번호 확인</label>
+        <input class="auth-input" id="su-pw2" name="password2" type="password" autocomplete="new-password" minlength="6" placeholder="한 번 더 입력" required>
+        <div class="auth-msg" id="signup-msg" role="status" aria-live="polite"></div>
+        <button class="auth-submit" type="submit">가입하기</button>
+      </form>
+      <div class="auth-links">
+        <span class="auth-hint">이미 계정이 있으신가요?</span>
+        <button class="auth-link" type="button" onclick="sfOpenAuth('login')">로그인</button>
+      </div>
+      <p class="auth-note auth-env" hidden>지금은 앱 안의 미리보기라 로그인 서버에 연결할 수 없습니다. <b>schfch.kr</b> 홈페이지에서 회원가입·로그인해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 비밀번호 재설정 -->
+<div id="auth-reset" class="modal-backdrop auth-modal" onclick="if(event.target===this) sfCloseAuth()" role="dialog" aria-modal="true" aria-labelledby="auth-reset-title">
+  <div class="modal-box auth-box">
+    <div class="modal-head">
+      <h3 id="auth-reset-title">비밀번호 재설정</h3>
+      <button class="modal-close" type="button" onclick="sfCloseAuth()" aria-label="닫기">✕</button>
+    </div>
+    <div class="auth-body">
+      <p class="auth-intro">가입하신 이메일을 입력하시면, 새 비밀번호를 정할 수 있는 링크를 메일로 보내 드립니다.</p>
+      <form id="reset-form" onsubmit="return sfReset(event)">
+        <label class="auth-label" for="reset-email">이메일</label>
+        <input class="auth-input" id="reset-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" required>
+        <div class="auth-msg" id="reset-msg" role="status" aria-live="polite"></div>
+        <button class="auth-submit" type="submit">재설정 메일 보내기</button>
+      </form>
+      <div class="auth-links">
+        <button class="auth-link" type="button" onclick="sfOpenAuth('login')">로그인으로 돌아가기</button>
+      </div>
+      <p class="auth-note auth-env" hidden>지금은 앱 안의 미리보기라 로그인 서버에 연결할 수 없습니다. <b>schfch.kr</b> 홈페이지에서 이용해 주세요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 내 정보 -->
+<div id="auth-info" class="modal-backdrop auth-modal" onclick="if(event.target===this) sfCloseAuth()" role="dialog" aria-modal="true" aria-labelledby="auth-info-title">
+  <div class="modal-box auth-box">
+    <div class="modal-head">
+      <h3 id="auth-info-title">내 정보</h3>
+      <button class="modal-close" type="button" onclick="sfCloseAuth()" aria-label="닫기">✕</button>
+    </div>
+    <div class="auth-body">
+      <div class="auth-profile">
+        <span class="auth-avatar" id="info-avatar">·</span>
+        <div>
+          <div class="auth-profile-name" id="info-name-view">성도</div>
+          <div class="auth-profile-mail" id="info-mail"></div>
+        </div>
+      </div>
+      <form id="info-form" onsubmit="return sfSaveInfo(event)">
+        <label class="auth-label" for="info-name">성함</label>
+        <input class="auth-input" id="info-name" type="text" autocomplete="name" maxlength="30" placeholder="성함">
+        <div class="auth-msg" id="info-msg" role="status" aria-live="polite"></div>
+        <div class="auth-row">
+          <button class="auth-submit" type="submit">저장</button>
+          <button class="auth-ghost-btn" type="button" onclick="sfLogout()">로그아웃</button>
+        </div>
+      </form>
+      <div class="auth-meta">
+        <div>가입일 <b id="info-joined">-</b></div>
+        <div>로그인 방법 <b id="info-provider">-</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="auth-toast" role="status" aria-live="polite"></div>
+
 <script>
 const SLIDES = [
   {
@@ -2431,6 +2682,288 @@ function setView(v) {
     paint(r[0] || 0, r[1] || 0, r[2] || 0);
   }).catch(function () {});
 })();
+
+/* ===== 회원 인증 (Firebase Authentication) — 이메일 · Google ===== */
+var SF_FB_CONFIG = {
+  apiKey: "AIzaSyB9BpZSKVRu1MM_HezraxyemIAxZHwIxWQ",
+  authDomain: "sky-fragrance-church.firebaseapp.com",
+  projectId: "sky-fragrance-church",
+  storageBucket: "sky-fragrance-church.firebasestorage.app",
+  messagingSenderId: "411442227808",
+  appId: "1:411442227808:web:fead417e2d634b11b67105"
+};
+var sfAuth = null;
+var sfSdkState = 'loading';
+
+function sfErrText(err) {
+  var c = (err && err.code) || '';
+  var map = {
+    'auth/email-already-in-use': '이미 가입된 이메일입니다. 로그인하거나 비밀번호를 재설정해 주세요.',
+    'auth/invalid-email': '이메일 형식이 올바르지 않습니다.',
+    'auth/missing-email': '이메일을 입력해 주세요.',
+    'auth/weak-password': '비밀번호는 6자 이상으로 정해 주세요.',
+    'auth/wrong-password': '비밀번호가 올바르지 않습니다.',
+    'auth/invalid-credential': '이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/invalid-login-credentials': '이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/user-not-found': '등록된 계정이 없습니다. 회원가입을 해 주세요.',
+    'auth/user-disabled': '이용이 중지된 계정입니다. 교회 사무실로 문의해 주세요.',
+    'auth/too-many-requests': '시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+    'auth/network-request-failed': '네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+    'auth/popup-closed-by-user': '로그인 창이 닫혀 로그인이 취소되었습니다.',
+    'auth/popup-blocked': '팝업이 차단되어 다른 방식으로 연결합니다.',
+    'auth/operation-not-supported-in-this-environment': '이 브라우저에서는 팝업 로그인이 어려워 다른 방식으로 연결합니다.',
+    'auth/unauthorized-domain': '이 주소는 로그인 허용 도메인에 등록되어 있지 않습니다.',
+    'auth/operation-not-allowed': '이 로그인 방법이 아직 사용 설정되지 않았습니다.',
+    'auth/account-exists-with-different-credential': '같은 이메일이 다른 방법으로 이미 가입되어 있습니다. 기존 방법으로 로그인해 주세요.',
+    'auth/requires-recent-login': '보안을 위해 다시 로그인한 뒤 시도해 주세요.',
+    'auth/internal-error': '일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+    'auth/cancelled-popup-request': ''
+  };
+  if (Object.prototype.hasOwnProperty.call(map, c)) return map[c];
+  return '오류가 발생했습니다' + (c ? ' (' + c + ')' : '') + '. 잠시 후 다시 시도해 주세요.';
+}
+
+function sfMsg(el, text, ok) {
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'auth-msg' + (ok ? ' ok' : '');
+}
+
+function sfToast(text) {
+  var t = document.getElementById('auth-toast');
+  if (!t) return;
+  t.textContent = text || '';
+  t.classList.add('show');
+  clearTimeout(sfToast._t);
+  sfToast._t = setTimeout(function () { t.classList.remove('show'); }, 3400);
+}
+
+function sfOpenAuth(which) {
+  sfCloseAuth();
+  var map = { login: 'auth-login', signup: 'auth-signup', reset: 'auth-reset', info: 'auth-info' };
+  var id = map[which] || 'auth-login';
+  if (id === 'auth-info' && !(sfAuth && sfAuth.currentUser)) id = 'auth-login';
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.querySelectorAll('.auth-msg').forEach(function (m) { sfMsg(m, ''); });
+  if (id === 'auth-info') sfFillInfo();
+  el.classList.add('open');
+  var input = el.querySelector('input:not([readonly])');
+  if (input) setTimeout(function () { try { input.focus(); } catch (e) {} }, 140);
+}
+
+function sfCloseAuth() {
+  document.querySelectorAll('.auth-modal.open').forEach(function (el) { el.classList.remove('open'); });
+}
+
+function sfBusy(id, on) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.querySelectorAll('.auth-submit, .auth-google').forEach(function (b) {
+    b.disabled = !!on;
+    if (b.classList.contains('auth-submit')) b.textContent = on ? '처리 중…' : (id === 'signup' ? '가입하기' : id === 'reset' ? '재설정 메일 보내기' : '로그인');
+  });
+}
+
+function sfRequireSdk(target) {
+  if (sfSdkState === 'ready' && sfAuth) return true;
+  if (sfSdkState === 'loading') {
+    sfMsg(target, '로그인 서버에 연결하는 중입니다. 잠시 후 다시 시도해 주세요.');
+  } else {
+    sfMsg(target, '지금은 로그인 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주시고, 앱 안의 미리보기라면 홈페이지(schfch.kr)에서 이용해 주세요.');
+  }
+  return false;
+}
+
+function sfRenderUser(user) {
+  document.querySelectorAll('[data-auth-area]').forEach(function (area) {
+    var name = user ? (user.displayName || (user.email || '').split('@')[0] || '성도') : '';
+    area.querySelectorAll('.auth-login, .auth-signup').forEach(function (b) { b.hidden = !!user; });
+    area.querySelectorAll('.auth-member, .auth-out').forEach(function (b) { b.hidden = !user; });
+    if (user) {
+      area.querySelectorAll('[data-auth-name]').forEach(function (n) { n.textContent = name; });
+      area.querySelectorAll('[data-auth-initial]').forEach(function (n) {
+        n.textContent = String(name).trim().charAt(0) || '·';
+      });
+    }
+  });
+  var info = document.getElementById('auth-info');
+  if (!user && info && info.classList.contains('open')) sfCloseAuth();
+}
+
+function sfSignup(e) {
+  if (e) e.preventDefault();
+  var name = (document.getElementById('su-name').value || '').trim();
+  var email = (document.getElementById('su-email').value || '').trim();
+  var pw = document.getElementById('su-pw').value || '';
+  var pw2 = document.getElementById('su-pw2').value || '';
+  var msg = document.getElementById('signup-msg');
+  if (!name) { sfMsg(msg, '성함을 입력해 주세요.'); return false; }
+  if (!email) { sfMsg(msg, '이메일을 입력해 주세요.'); return false; }
+  if (pw.length < 6) { sfMsg(msg, '비밀번호는 6자 이상으로 정해 주세요.'); return false; }
+  if (pw !== pw2) { sfMsg(msg, '비밀번호 확인이 일치하지 않습니다.'); return false; }
+  if (!sfRequireSdk(msg)) return false;
+  sfBusy('signup', true);
+  sfMsg(msg, '');
+  sfAuth.createUserWithEmailAndPassword(email, pw).then(function (cred) {
+    return cred.user.updateProfile({ displayName: name }).then(function () { return cred.user; });
+  }).then(function () {
+    sfBusy('signup', false);
+    document.getElementById('signup-form').reset();
+    sfCloseAuth();
+    sfToast(name + '님, 회원가입을 환영합니다!');
+  }).catch(function (err) {
+    sfBusy('signup', false);
+    sfMsg(msg, sfErrText(err));
+  });
+  return false;
+}
+
+function sfLogin(e) {
+  if (e) e.preventDefault();
+  var email = (document.getElementById('login-email').value || '').trim();
+  var pw = document.getElementById('login-pw').value || '';
+  var msg = document.getElementById('login-msg');
+  if (!email) { sfMsg(msg, '이메일을 입력해 주세요.'); return false; }
+  if (!pw) { sfMsg(msg, '비밀번호를 입력해 주세요.'); return false; }
+  if (!sfRequireSdk(msg)) return false;
+  sfBusy('login', true);
+  sfMsg(msg, '');
+  sfAuth.signInWithEmailAndPassword(email, pw).then(function (cred) {
+    sfBusy('login', false);
+    document.getElementById('login-form').reset();
+    sfCloseAuth();
+    sfToast((cred.user.displayName || '성도') + '님, 환영합니다!');
+  }).catch(function (err) {
+    sfBusy('login', false);
+    sfMsg(msg, sfErrText(err));
+  });
+  return false;
+}
+
+function sfReset(e) {
+  if (e) e.preventDefault();
+  var email = (document.getElementById('reset-email').value || '').trim();
+  var msg = document.getElementById('reset-msg');
+  if (!email) { sfMsg(msg, '이메일을 입력해 주세요.'); return false; }
+  if (!sfRequireSdk(msg)) return false;
+  sfBusy('reset', true);
+  sfMsg(msg, '');
+  var opts = { url: 'https://schfch.kr/', handleCodeInApp: false };
+  sfAuth.sendPasswordResetEmail(email, opts).then(function () {
+    sfBusy('reset', false);
+    sfMsg(msg, '재설정 메일을 보냈습니다. 받은편지함(스팸함 포함)을 확인해 주세요.', true);
+  }).catch(function (err) {
+    sfBusy('reset', false);
+    if (err && err.code === 'auth/user-not-found') {
+      sfMsg(msg, '이 이메일로 가입된 계정이 없습니다. 회원가입을 해 주세요.');
+    } else {
+      sfMsg(msg, sfErrText(err));
+    }
+  });
+  return false;
+}
+
+function sfGoogle() {
+  var open = document.querySelector('.auth-modal.open');
+  var msg = open ? open.querySelector('.auth-msg') : document.getElementById('login-msg');
+  if (!sfRequireSdk(msg)) return;
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  sfBusy(open ? open.id : 'login', true);
+  sfAuth.signInWithPopup(provider).then(function (res) {
+    document.querySelectorAll('.auth-modal').forEach(function (el) { sfBusy(el.id, false); });
+    sfCloseAuth();
+    sfToast((res.user.displayName || '성도') + '님, 환영합니다!');
+  }).catch(function (err) {
+    var c = err && err.code;
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/cancelled-popup-request') {
+      sfAuth.signInWithRedirect(provider).catch(function (e2) {
+        document.querySelectorAll('.auth-modal').forEach(function (el) { sfBusy(el.id, false); });
+        sfMsg(msg, sfErrText(e2));
+      });
+      return;
+    }
+    document.querySelectorAll('.auth-modal').forEach(function (el) { sfBusy(el.id, false); });
+    if (c === 'auth/popup-closed-by-user') return;
+    sfMsg(msg, sfErrText(err));
+  });
+}
+
+function sfFillInfo() {
+  var u = sfAuth && sfAuth.currentUser;
+  if (!u) return;
+  var name = u.displayName || (u.email || '').split('@')[0] || '성도';
+  document.getElementById('info-name-view').textContent = name;
+  document.getElementById('info-mail').textContent = u.email || '';
+  document.getElementById('info-avatar').textContent = String(name).trim().charAt(0) || '·';
+  document.getElementById('info-name').value = u.displayName || '';
+  var created = u.metadata && u.metadata.creationTime ? new Date(u.metadata.creationTime) : null;
+  document.getElementById('info-joined').textContent = created
+    ? created.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }) : '-';
+  var prov = (u.providerData && u.providerData[0] && u.providerData[0].providerId) || '';
+  document.getElementById('info-provider').textContent =
+    prov === 'google.com' ? 'Google 계정' : (prov === 'password' ? '이메일 · 비밀번호' : (prov || '이메일 · 비밀번호'));
+  sfMsg(document.getElementById('info-msg'), '');
+}
+
+function sfSaveInfo(e) {
+  if (e) e.preventDefault();
+  var u = sfAuth && sfAuth.currentUser;
+  if (!u) return false;
+  var name = (document.getElementById('info-name').value || '').trim();
+  var msg = document.getElementById('info-msg');
+  if (!name) { sfMsg(msg, '성함을 입력해 주세요.'); return false; }
+  u.updateProfile({ displayName: name }).then(function () {
+    sfRenderUser(sfAuth.currentUser);
+    sfFillInfo();
+    sfMsg(msg, '저장되었습니다.', true);
+  }).catch(function (err) { sfMsg(msg, sfErrText(err)); });
+  return false;
+}
+
+function sfLogout() {
+  if (!sfAuth) { sfRenderUser(null); return; }
+  sfAuth.signOut().then(function () {
+    sfCloseAuth();
+    sfToast('로그아웃되었습니다.');
+  }).catch(function (err) { sfToast(sfErrText(err)); });
+}
+
+function sfInitAuth() {
+  if (!window.firebase || !firebase.initializeApp || !firebase.auth) {
+    sfSdkState = 'failed';
+    document.querySelectorAll('.auth-env').forEach(function (n) { n.hidden = false; });
+    return;
+  }
+  try {
+    if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(SF_FB_CONFIG);
+    sfAuth = firebase.auth();
+    sfAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
+    sfAuth.onAuthStateChanged(function (user) { sfRenderUser(user); });
+    sfAuth.getRedirectResult().then(function (res) {
+      if (res && res.user) {
+        sfCloseAuth();
+        sfToast((res.user.displayName || '성도') + '님, 환영합니다!');
+      }
+    }).catch(function (err) {
+      if (err && err.code && err.code !== 'auth/no-auth-event') {
+        sfMsg(document.getElementById('login-msg'), sfErrText(err));
+      }
+    });
+    sfSdkState = 'ready';
+  } catch (e) {
+    sfSdkState = 'failed';
+    document.querySelectorAll('.auth-env').forEach(function (n) { n.hidden = false; });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', sfInitAuth);
+} else {
+  sfInitAuth();
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sfCloseAuth(); });
 
 syncViewButtons();
 window.addEventListener('load', function () {

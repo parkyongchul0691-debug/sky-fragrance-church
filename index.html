@@ -2808,6 +2808,7 @@ function sfSignup(e) {
     return cred.user.updateProfile({ displayName: name }).then(function () { return cred.user; });
   }).then(function () {
     sfBusy('signup', false);
+    sfRenderUser(sfAuth.currentUser);
     document.getElementById('signup-form').reset();
     sfCloseAuth();
     sfToast(name + '님, 회원가입을 환영합니다!');
@@ -2963,6 +2964,14 @@ if (document.readyState === 'loading') {
   sfInitAuth();
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sfCloseAuth(); });
+
+/* 미리보기(외부 네트워크 차단) 환경에서 SDK 응답이 없을 때도 안내가 뜨도록 */
+setTimeout(function () {
+  if (sfSdkState === 'loading') {
+    sfSdkState = 'failed';
+    document.querySelectorAll('.auth-env').forEach(function (n) { n.hidden = false; });
+  }
+}, 9000);
 
 syncViewButtons();
 window.addEventListener('load', function () {

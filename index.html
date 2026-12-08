@@ -1066,6 +1066,132 @@ var SF_DEFAULT_VIEW = 'auto';
     overflow: hidden; background: var(--surface-soft);
   }
   .pdf-frame iframe { display: block; width: 100%; height: 520px; border: 0; }
+
+  /* ===== 컴팩트 레이아웃 — 첫 화면 밀도 개선 (2026-12-08) ===== */
+  .util-bar { padding: 3px 14px 0; }
+  .header-inner { padding: 7px 14px; gap: 10px; }
+  .brand { gap: 9px; }
+  .brand-mark, .brand-mark img { height: 36px; }
+  .brand-name { font-size: 25px; }
+  .brand-sub { font-size: 11px; }
+  .nav-btn { padding: 6px 10px; font-size: 13px; }
+  .nav-mobile { padding: 5px 12px 7px; }
+  .header-cta { padding: 6px 11px; font-size: 12px; }
+
+  .hero-inner { padding: 16px 16px 18px; }
+  html[data-view="mobile"] .hero-inner,
+  html[data-view="pc"] .hero-inner,
+  html.force-pc .hero-inner { padding: 16px 16px 18px; }
+  .hero-badge { padding: 3px 9px; margin-bottom: 7px; font-size: 10.5px; }
+  .hero-title { font-size: clamp(18px, 3.2vw, 25px); margin: 0 0 5px; line-height: 1.3; }
+  .hero-desc { font-size: 12.5px; margin: 0 auto 9px; max-width: 660px; }
+  .hero-pills { gap: 5px; }
+  .hero-pill { padding: 5px 11px; font-size: 11.5px; gap: 4px; }
+  .hero-dots { margin-top: 8px; gap: 5px; }
+  .hero-dot { width: 6px; height: 6px; }
+  .hero-dot.active { width: 16px; }
+
+  .container { padding: 9px 12px calc(20px + env(safe-area-inset-bottom)); }
+  html[data-view="mobile"] .container { padding: 9px 10px calc(76px + env(safe-area-inset-bottom)); }
+
+  .camp-spot { grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 8px 11px; margin-bottom: 9px; border-radius: 12px; }
+  @media (max-width: 460px) { .camp-spot { grid-template-columns: 56px minmax(0, 1fr); gap: 9px; padding: 8px 10px; } }
+  .camp-spot-badge { margin-bottom: 3px; padding: 2px 7px; font-size: 9px; }
+  .camp-spot-title { font-size: 13.5px; margin-bottom: 2px; line-height: 1.3; }
+  .camp-spot-title small { display: inline; margin: 0 0 0 5px; font-size: 11px; }
+  .camp-spot-meta { font-size: 10.5px; margin-bottom: 4px; line-height: 1.35; }
+  .camp-spot-meta br { display: none; }
+  .camp-spot-verse { display: none; }
+  .camp-spot .camp-btn { padding: 4px 9px; font-size: 11px; }
+
+  .bento-grid { gap: 10px; }
+  .card { padding: 12px; border-radius: 13px; }
+  .card-head { padding-bottom: 6px; margin-bottom: 7px; }
+  .card-title { font-size: 14px; }
+  .new-badge { width: 15px; height: 15px; font-size: 9px; }
+  .card-more { font-size: 11px; }
+
+  .sermon-lead { padding: 7px; gap: 9px; margin-bottom: 7px; border-radius: 10px; }
+  .sermon-thumb { width: 62px; height: 42px; font-size: 9px; border-radius: 7px; }
+  .sermon-lead-title { font-size: 12.5px; margin-bottom: 1px; }
+  .sermon-lead-meta { font-size: 10.5px; }
+  .post-list { gap: 4px; }
+  .post-item { font-size: 12px; padding: 1px 0; }
+  .post-date { font-size: 10.5px; }
+
+  .word-call { margin-top: 8px; padding: 7px 10px; border-radius: 10px; gap: 8px; }
+  .word-call .wc-ico { font-size: 15px; }
+  .word-call strong { font-size: 12px; }
+  .word-call small { display: none; }
+  .word-call .wc-go { font-size: 11px; }
+
+  .yt-sec { margin-top: 9px; padding-top: 8px; }
+  .yt-sec-head { margin-bottom: 6px; }
+  .yt-brand { font-size: 11.5px; }
+  .yt-ico { width: 22px; height: 16px; }
+  .yt-channel { font-size: 10.5px; padding: 2px 7px; }
+  .yt-lead { border-radius: 10px; }
+  .yt-lead-cap { padding: 16px 9px 6px; }
+  .yt-lead-cap b { font-size: 11.5px; }
+  .yt-lead-cap small { font-size: 9.5px; }
+  .yt-play { width: 40px; height: 40px; }
+  .yt-play::before { border-left-width: 12px; border-top-width: 7px; border-bottom-width: 7px; }
+  .yt-list { gap: 3px; margin-top: 6px; }
+  .yt-thumb { width: 82px; border-radius: 6px; }
+  .yt-item { padding: 2px; gap: 7px; }
+  .yt-item-txt b { font-size: 11.5px; }
+  .yt-item-txt small { font-size: 9.5px; }
+  .yt-side .yt-item { padding: 5px; }
+  .yt-side .yt-thumb { width: 108px; }
+  .yt-more { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 7px; padding: 5px 9px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--line); font-size: 11px; font-weight: 800; color: var(--brand); }
+  .yt-more:hover { background: var(--brand-soft); }
+
+  .share-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px; }
+  .share-photo { border-radius: 8px; }
+  .share-photo.wide { grid-column: auto; aspect-ratio: 4 / 5; }
+  .share-photo span { padding: 9px 5px 3px; font-size: 9px; }
+  .share-more { display: flex; align-items: center; justify-content: center; border-style: dashed; }
+  .share-more span { position: static; padding: 0; background: none; color: var(--brand); font-size: 10.5px; line-height: 1.35; }
+  .share-links { gap: 4px; }
+  .share-links button { padding: 3px 7px; font-size: 10.5px; }
+  .sub-links { font-size: 11.5px; gap: 3px 8px; padding-top: 7px; }
+  .sub-links button { padding: 1px 0; }
+
+  .journey-cards { gap: 6px; margin-bottom: 8px; }
+  .journey-card { padding: 7px 6px; min-height: 76px; font-size: 10.5px; border-radius: 9px; }
+  .quick-grid { gap: 6px; }
+  .quick-btn { padding: 6px 8px; font-size: 11.5px; gap: 5px; border-radius: 8px; }
+  .bulletin-banner { padding: 9px 12px; border-radius: 10px; }
+  .bulletin-banner strong { font-size: 12.5px; }
+  .bulletin-banner span { font-size: 11px; }
+  .bulletin-go { font-size: 11.5px; }
+  .thu-thumb { width: 64px; height: 52px; }
+
+  .worship-strip { margin-top: 10px; padding: 10px 12px; gap: 8px; border-radius: 12px; }
+  .worship-times { gap: 6px; }
+  .w-box { padding: 7px; border-radius: 8px; }
+  .w-box strong { font-size: 11px; }
+  .w-box span { font-size: 12px; }
+  .offering-box { padding: 9px 11px; border-radius: 10px; }
+  .offering-box small { font-size: 10.5px; }
+  .offering-box strong { font-size: 12.5px; }
+  .copy-btn { padding: 5px 9px; font-size: 11px; }
+
+  .page-card { padding: 14px; }
+  .page-title { font-size: 18px; }
+  .page-sub { margin: 0 0 10px; font-size: 12.5px; }
+  .info-grid { gap: 10px; }
+  .info-box { padding: 11px 13px; }
+  .info-box h4 { font-size: 13.5px; }
+  .info-box p, .info-box li { font-size: 12.5px; }
+  .contact-bar { padding: 10px 12px; font-size: 11.5px; }
+
+  footer { padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); font-size: 11.5px; }
+  .footer-inner { gap: 6px; }
+  .footer-affil { padding-bottom: 7px; font-size: 12.5px; }
+  .footer-affil img, .footer-affil .affil-mark { height: 24px; }
+  .footer-view { margin-top: 8px; padding-top: 8px; }
+  .footer-visits { margin-top: 8px; padding-top: 8px; }
 </style>
 </head>
 <body>
@@ -1184,20 +1310,7 @@ var SF_DEFAULT_VIEW = 'auto';
             <span class="yt-play" aria-hidden="true"></span>
             <span class="yt-lead-cap"><b>2022년 1월 9일 순천하늘향기교회 주일예배</b><small>2022.01.13 업로드</small></span>
           </a>
-          <ul class="yt-list">
-            <li><a class="yt-item" href="https://www.youtube.com/watch?v=fnwXKjkg9G4" target="_blank" rel="noopener" onclick="return openVideo(event, 'fnwXKjkg9G4', '순천하늘향기교회 1월 2일 주일예배')">
-              <span class="yt-thumb"><img src="https://i.ytimg.com/vi/fnwXKjkg9G4/hqdefault.jpg" alt="순천하늘향기교회 1월 2일 주일예배 영상 썸네일" loading="lazy" decoding="async" width="160" height="90"></span>
-              <span class="yt-item-txt"><b>순천하늘향기교회 1월 2일 주일예배</b><small>2022.01.02</small></span>
-            </a></li>
-            <li><a class="yt-item" href="https://www.youtube.com/watch?v=I5tDv9wqcyw" target="_blank" rel="noopener" onclick="return openVideo(event, 'I5tDv9wqcyw', '순천하늘향기교회 11월 21일 주일예배')">
-              <span class="yt-thumb"><img src="https://i.ytimg.com/vi/I5tDv9wqcyw/hqdefault.jpg" alt="순천하늘향기교회 11월 21일 주일예배 영상 썸네일" loading="lazy" decoding="async" width="160" height="90"></span>
-              <span class="yt-item-txt"><b>순천하늘향기교회 11월 21일 주일예배</b><small>2021.11.21</small></span>
-            </a></li>
-            <li><a class="yt-item" href="https://www.youtube.com/watch?v=Sq8m_DlJM3k" target="_blank" rel="noopener" onclick="return openVideo(event, 'Sq8m_DlJM3k', '순천하늘향기교회 10월 31일 주일예배')">
-              <span class="yt-thumb"><img src="https://i.ytimg.com/vi/Sq8m_DlJM3k/hqdefault.jpg" alt="순천하늘향기교회 10월 31일 주일예배 영상 썸네일" loading="lazy" decoding="async" width="160" height="90"></span>
-              <span class="yt-item-txt"><b>순천하늘향기교회 10월 31일 주일예배</b><small>2021.10.31</small></span>
-            </a></li>
-          </ul>
+          <button class="yt-more" type="button" onclick="goTab('word')">최근 설교 영상 3편 더 보기 <span aria-hidden="true">›</span></button>
         </div>
         <a class="word-call" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">
           <span class="wc-ico" aria-hidden="true">📖</span>
@@ -1265,6 +1378,7 @@ var SF_DEFAULT_VIEW = 'auto';
             <img src="images/thumb/camp-2027-program.jpg" alt="캠프 프로그램 시간표 · 참가비와 신청 안내" loading="lazy" decoding="async">
             <span>캠프 프로그램</span>
           </button>
+          <button type="button" class="share-photo share-more" onclick="goTab('nextgen')"><span>사진 더 보기 ›</span></button>
         </div>
         <div class="share-links">
           <button type="button" onclick="goCamp()">겨울캠프</button>

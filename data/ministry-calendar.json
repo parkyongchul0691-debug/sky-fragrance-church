@@ -1,0 +1,80 @@
+{
+ "ok": true,
+ "calendar": "순천하늘향기교회 목회일정",
+ "calendarId": "9ff416c82779492bf50700081da7dce7813c9351668c2d3529ed6fef96018df3@group.calendar.google.com",
+ "updated": "2026-12-08 16:21",
+ "events": [
+  {
+   "id": "h1pil4ff8fp2b1vimetra7t0gg@google.com",
+   "title": "총회교육훈련부 세미나",
+   "start": "2026-12-08",
+   "end": "2026-12-09",
+   "allDay": true,
+   "location": "대전",
+   "description": "총회 교육훈련부 세미나"
+  },
+  {
+   "id": "c8tckfvh9r7gnj5k4a0jdn1kls@google.com",
+   "title": "목요열린예배 · 임우현 목사",
+   "start": "2026-12-10T19:30:00+09:00",
+   "end": "2026-12-10T21:00:00+09:00",
+   "allDay": false,
+   "location": "순천어깨동무학교",
+   "description": "목요열린예배 · 임우현 목사"
+  },
+  {
+   "id": "bv232t4g503o2ddg7ba8mrp5vs@google.com",
+   "title": "순천노회 교육훈련부 전체모임",
+   "start": "2026-12-15T11:00:00+09:00",
+   "end": "2026-12-15T12:00:00+09:00",
+   "allDay": false,
+   "location": "",
+   "description": ""
+  },
+  {
+   "id": "c4bi2n1lmeie7v17klrshasp30@google.com",
+   "title": "교육훈련부 부서모임",
+   "start": "2026-12-22",
+   "end": "2026-12-23",
+   "allDay": true,
+   "location": "",
+   "description": ""
+  },
+  {
+   "id": "k52ot5qbs5lcah2r59r7df5d2c@google.com",
+   "title": "성탄절 축하예배",
+   "start": "2026-12-25",
+   "end": "2026-12-26",
+   "allDay": true,
+   "location": "순천하늘향기교회",
+   "description": ""
+  },
+  {
+   "id": "sgpgmqoo51kukhs3putfnn2ojg@google.com",
+   "title": "송구영신예배",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "allDay": true,
+   "location": "순천하늘향기교회",
+   "description": ""
+  },
+  {
+   "id": "93kfn397e9pkq7o1ult1ejrgng@google.com",
+   "title": "신년교사 세미나",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "allDay": true,
+   "location": "대광교회",
+   "description": ""
+  },
+  {
+   "id": "tl9dct13g0e8u3ot89f155b9kg@google.com",
+   "title": "2027 믿음의 세대 16차 청소년 겨울 캠프",
+   "start": "2027-01-28",
+   "end": "2027-01-31",
+   "allDay": true,
+   "location": "순천시 청소년 수련원",
+   "description": "RE-STORE · 다시, 살아나다"
+  }
+ ]
+}

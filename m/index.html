@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" id="sf-viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>순천하늘향기교회</title>
+<meta name="description" content="순천하늘향기교회 · 2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE (다시, 살아나다) · 2027. 1. 28(목)~30(토) · 순천시 청소년 수련원">
 <link rel="canonical" href="https://schfch.kr/">
 <meta name="robots" content="noindex, follow">
 <script>
@@ -603,6 +604,296 @@ var SF_DEFAULT_VIEW = 'mobile';
     html[data-view="auto"] .container { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
     html[data-view="auto"] footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   }
+
+  /* ===== 2027 겨울캠프 (RE-STORE) ===== */
+  .camp-spot {
+    display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center;
+    background: linear-gradient(135deg, #2b4535 0%, #3d5739 58%, #5f5a33 100%);
+    color: #fff; border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 10px 26px rgba(24, 38, 30, 0.22);
+    margin-bottom: 16px; position: relative; overflow: hidden;
+  }
+  .camp-spot::after {
+    content: ""; position: absolute; right: -50px; top: -60px;
+    width: 190px; height: 190px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 233, 168, 0.26), transparent 70%);
+  }
+  .camp-spot-poster { position: relative; z-index: 1; }
+  .camp-spot-poster img {
+    display: block; width: 100%; border-radius: 9px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  }
+  .camp-spot-body { position: relative; z-index: 1; min-width: 0; }
+  .camp-spot-badge {
+    display: inline-block; margin-bottom: 7px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 233, 168, 0.2); border: 1px solid rgba(255, 233, 168, 0.5);
+    color: #ffe9a8; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+  }
+  .camp-spot-title {
+    margin: 0 0 6px; font-size: 16.5px; font-weight: 800;
+    line-height: 1.32; letter-spacing: -0.02em;
+  }
+  .camp-spot-title small {
+    display: block; margin-top: 3px; font-size: 12.5px; font-weight: 700;
+    color: #ffe9a8; letter-spacing: 0;
+  }
+  .camp-spot-meta { margin: 0 0 5px; font-size: 12px; color: rgba(255, 255, 255, 0.9); }
+  .camp-spot-verse { margin: 0 0 11px; font-size: 11.5px; color: rgba(255, 255, 255, 0.76); line-height: 1.5; }
+  .camp-spot-verse span { display: block; opacity: 0.9; }
+  .camp-spot-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (min-width: 720px) {
+    .camp-spot { grid-template-columns: 152px minmax(0, 1fr); gap: 20px; padding: 18px 20px; }
+    .camp-spot-title { font-size: 21px; }
+    .camp-spot-title small { font-size: 14px; }
+    .camp-spot-meta { font-size: 13px; }
+    .camp-spot-verse { font-size: 12.5px; }
+    .camp-spot-actions { gap: 8px; }
+  }
+
+  .camp-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.13); color: #fff;
+    white-space: nowrap; transition: background 0.15s, color 0.15s, transform 0.15s;
+  }
+  .camp-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.24); }
+  .camp-btn.primary { background: #ffe9a8; border-color: #ffe9a8; color: #35351a; }
+  .camp-btn.primary:hover { background: #fff3c4; }
+  .camp-btn.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  .camp-panel { padding: 0; overflow: hidden; }
+  html[data-view="mobile"] .camp-panel { padding: 0; }
+  .camp-banner {
+    display: grid; gap: 16px;
+    grid-template-areas: "poster" "text";
+    background: linear-gradient(135deg, #2b4535 0%, #3d5739 60%, #5b5733 100%);
+    color: #fff; padding: 18px;
+  }
+  @media (min-width: 760px) {
+    .camp-banner {
+      grid-template-columns: minmax(0, 1fr) 268px;
+      grid-template-areas: "text poster";
+      align-items: center; gap: 24px; padding: 26px;
+    }
+  }
+  .camp-banner-txt { grid-area: text; min-width: 0; }
+  .camp-banner-poster { grid-area: poster; width: 100%; max-width: 260px; margin: 0 auto; }
+  .poster-btn { display: block; width: 100%; padding: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34); }
+  .poster-btn img { display: block; width: 100%; }
+  .camp-kicker {
+    display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 233, 168, 0.18); border: 1px solid rgba(255, 233, 168, 0.45);
+    color: #ffe9a8; font-size: 11px; font-weight: 800; letter-spacing: 0.03em;
+  }
+  .camp-h2 {
+    margin: 0; font-family: Hahmlet, Pretendard, serif;
+    font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: 0.02em;
+  }
+  @media (min-width: 720px) { .camp-h2 { font-size: 46px; } }
+  .camp-h2-sub { margin: 5px 0 10px; font-size: 16px; font-weight: 800; color: #ffe9a8; }
+  @media (min-width: 720px) { .camp-h2-sub { font-size: 19px; } }
+  .camp-h2-name { margin: 0 0 6px; font-size: 13.5px; font-weight: 700; color: rgba(255, 255, 255, 0.96); }
+  .camp-h2-meta { margin: 0 0 14px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
+  .camp-h2-meta span { opacity: 0.85; }
+  .camp-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .camp-panel-body { padding: 18px 18px 22px; }
+  @media (min-width: 720px) { .camp-panel-body { padding: 22px 26px 26px; } }
+  .camp-verse {
+    margin: 0 0 4px; padding: 14px 16px; border-left: 4px solid var(--accent);
+    background: var(--accent-soft); border-radius: 12px;
+    font-size: 14px; line-height: 1.7; color: var(--ink);
+  }
+  .camp-verse strong {
+    display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.03em; color: var(--accent);
+  }
+  .camp-verse span { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.65; color: var(--ink-muted); }
+
+  .camp-sec-title {
+    display: flex; align-items: center; gap: 7px;
+    margin: 24px 0 10px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .camp-sec-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--brand); }
+  .camp-sub { margin: 14px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
+
+  .camp-days { display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 780px) { .camp-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .camp-day { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); overflow: hidden; }
+  .camp-day-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    padding: 9px 12px; background: var(--brand); color: #fff;
+  }
+  .camp-day-head strong { font-size: 13.5px; }
+  .camp-day-head span { font-size: 10.5px; font-weight: 800; opacity: 0.82; letter-spacing: 0.06em; }
+  .camp-day ol { list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .camp-day li { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); }
+  .camp-day li .t { flex-shrink: 0; width: 40px; padding-top: 1px; font-size: 11px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .camp-day li b { font-weight: 700; color: var(--ink); }
+
+  .speaker-grid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .speaker {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-soft);
+  }
+  .speaker-ico {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: var(--brand-soft); color: var(--brand); font-size: 12.5px; font-weight: 800;
+  }
+  .speaker b { display: block; font-size: 13.5px; }
+  .speaker small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.45; color: var(--ink-muted); }
+
+  .camp-fee { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .camp-fee th, .camp-fee td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  .camp-fee th { width: 46%; font-weight: 600; color: var(--ink-muted); }
+  .camp-fee tr.now th, .camp-fee tr.now td { background: var(--brand-soft); color: var(--brand); font-weight: 800; }
+  .camp-fee .fee-now {
+    display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+    background: var(--badge-new); color: #fff; font-size: 10px; font-weight: 800; vertical-align: middle;
+  }
+
+  .camp-info-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  @media (min-width: 720px) { .camp-info-grid { grid-template-columns: 1.15fr 1fr; } }
+  .camp-bank {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 12px;
+    background: var(--accent-soft); border: 1px solid rgba(184, 123, 61, 0.28);
+  }
+  .camp-bank small { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 800; color: var(--accent); }
+  .camp-bank strong { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .camp-bank span { font-size: 11.5px; color: var(--ink-muted); }
+  .camp-contact {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+  }
+  .camp-contact small { margin-bottom: 2px; font-size: 11px; font-weight: 800; color: var(--ink-muted); }
+  .camp-contact a { font-size: 12.5px; font-weight: 700; color: var(--brand); }
+
+  .camp-note {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px dashed var(--line);
+    font-size: 12.5px; line-height: 1.65; color: var(--ink-muted);
+  }
+  .camp-note strong { display: block; margin-bottom: 3px; font-size: 12.5px; color: var(--ink); }
+  .camp-note .map-links { margin-top: 8px; }
+
+  .camp-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .camp-gallery button {
+    position: relative; padding: 0; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--surface-soft);
+  }
+  .camp-gallery img {
+    display: block; width: 100%; aspect-ratio: 4 / 5;
+    object-fit: cover; object-position: top center;
+    transition: transform 0.25s ease;
+  }
+  .camp-gallery button:hover img { transform: scale(1.05); }
+  .camp-gallery .g-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 12px 6px 5px; font-size: 10.5px; font-weight: 700; color: #fff;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.62));
+  }
+
+  .modal-body.rich { white-space: normal; }
+  .modal-body.rich p { margin: 0 0 10px; }
+  .modal-body.rich strong { color: var(--ink); }
+  .rc-verse { padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 10px; }
+  .rc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80; padding: 16px;
+    background: rgba(8, 12, 9, 0.93);
+    display: none; align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(94vw, 880px); max-height: 84vh; width: auto; height: auto;
+    border-radius: 8px; background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  .lightbox-close {
+    position: absolute; top: 12px; right: 12px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16); color: #fff;
+    font-size: 17px; font-weight: 700;
+  }
+  .lightbox-cap {
+    position: absolute; left: 0; right: 0; bottom: 14px;
+    padding: 0 20px; text-align: center;
+    font-size: 12.5px; color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* PC버전 강제 시 캠프 레이아웃 */
+  html[data-view="pc"] .camp-banner, html.force-pc .camp-banner {
+    grid-template-columns: minmax(0, 1fr) 268px;
+    grid-template-areas: "text poster";
+    align-items: center;
+  }
+  html[data-view="pc"] .camp-days, html.force-pc .camp-days { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .speaker-grid, html.force-pc .speaker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .camp-info-grid, html.force-pc .camp-info-grid { grid-template-columns: 1.15fr 1fr !important; }
+
+  /* ===== 12월 동역자 기도편지 · 성탄 인사 ===== */
+  .letter-strip {
+    display: grid; grid-template-columns: 1fr; gap: 14px;
+    margin-top: 16px; padding: 16px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  @media (min-width: 720px) {
+    .letter-strip { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 22px; padding: 20px; }
+  }
+  .letter-strip.plain {
+    margin-top: 14px; padding: 0; border: 0; box-shadow: none; background: transparent;
+  }
+  .letter-media { max-width: 320px; margin: 0 auto; width: 100%; }
+  .letter-media button {
+    display: block; width: 100%; padding: 0;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--line);
+    box-shadow: 0 8px 20px rgba(31, 42, 36, 0.1);
+  }
+  .letter-media img { display: block; width: 100%; }
+  .letter-body { min-width: 0; }
+  .letter-sub {
+    margin: 0 0 5px; font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.04em; color: var(--accent);
+  }
+  .letter-title { margin: 0 0 8px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .letter-text { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-muted); }
+  .letter-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+  .file-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink);
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .file-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .file-btn.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .file-btn.solid:hover { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+
+  .prayer-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 720px) { .prayer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .prayer-box {
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px;
+  }
+  .prayer-box h4 { margin: 0 0 7px; font-size: 14px; color: var(--brand); letter-spacing: -0.01em; }
+  .prayer-box ul { margin: 0; padding-left: 17px; }
+  .prayer-box li { font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
+  .prayer-box li + li { margin-top: 3px; }
+  .letter-meta { margin: 12px 0 0; font-size: 12px; color: var(--ink-faint); }
+  .letter-meta a { font-weight: 700; color: var(--brand); }
+  .pdf-frame {
+    margin-top: 14px; border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; background: var(--surface-soft);
+  }
+  .pdf-frame iframe { display: block; width: 100%; height: 520px; border: 0; }
 </style>
 </head>
 <body>
@@ -656,7 +947,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     <h1 class="hero-title" id="hero-title">사람을 세우는 공동체, 순천하늘향기교회</h1>
     <p class="hero-desc" id="hero-desc">건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다.</p>
     <div class="hero-pills">
-      <button class="hero-pill primary" onclick="goTab('bulletin')">이번 주 주보 보기</button>
+      <button class="hero-pill primary" onclick="goCamp()">🏕️ 2027 겨울캠프</button>
+      <button class="hero-pill" onclick="goTab('bulletin')">이번 주 주보 보기</button>
       <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
       <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
     </div>
@@ -664,6 +956,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <button class="hero-dot active" aria-label="슬라이드 1" onclick="setSlide(0)"></button>
       <button class="hero-dot" aria-label="슬라이드 2" onclick="setSlide(1)"></button>
       <button class="hero-dot" aria-label="슬라이드 3" onclick="setSlide(2)"></button>
+      <button class="hero-dot" aria-label="슬라이드 4 · 2027 겨울캠프" onclick="setSlide(3)"></button>
     </div>
   </div>
 </section>
@@ -671,6 +964,23 @@ var SF_DEFAULT_VIEW = 'mobile';
 <main class="container">
   <!-- HOME VIEW -->
   <section id="view-home" class="view-section active">
+    <!-- 2027 겨울캠프 스포트라이트 -->
+    <article class="camp-spot">
+      <div class="camp-spot-poster">
+        <img src="../images/camp-2027-poster.jpg" alt="2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터" loading="lazy">
+      </div>
+      <div class="camp-spot-body">
+        <span class="camp-spot-badge">NEW · 2027 겨울캠프</span>
+        <h2 class="camp-spot-title">2027 믿음의 세대 16차 청소년 겨울 캠프<small>RE-STORE — 다시, 살아나다</small></h2>
+        <p class="camp-spot-meta">🗓 2027. 01. 28(목) ~ 30(토) · 2박 3일<br>📍 순천시 청소년 수련원</p>
+        <p class="camp-spot-verse">“내가 생기를 너희에게 들어가게 하리니 너희가 살아나리라”<span>에스겔 37:5</span></p>
+        <div class="camp-spot-actions">
+          <button class="camp-btn primary" type="button" onclick="goCamp()">캠프 소식 · 일정 보기</button>
+          <a class="camp-btn ghost" href="https://gofaith.co.kr" target="_blank" rel="noopener">캠프 신청하기 ↗</a>
+        </div>
+      </div>
+    </article>
+
     <div class="bento-grid">
       <!-- 1. 생명의 말씀들 -->
       <article class="card">
@@ -699,7 +1009,8 @@ var SF_DEFAULT_VIEW = 'mobile';
           <button class="card-more" onclick="goTab('bulletin')">전체보기 ›</button>
         </div>
         <ul class="post-list">
-          <li><button class="post-item" onclick="openPost('news1')"><span class="post-date">12월</span><span class="post-txt">2027 믿음의세대 겨울캠프 &amp; 학교불씨운동 준비</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('camp')"><span class="post-date">캠프</span><span class="post-txt">2027 믿음의 세대 겨울캠프 RE-STORE · 1/28~30 참가 신청</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('letter')"><span class="post-date">12월</span><span class="post-txt">12월 동역자 기도편지 · 성탄 인사 카드</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
           <li><button class="post-item" onclick="openPost('news4')"><span class="post-date">12.25</span><span class="post-txt">성탄절 축하예배 및 12.31 송구영신예배 안내</span></button></li>
@@ -729,7 +1040,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <button class="card-more" onclick="goTab('nextgen')">사역 보기 ›</button>
         </div>
         <div class="tile-grid">
-          <button class="photo-tile t1" onclick="goTab('nextgen')"><span>믿음의세대</span></button>
+          <button class="photo-tile t1" onclick="goCamp()"><span>믿음의세대<br>겨울캠프</span></button>
           <button class="photo-tile t2" onclick="goTab('nextgen')"><span>어깨동무학교</span></button>
           <button class="photo-tile t3" onclick="goTab('nextgen')"><span>하늘향기스쿨</span></button>
           <button class="photo-tile t4" onclick="goTab('nextgen')"><span>목요열린예배</span></button>
@@ -740,6 +1051,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <button onclick="goTab('nextgen')">· 다음세대 사역</button>
           <button onclick="goTab('nextgen')">· 해외·기관 선교</button>
           <button onclick="goTab('bulletin')">· 12월 교회 일정</button>
+          <button onclick="goLetter()">· 12월 기도편지</button>
           <button onclick="goTab('about')">· 교회 5대 비전</button>
         </div>
       </article>
@@ -768,7 +1080,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <button class="quick-btn" onclick="goTab('visit')"><span class="quick-tag">등록</span>새가족 안내</button>
           <button class="quick-btn" onclick="goTab('visit')"><span class="quick-tag">기도</span>기도제목 나누기</button>
           <button class="quick-btn" onclick="goTab('about')"><span class="quick-tag">예배</span>주일·목요예배</button>
-          <button class="quick-btn" onclick="goTab('nextgen')"><span class="quick-tag">캠프</span>2027 겨울캠프</button>
+          <button class="quick-btn" onclick="goCamp()"><span class="quick-tag">캠프</span>2027 겨울캠프</button>
         </div>
       </article>
 
@@ -806,6 +1118,24 @@ var SF_DEFAULT_VIEW = 'mobile';
         <div>
           <small>온라인 헌금 계좌 (농협 · 순천하늘향기교회)</small>
           <strong id="acct-num" style="user-select: all;">351-0883-3753-93</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12월 동역자 기도편지 · 성탄 인사 -->
+    <div class="letter-strip" id="letter-home">
+      <div class="letter-media">
+        <button type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드 · 다음세대 선교사 박용철 목사')">
+          <img src="../images/december-greeting-2026.jpg" alt="2026년 12월 성탄 인사 카드" loading="lazy">
+        </button>
+      </div>
+      <div class="letter-body">
+        <p class="letter-sub">2026년 12월 동역자 소식</p>
+        <h2 class="letter-title">12월 동역자 기도편지 · 성탄 인사</h2>
+        <p class="letter-text">한 해의 마지막 달, 어깨동무학교 우수프로그램과 2027학년도 신입생 모집을 준비하고, 제16차 믿음의 세대 겨울 청소년 캠프를 임원과 스텝들이 발로 뛰며 준비하고 있습니다. 남은 시간이 더 많이 따뜻하고 행복한 결실로 가득하시길 소망합니다.</p>
+        <div class="letter-actions">
+          <a class="file-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 보기</a>
+          <button class="file-btn" type="button" onclick="goLetter()">기도제목 · 소식 자세히</button>
         </div>
       </div>
     </div>
@@ -879,6 +1209,151 @@ var SF_DEFAULT_VIEW = 'mobile';
 
   <!-- NEXTGEN & MISSION VIEW -->
   <section id="view-nextgen" class="view-section">
+    <!-- 2027 겨울캠프 상세 -->
+    <article class="page-card camp-panel" id="camp-2027">
+      <div class="camp-banner">
+        <div class="camp-banner-txt">
+          <span class="camp-kicker">2027 겨울캠프 · 제16차</span>
+          <h2 class="camp-h2">RE-STORE</h2>
+          <p class="camp-h2-sub">다시, 살아나다</p>
+          <p class="camp-h2-name">2027 믿음의 세대 16차 청소년 겨울 캠프</p>
+          <p class="camp-h2-meta">🗓 2027. 01. 28(목) ~ 30(토) · 2박 3일<br>📍 순천시 청소년 수련원 <span>(전남 순천시 서면 청소년수련원길 167)</span></p>
+          <div class="camp-cta">
+            <a class="camp-btn primary" href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지 · 캠프 신청하기</a>
+            <a class="camp-btn ghost" href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith</a>
+          </div>
+        </div>
+        <div class="camp-banner-poster">
+          <button class="poster-btn" type="button" onclick="openLightbox('../images/camp-2027-poster.jpg', '포스터 · 2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE')">
+            <img src="../images/camp-2027-poster.jpg" alt="2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터">
+          </button>
+        </div>
+      </div>
+
+      <div class="camp-panel-body">
+        <blockquote class="camp-verse">
+          <strong>주제 말씀 · 에스겔 37:5</strong>
+          “주 여호와께서 이 뼈들에게 이같이 말씀하시기를 내가 생기를 너희에게 들어가게 하리니 너희가 살아나리라”
+          <span>에스겔 골짜기의 마른 뼈들이 하나님의 말씀과 생기로 다시 살아나 큰 군대를 이룬 회복의 현장 — ‘RE-STORE’는 잃어버린 것을 다시 채우시고 무너진 것을 다시 세우시는 하나님을 만나는 자리입니다. 말씀과 뜨거운 찬양, 간절한 기도로 식어버린 첫사랑을 회복하고 이 땅을 변화시킬 믿음의 세대로 다시 일어섭니다.</span>
+        </blockquote>
+
+        <h3 class="camp-sec-title">3일 프로그램</h3>
+        <div class="camp-days">
+          <div class="camp-day">
+            <div class="camp-day-head"><strong>1월 28일 (목)</strong><span>DAY 1</span></div>
+            <ol>
+              <li><span class="t">08:00</span><span><b>접수</b> · 17:00까지</span></li>
+              <li><span class="t">13:00</span><span>찬양</span></li>
+              <li><span class="t">14:00</span><span><b>개회예배</b> 임우현 목사</span></li>
+              <li><span class="t">15:00</span><span>O.T</span></li>
+              <li><span class="t">16:00</span><span><b>ICE BREAK</b> 박흥주 목사</span></li>
+              <li><span class="t">17:00</span><span><b>CCM 콘서트</b> 김인식 목사</span></li>
+              <li><span class="t">18:00</span><span>저녁식사 · 휴식</span></li>
+              <li><span class="t">19:00</span><span>찬양</span></li>
+              <li><span class="t">20:00</span><span><b>부흥예배</b> 허진열 목사</span></li>
+              <li><span class="t">21:00</span><span><b>기도회</b> 박용철 목사</span></li>
+            </ol>
+          </div>
+          <div class="camp-day">
+            <div class="camp-day-head"><strong>1월 29일 (금)</strong><span>DAY 2</span></div>
+            <ol>
+              <li><span class="t">08:00</span><span>아침식사 · 개인정비</span></li>
+              <li><span class="t">09:00</span><span>찬양</span></li>
+              <li><span class="t">10:00</span><span><b>리더십 교육 프로그램</b> 이창준 목사</span></li>
+              <li><span class="t">12:00</span><span>점심식사 · 휴식</span></li>
+              <li><span class="t">13:00</span><span>찬양</span></li>
+              <li><span class="t">14:00</span><span><b>RESTORE TIME</b> : 소생 대작전</span></li>
+              <li><span class="t">18:00</span><span>저녁식사 · 휴식</span></li>
+              <li><span class="t">19:00</span><span>찬양</span></li>
+              <li><span class="t">20:00</span><span><b>부흥예배</b> 김보성 목사</span></li>
+              <li><span class="t">21:00</span><span><b>기도회</b> 박용철 목사</span></li>
+            </ol>
+          </div>
+          <div class="camp-day">
+            <div class="camp-day-head"><strong>1월 30일 (토)</strong><span>DAY 3</span></div>
+            <ol>
+              <li><span class="t">08:00</span><span>아침식사 · 개인정비</span></li>
+              <li><span class="t">09:00</span><span><b>CCM 콘서트</b> 아삽</span></li>
+              <li><span class="t">10:00</span><span>찬양</span></li>
+              <li><span class="t">11:00</span><span><b>파송예배</b> 전혁 목사</span></li>
+              <li><span class="t">12:00</span><span>회복 완료! 집으로~</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="camp-sec-title">캠프 강사</h3>
+        <p class="camp-sub">말씀</p>
+        <div class="speaker-grid">
+          <div class="speaker"><span class="speaker-ico">박</span><div><b>박용철 목사</b><small>믿음의 세대 선교회 대표 · 순천하늘향기교회 담임</small></div></div>
+          <div class="speaker"><span class="speaker-ico">임</span><div><b>임우현 목사</b><small>번개탄 TV · 징검다리 선교회 대표</small></div></div>
+          <div class="speaker"><span class="speaker-ico">박</span><div><b>박흥주 목사</b><small>순천 CYA 회장 · 순천 천보교회</small></div></div>
+          <div class="speaker"><span class="speaker-ico">허</span><div><b>허진열 목사</b><small>브니엘 교회 청년교회</small></div></div>
+          <div class="speaker"><span class="speaker-ico">이</span><div><b>이창준 목사</b><small>사단법인 희망도서관 대표</small></div></div>
+          <div class="speaker"><span class="speaker-ico">김</span><div><b>김보성 목사</b><small>울산 신정교회 담임</small></div></div>
+          <div class="speaker"><span class="speaker-ico">전</span><div><b>전혁 목사</b><small>예람워십 대표 · 사송영락교회 담임</small></div></div>
+        </div>
+        <p class="camp-sub">찬양</p>
+        <div class="speaker-grid">
+          <div class="speaker"><span class="speaker-ico">김</span><div><b>김인식 목사</b><small>Hosanna united 대표</small></div></div>
+          <div class="speaker"><span class="speaker-ico">♪</span><div><b>아삽</b><small>CCM 사역자 · CGN 힐링보이스 출연</small></div></div>
+        </div>
+
+        <h3 class="camp-sec-title">참가비 &amp; 신청</h3>
+        <table class="camp-fee">
+          <tr><th>가등록비</th><td>1인 <strong>30,000원</strong> · 완납 시 등록 확정</td></tr>
+          <tr class="now"><th>1차 신청 (~12/31)</th><td><strong>100,000원</strong><span class="fee-now">지금 신청</span></td></tr>
+          <tr><th>2차 신청 (~01/15)</th><td>105,000원</td></tr>
+          <tr><th>3차 신청 (~01/28)</th><td>110,000원</td></tr>
+        </table>
+        <div class="camp-info-grid">
+          <div class="camp-bank">
+            <div>
+              <small>입금 계좌</small>
+              <strong id="camp-acct" style="user-select: all;">351-1341-2172-23</strong>
+              <span>농협 · 믿음의 세대 선교회</span>
+            </div>
+            <button class="copy-btn" type="button" onclick="copyCampAcct(this)">계좌 복사</button>
+          </div>
+          <div class="camp-contact">
+            <small>문의</small>
+            <a href="tel:01075299145">행정 김현지 010-7529-9145</a>
+            <a href="tel:01084469464">총무 박성경 010-8446-9464</a>
+          </div>
+        </div>
+
+        <h3 class="camp-sec-title">포스터 &amp; 브로슈어</h3>
+        <div class="camp-gallery">
+          <button type="button" onclick="openLightbox('../images/camp-2027-poster.jpg', '포스터 · 2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE')">
+            <img src="../images/camp-2027-poster.jpg" alt="2027 겨울캠프 포스터" loading="lazy">
+            <span class="g-cap">포스터</span>
+          </button>
+          <button type="button" onclick="openLightbox('../images/camp-2027-program.jpg', '캠프 프로그램 시간표 · 참가비와 신청 안내')">
+            <img src="../images/camp-2027-program.jpg" alt="캠프 프로그램 시간표와 참가 안내 브로슈어" loading="lazy">
+            <span class="g-cap">프로그램 · 안내</span>
+          </button>
+          <button type="button" onclick="openLightbox('../images/camp-2027-speakers.jpg', '인사말 · 캠프 강사 · 장소 소개')">
+            <img src="../images/camp-2027-speakers.jpg" alt="인사말과 캠프 강사, 장소 소개 브로슈어" loading="lazy">
+            <span class="g-cap">강사 · 장소</span>
+          </button>
+        </div>
+
+        <div class="camp-note">
+          <strong>캠프 장소 안내</strong>
+          순천시 청소년 수련원 · 전남 순천시 서면 청소년수련원길 167 — 2박 3일 기숙형 캠프로 진행되며, 생활관(온돌방) 정원은 선착순 100명입니다. 자세한 사항은 문의해 주세요.
+          <div class="map-links">
+            <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%B2%AD%EC%86%8C%EB%85%84%20%EC%88%98%EB%A0%A8%EC%9B%90" target="_blank" rel="noopener">네이버 지도</a>
+            <a class="map-chip m-kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%B2%AD%EC%86%8C%EB%85%84%20%EC%88%98%EB%A0%A8%EC%9B%90" target="_blank" rel="noopener">카카오맵</a>
+            <a class="map-chip m-google" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%88%9C%EC%B2%9C%EC%8B%9C+%EC%B2%AD%EC%86%8C%EB%85%84+%EC%88%98%EB%A0%A8%EC%9B%90" target="_blank" rel="noopener">구글 지도</a>
+          </div>
+        </div>
+
+        <div class="camp-cta" style="margin-top: 14px;">
+          <a class="camp-btn solid" href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지 · 캠프 신청하기 ↗</a>
+          <a class="camp-btn solid" href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith ↗</a>
+        </div>
+      </div>
+    </article>
+
     <div class="page-card">
       <h2 class="page-title">다음세대 사역 &amp; 국내외 선교</h2>
       <p class="page-sub">재정의 50%는 선교를 위해, 50%는 다음세대를 위해 사용합니다.</p>
@@ -887,7 +1362,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <h4>다음세대 &amp; 대안교육 사역</h4>
           <ul>
             <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 다음세대가 복음과 실력을 함께 세워가는 대안교육 공동체</li>
-            <li><strong>믿음의세대</strong>: 예배자 훈련 및 2027 겨울캠프 · 학교불씨운동 준비</li>
+            <li><strong>믿음의세대</strong>: 예배자 훈련과 2027 겨울캠프 RE-STORE(1/28~30) · 학교불씨운동 준비</li>
             <li><strong>순천 CYA &amp; 번개탄TV</strong>: 청소년 상담·문화·방송 사역 협력 (임우현 목사)</li>
           </ul>
         </div>
@@ -924,9 +1399,87 @@ var SF_DEFAULT_VIEW = 'mobile';
         <ul>
           <li>다음세대를 통해 깨어진 가정, 공동체, 교회를 세워 민족과 열방을 세우는 순천하늘향기교회, 어깨동무학교, 믿음의세대가 되도록</li>
           <li>협력하는 순천CYA, 어깨동무 사역원, 임우현 목사님과 선교사님들을 위하여</li>
+          <li>2027 믿음의 세대 16차 겨울 캠프(1/28~30, RE-STORE)에 청소년들이 말씀과 생기로 다시 살아나도록</li>
           <li>12월 사역 일정 (12/15 노회교육훈련부 전체모임, 12/25 성탄절, 12/31 송구영신예배)</li>
         </ul>
       </div>
+    </div>
+
+    <!-- 12월 동역자 기도편지 -->
+    <div class="page-card" id="prayer-letter">
+      <h2 class="page-title">12월 동역자 기도편지 &amp; 성탄 인사</h2>
+      <p class="page-sub">2026년 12월 · 다음세대 선교사 박용철 목사 · 순천하늘향기교회 · 순천어깨동무학교 · 믿음의 세대</p>
+
+      <div class="letter-strip plain">
+        <div class="letter-media">
+          <button type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드 · 다음세대 선교사 박용철 목사')">
+            <img src="../images/december-greeting-2026.jpg" alt="2026년 12월 성탄 인사 카드" loading="lazy">
+          </button>
+        </div>
+        <div class="letter-body">
+          <p class="letter-text">할렐루야! 어느덧 한 해의 마지막 달, 12월입니다. 한 해 동안 보이지 않는 곳에서도 쉬지 않고 일하시며 모든 계절을 신실하게 이끄신 하나님의 은혜와 성탄의 기쁨, 평강이 동역자 여러분의 가정과 삶의 터전 위에 가득하기를 기도합니다. 11월 한 달도 여러분의 기도 덕분에 사역의 현장에서 믿음의 발걸음을 이어 갈 수 있었습니다. “여호와께서 우리를 위하여 큰 일을 행하셨다”는 고백으로 감사를 올려 드립니다.</p>
+          <div class="letter-actions">
+            <a class="file-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
+            <a class="file-btn" href="../files/prayer-letter-2026-12.pdf" download>PDF 내려받기</a>
+            <button class="file-btn" type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드')">인사 카드 크게 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="camp-sec-title">12월 기도제목</h3>
+      <div class="prayer-grid">
+        <div class="prayer-box">
+          <h4>순천어깨동무학교 — 우수프로그램과 행정절차를 준비하는 12월</h4>
+          <ul>
+            <li>전남광주통합특별시 교육청 등록기관(학력 미인정)으로 정비되며 유인물·홍보물을 수정하는 과정을 지혜롭게 마치도록</li>
+            <li>11월 25일 교육청 우수프로그램 행정절차 연수를 토대로 2027년 우수프로그램 등록과 신입생·편입생 모집 절차를 잘 감당하도록</li>
+            <li>하나님께서 예비하신 신입생(10명)과 편입생을 귀한 만남 가운데 만나도록</li>
+          </ul>
+        </div>
+        <div class="prayer-box">
+          <h4>믿음의 세대 선교회 — 제16차 겨울 청소년 캠프를 준비하는 12월</h4>
+          <ul>
+            <li>매주 임원모임과 매달 정기모임, 매주 목요일 열린예배를 통해 영혼 구원과 참된 예배자를 세우는 걸음이 계속되도록</li>
+            <li>“RE-STORE 다시, 살아나다” 제16차 겨울 캠프를 위해 임원과 스텝들이 캠프를 알리고 우편물을 정성껏 준비·발송하도록</li>
+            <li>지친 다음세대가 하나님 안에서 다시 일어나 새 힘을 얻는 시간이 되도록</li>
+          </ul>
+        </div>
+        <div class="prayer-box">
+          <h4>순천하늘향기교회 — 가족교회로 다음세대를 섬기는 공동체</h4>
+          <ul>
+            <li>어깨동무학교와 믿음의 세대 선교회를 후원하며 함께 걸어가는 작지만 강한 선교적 공동체로 남도록</li>
+            <li>하나님께서 맡기신 시대적 사명을 끝까지 온전히 감당하도록</li>
+            <li>2026년 교회 사역과 학교 사역, 믿음의 세대 사역을 잘 마무리하고 2027년을 잘 준비하도록</li>
+          </ul>
+        </div>
+        <div class="prayer-box">
+          <h4>함께 기도해 주세요</h4>
+          <ul>
+            <li>순천노회 교육훈련부 부장으로 섬기게 된 사역을 지혜와 명철로 감당하고, 하나님보다 앞서지 않도록</li>
+            <li>함께 동역하는 사역자들(임우현·박흥주·주영강 목사, 양민호 사역자)과 팀웍을 이루어 귀한 사역을 감당하도록</li>
+            <li>가정과 자녀들의 건강과 진로, 사모의 건강과 새 일터, 함께하는 이들의 건강을 위해</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="camp-sec-title">이 달의 필독서 · 칼럼</h3>
+      <div class="prayer-box">
+        <h4>이 달의 필독서 — 대림절 묵상집</h4>
+        <ul>
+          <li>“대림절은 내가 바라는 메시야를 기다리는 절기가 아니라, 하나님이 보내시는 메시야를 있는 그대로 맞이하는 시간입니다.”</li>
+          <li>‘한 문장’을 품고 하루를 시작하며 복음의 핵심을 온종일 마음에 되새겨 봅니다.</li>
+        </ul>
+      </div>
+      <div class="prayer-box" style="margin-top: 10px;">
+        <h4>12월 칼럼 · 오늘의 명언</h4>
+        <ul>
+          <li><strong>나를 지키기 위한 거리 두기</strong> — 가장 좋은 방어는 그 자리에 있지 않는 것이다. (영화 『베스트 키드』)</li>
+          <li><strong>주사바늘 보다 무서운 것</strong> — 우리가 두려워해야 할 유일한 것은 두려움 그 자체다. (프랭클린 D. 루스벨트)</li>
+          <li><strong>도로 위의 정신, 가정 안의 행복선</strong> — 사랑, 이해, 용서라는 세 가지 빛깔. (칼럼 저브란)</li>
+          <li><strong>3천 명의 아이들을 품은 어머니</strong> — 우리는 이 세상에서 위대한 일을 할 수는 없습니다. 다만 위대한 사랑으로 작은 일들을 할 수 있을 뿐입니다. (마더 테레사)</li>
+        </ul>
+      </div>
+      <p class="letter-meta">기도편지 전문(4쪽)은 <a href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">PDF로 확인</a>하실 수 있습니다. · 2026년 12월 후원 기도 편지</p>
     </div>
   </section>
 
@@ -979,6 +1532,10 @@ var SF_DEFAULT_VIEW = 'mobile';
   <div class="footer-inner">
     <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
     <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>
+    <div>
+      <a href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지</a>
+      · <a href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith</a>
+    </div>
     <div class="footer-view">
       <span class="view-label">화면 보기</span>
       <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
@@ -999,6 +1556,13 @@ var SF_DEFAULT_VIEW = 'mobile';
   </div>
 </div>
 
+<!-- 이미지 크게 보기 -->
+<div id="lightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="닫기">✕</button>
+  <img id="lightbox-img" src="" alt="캠프 포스터 · 브로슈어 크게 보기">
+  <div id="lightbox-cap" class="lightbox-cap"></div>
+</div>
+
 <script>
 const SLIDES = [
   {
@@ -1015,6 +1579,11 @@ const SLIDES = [
     badge: "환영합니다 · 주일 오전 10:40",
     title: "처음 오신 분들도 편안히 머무는 예배의 자리",
     desc: "영적 예배로 사랑을 고백하고 지역사회와 다음세대를 섬기는 순천하늘향기교회에 오신 것을 환영합니다."
+  },
+  {
+    badge: "2027 겨울캠프 · 제16차",
+    title: "RE-STORE — 다시, 살아나다",
+    desc: "2027 믿음의 세대 16차 청소년 겨울 캠프 · 2027. 1. 28(목)~30(토) · 순천시 청소년 수련원 · 주제 말씀 에스겔 37:5"
   }
 ];
 
@@ -1038,6 +1607,26 @@ const POSTS = {
   news1: {
     title: "2027 믿음의세대 겨울캠프 & 학교불씨운동",
     body: "2026년 정기모임(주일 오후 5시)과 예배자 훈련에 이어, 2027년 학교불씨운동과 순천노회 연합회 겨울캠프를 준비하고 있습니다. 많은 기도와 동역 부탁드립니다."
+  },
+  camp: {
+    title: "2027 믿음의 세대 16차 청소년 겨울 캠프 — RE-STORE (다시, 살아나다)",
+    html: '<div class="rc-camp">'
+      + '<p class="rc-verse"><strong>주제 말씀 · 에스겔 37:5</strong>“주 여호와께서 이 뼈들에게 이같이 말씀하시기를 내가 생기를 너희에게 들어가게 하리니 너희가 살아나리라”</p>'
+      + '<p><strong>일정</strong> 2027. 01. 28(목) ~ 30(토) · 2박 3일<br><strong>장소</strong> 순천시 청소년 수련원 (전남 순천시 서면 청소년수련원길 167)</p>'
+      + '<p><strong>참가비</strong> 가등록 30,000원(완납 시 등록 확정)<br>1차(~12/31) 100,000원 · 2차(~01/15) 105,000원 · 3차(~01/28) 110,000원<br><strong>입금</strong> 농협 351-1341-2172-23 (믿음의 세대 선교회)<br><strong>문의</strong> 김현지 010-7529-9145 · 박성경 010-8446-9464</p>'
+      + '<div class="rc-actions"><button type="button" class="camp-btn solid" onclick="closeModal();goCamp();">3일 프로그램 · 강사진 자세히 보기</button>'
+      + '<a class="camp-btn solid" href="https://gofaith.co.kr" target="_blank" rel="noopener">캠프 신청하기 ↗</a></div>'
+      + '</div>'
+  },
+  letter: {
+    title: "12월 동역자 기도편지 · 성탄 인사 (2026년 12월)",
+    html: '<div class="rc-camp">'
+      + '<p class="rc-verse">할렐루야! 어느덧 한 해의 마지막 달, 12월입니다. 한 해 동안 보이지 않는 곳에서도 쉬지 않고 일하시며 모든 계절을 신실하게 이끄신 하나님의 은혜와 성탄의 기쁨, 평강이 동역자 여러분의 가정과 삶의 터전 위에 가득하기를 기도합니다.</p>'
+      + '<p><strong>12월 기도제목</strong><br>· 순천어깨동무학교 — 교육청 등록기관 정비, 2027년 우수프로그램 등록과 신입생 모집<br>· 믿음의 세대 — 제16차 겨울 청소년 캠프 RE-STORE 준비와 임원·스텝들의 홍보 사역<br>· 순천하늘향기교회 — 가족교회로 다음세대를 섬기며 선교를 후원하는 공동체<br>· 함께 — 순천노회 교육훈련부 사역, 동역 사역자들과 가정</p>'
+      + '<p><strong>이 달의 필독서</strong> 대림절 묵상집 · <strong>칼럼</strong> 나를 지키기 위한 거리 두기 / 주사바늘 보다 무서운 것 / 도로 위의 정신, 가정 안의 행복선 / 3천 명의 아이들을 품은 어머니</p>'
+      + '<div class="rc-actions"><a class="camp-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
+      + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
+      + '</div>'
   },
   news2: {
     title: "순천 어깨동무학교 CMS 200구좌 후원 기도제목",
@@ -1104,9 +1693,64 @@ setInterval(() => {
 function openPost(key) {
   const p = POSTS[key];
   if (!p) return;
+  const body = document.getElementById('modal-body');
   document.getElementById('modal-title').textContent = p.title;
-  document.getElementById('modal-body').textContent = p.body;
+  if (p.html) { body.classList.add('rich'); body.innerHTML = p.html; }
+  else { body.classList.remove('rich'); body.textContent = p.body; }
   document.getElementById('modal').classList.add('open');
+}
+
+/* 2027 겨울캠프 섹션으로 이동 */
+function goCamp() {
+  closeModal();
+  goTab('nextgen');
+  const el = document.getElementById('camp-2027');
+  if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+
+/* 12월 기도편지 · 성탄 인사로 이동 */
+function goLetter() {
+  closeModal();
+  goTab('bulletin');
+  const el = document.getElementById('prayer-letter');
+  if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+
+/* 포스터·브로슈어 크게 보기 */
+function openLightbox(src, cap) {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-cap').textContent = cap || '';
+  lb.classList.add('open');
+}
+
+function closeLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (lb) lb.classList.remove('open');
+}
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closeLightbox(); closeModal(); }
+});
+
+/* 캠프 입금 계좌 복사 */
+function copyCampAcct(btn) {
+  const num = '351-1341-2172-23';
+  function done() {
+    if (!btn) return;
+    btn.textContent = '복사됨 ✓';
+    setTimeout(function () { btn.textContent = '계좌 복사'; }, 1600);
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(done, function () {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = num; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    }
+  } catch (e) {}
 }
 
 function closeModal() {

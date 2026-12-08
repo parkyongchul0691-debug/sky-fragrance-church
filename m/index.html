@@ -1222,6 +1222,9 @@ var SF_DEFAULT_VIEW = 'mobile';
   .cf-row > div { min-width: 0; }
   /* 히어로가 상단 고정 헤더에 가리지 않도록 */
   .site-header { position: relative; top: auto; padding-top: env(safe-area-inset-top); }
+  .card-fill { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+  .card-fill.cf-row { flex-direction: row; align-items: center; }
+  .card-fill.cf-row > div { min-width: 0; }
   .cf-quote { margin: 7px 0 0; padding: 7px 9px; border-radius: 8px; background: var(--surface); border-left: 3px solid var(--accent); font-size: 10.8px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
   .cf-quote span { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; color: var(--brand); }
 </style>

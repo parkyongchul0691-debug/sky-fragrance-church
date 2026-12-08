@@ -224,6 +224,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
   }
   .hero-pill {
+    display: inline-flex; align-items: center; gap: 5px;
     padding: 9px 16px; border-radius: 999px;
     font-size: 13px; font-weight: 600;
     background: rgba(255,255,255,0.16);
@@ -292,6 +293,47 @@ var SF_DEFAULT_VIEW = 'mobile';
     font-size: 12px; font-weight: 600; color: var(--ink-faint);
   }
   .card-more:hover { color: var(--brand); }
+
+  /* 오늘의 매일성경(청매) 바로가기 */
+  .word-call {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: 12px; padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brand);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .word-call:hover {
+    background: var(--brand-soft); border-color: var(--brand);
+    border-left-color: var(--brand-deep); transform: translateY(-1px);
+  }
+  .word-call .wc-ico { font-size: 19px; line-height: 1; flex-shrink: 0; }
+  .word-call .wc-txt { flex: 1; min-width: 0; }
+  .word-call strong {
+    display: block; font-size: 13.5px; font-weight: 800;
+    color: var(--brand); letter-spacing: -0.01em; line-height: 1.35;
+  }
+  .word-call small {
+    display: block; margin-top: 2px; font-size: 11.5px;
+    color: var(--ink-muted); line-height: 1.35;
+  }
+  .word-call .wc-go {
+    flex-shrink: 0; font-size: 12px; font-weight: 800;
+    color: var(--brand); white-space: nowrap;
+  }
+  .word-call.feature {
+    margin: 0 0 18px; padding: 15px 16px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    border-color: var(--brand-deep); border-left-color: #ffe9a8;
+  }
+  .word-call.feature:hover {
+    background: linear-gradient(135deg, var(--brand-deep), #16291f);
+    border-color: var(--brand-deep); border-left-color: #fff3c4;
+  }
+  .word-call.feature strong { color: #fff; font-size: 15px; }
+  .word-call.feature small { color: rgba(255, 255, 255, 0.84); font-size: 12px; }
+  .word-call.feature .wc-go { color: #ffe9a8; }
 
   /* Featured sermon item */
   .sermon-lead {
@@ -1011,6 +1053,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <button class="hero-pill" onclick="goTab('bulletin')">이번 주 주보 보기</button>
       <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
       <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
+      <a class="hero-pill" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">📖 오늘의 매일성경(청매)</a>
     </div>
     <div class="hero-dots">
       <button class="hero-dot active" aria-label="슬라이드 1" onclick="setSlide(0)"></button>
@@ -1062,6 +1105,11 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('sermon3')"><span class="post-date">12.03</span><span class="post-txt">목요열린예배 · 다음세대와 함께 드리는 찬양과 말씀</span></button></li>
           <li><button class="post-item" onclick="openPost('sermon4')"><span class="post-date">11.22</span><span class="post-txt">감사와 소망으로 기다리는 대림절의 첫걸음</span></button></li>
         </ul>
+        <a class="word-call" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">
+          <span class="wc-ico" aria-hidden="true">📖</span>
+          <span class="wc-txt"><strong>오늘의 매일성경 (청매) 보기</strong><small>성서유니온 오늘의 묵상 · 본문과 해설</small></span>
+          <span class="wc-go" aria-hidden="true">열기 ↗</span>
+        </a>
       </article>
 
       <!-- 2. 말씀묵상 & 기도나눔 -->
@@ -1307,6 +1355,11 @@ var SF_DEFAULT_VIEW = 'mobile';
     <div class="page-card">
       <h2 class="page-title">생명의 말씀 &amp; 예배 나눔</h2>
       <p class="page-sub">주일 낮 예배와 목요열린예배를 통해 선포되는 말씀의 자리입니다.</p>
+      <a class="word-call feature" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">
+        <span class="wc-ico" aria-hidden="true">📖</span>
+        <span class="wc-txt"><strong>오늘의 묵상 · 매일성경(청매) 바로가기</strong><small>성서유니온 오늘의 본문 · 해설 · 묵상나눔</small></span>
+        <span class="wc-go" aria-hidden="true">바로가기 ↗</span>
+      </a>
       <div class="info-grid">
         <div class="info-box">
           <h4>내려놓고 올라타라! (2026.11.29)</h4>

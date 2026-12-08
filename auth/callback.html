@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로그인 처리 중 · 순천하늘향기교회</title>
+<style>
+  :root { --brand:#2d5240; --brand-deep:#1f3a2d; --ink:#1c2620; --muted:#5f6b64; --line:#dfe6e1; --surface:#fff; --soft:#f4f8f5; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--soft); color: var(--ink);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
+    padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 28px 24px; text-align: center;
+    box-shadow: 0 12px 32px -18px rgba(20, 40, 30, .35);
+  }
+  .mark { width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 50%; background: var(--brand); color:#fff;
+           display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; }
+  h1 { font-size: 17px; margin: 0 0 8px; letter-spacing: -.2px; }
+  p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .spin { width: 26px; height: 26px; margin: 18px auto 4px; border-radius: 50%;
+          border: 3px solid var(--line); border-top-color: var(--brand); animation: sp .9s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .link { display: inline-block; margin-top: 16px; padding: 10px 16px; border-radius: 10px;
+          background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+  .err { color: #b4402f; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark">순</div>
+  <h1 id="ttl">로그인 처리 중입니다</h1>
+  <p id="msg">잠시만 기다려 주세요. 곧 홈페이지로 돌아갑니다.</p>
+  <div class="spin" id="spin"></div>
+  <a class="link" id="retry" href="/" hidden>홈페이지로 돌아가기</a>
+</div>
+
+<script>
+/* 카카오·네이버 로그인 콜백 (카카오/네이버 개발자센터에 등록한 Redirect URI)
+   인증코드를 중계 서버로 보내 Firebase 커스텀 토큰을 받고, 홈페이지로 넘깁니다. */
+var SF_RELAY = 'https://script.google.com/macros/s/AKfycbxsG1B9rPDuqhb7iMVqXzzcGhQXpL_kbEFNYPA79nVkpdrnjChEN1CCDLaaVwR4ujBA/exec';
+
+function q(name) {
+  var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
+  return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+}
+
+function jsonp(params, cb) {
+  var name = 'sfRelay' + Math.floor(Math.random() * 1e9);
+  var done = false;
+  var s = document.createElement('script');
+  function finish(ok, data) {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    try { delete window[name]; } catch (e) { window[name] = undefined; }
+    if (s.parentNode) s.parentNode.removeChild(s);
+    cb(ok, data);
+  }
+  var timer = setTimeout(function () { finish(false, { error: 'timeout' }); }, 25000);
+  window[name] = function (data) { finish(true, data); };
+  params.cb = name;
+  var qs = Object.keys(params).map(function (k) {
+    return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+  }).join('&');
+  s.src = SF_RELAY + '?' + qs;
+  s.onerror = function () { finish(false, { error: 'network' }); };
+  document.head.appendChild(s);
+}
+
+var code = q('code');
+var state = q('state');
+var perr = q('error');
+
+function fail(text) {
+  document.getElementById('ttl').textContent = '로그인하지 못했습니다';
+  document.getElementById('msg').innerHTML = '<span class="err">' + text + '</span>';
+  document.getElementById('spin').hidden = true;
+  var r = document.getElementById('retry');
+  r.hidden = false;
+  r.href = '/';
+}
+
+if (perr) {
+  fail('로그인이 취소되었거나 거부되었습니다. 다시 시도해 주세요.');
+} else if (!code || !state) {
+  fail('로그인 정보가 올바르지 않습니다. 홈페이지에서 다시 시도해 주세요.');
+} else {
+  jsonp({ a: 'cb', code: code, state: state }, function (ok, data) {
+    if (ok && data && data.ok && data.token) {
+      var base = data.to === 'mobile' ? '/m/' : '/';
+      location.replace(base + '?customToken=' + encodeURIComponent(data.token));
+      return;
+    }
+    var err = (data && data.error) || '';
+    if (err === 'invalid_state') {
+      fail('로그인 유효 시간이 지났습니다. 홈페이지에서 다시 시도해 주세요.');
+    } else if (err === 'timeout' || err === 'network') {
+      fail('로그인 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+    } else if (err === 'provider_not_configured') {
+      fail('아직 준비 중인 로그인입니다. 조금 뒤에 다시 시도해 주세요.');
+    } else {
+      fail('로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+  });
+}
+</script>
+</body>
+</html>

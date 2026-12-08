@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="sf-viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>순천하늘향기교회</title>
+<link rel="canonical" href="https://schfch.kr/">
+<meta name="robots" content="noindex, follow">
+<script>
+/* 화면 보기 모드: 'auto'(기본) · 'pc' · 'mobile'  |  /m/ 페이지는 'mobile'이 기본 */
+var SF_DEFAULT_VIEW = 'mobile';
+(function () {
+  var root = document.documentElement;
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('view'); } catch (e) {}
+  function getSaved() { try { return localStorage.getItem('sf_view'); } catch (e) { return null; } }
+  function saveView(v) {
+    try { if (v === 'auto') localStorage.removeItem('sf_view'); else localStorage.setItem('sf_view', v); } catch (e) {}
+  }
+  var stored = getSaved();
+  var view;
+  if (q === 'pc' || q === 'mobile') view = q;
+  else if (SF_DEFAULT_VIEW === 'mobile') view = 'mobile';
+  else view = (stored === 'pc' || stored === 'mobile') ? stored : 'auto';
+
+  function applyViewport(v) {
+    var vp = document.getElementById('sf-viewport');
+    if (!vp) return;
+    if (v === 'pc') {
+      var sw = (window.screen && window.screen.width) ? window.screen.width : 0;
+      var scale = sw ? Math.min(1, sw / 1120) : 0.35;
+      vp.setAttribute('content', 'width=1120, initial-scale=' + scale.toFixed(3));
+    } else {
+      vp.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+    }
+  }
+
+  root.setAttribute('data-view', view);
+  root.classList.toggle('force-pc', view === 'pc');
+  applyViewport(view);
+  if (q === 'pc' || q === 'mobile') saveView(q);
+
+  window.SF_getSavedView = getSaved;
+  window.SF_saveView = saveView;
+  window.SF_applyViewport = applyViewport;
+})();
+</script>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --surface-soft: #faf8f3;
+    --ink: #1f2a24;
+    --ink-muted: #5d6861;
+    --ink-faint: #8a938d;
+    --line: #e4dfd3;
+    --brand: #2d5240;
+    --brand-deep: #1e3a2c;
+    --brand-soft: #e9f0ec;
+    --accent: #b87b3d;
+    --accent-soft: #f7efe5;
+    --badge-new: #c94a38;
+    --hero-overlay: rgba(24, 38, 30, 0.56);
+    --shadow: 0 4px 18px rgba(31, 42, 36, 0.06);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151a17;
+      --surface: #1e2521;
+      --surface-soft: #252e29;
+      --ink: #eef2ef;
+      --ink-muted: #aeb8b1;
+      --ink-faint: #78847c;
+      --line: #2e3832;
+      --brand: #5fa07e;
+      --brand-deep: #3d7559;
+      --brand-soft: #22352b;
+      --accent: #d99b58;
+      --accent-soft: #31271c;
+      --badge-new: #e06352;
+      --hero-overlay: rgba(12, 18, 15, 0.65);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-header { background: rgba(24, 30, 27, 0.92); }
+  }
+  .header-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    color: #fff; display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(45, 82, 64, 0.25);
+  }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .brand-sub { font-size: 11px; color: var(--brand); font-weight: 600; letter-spacing: -0.01em; }
+  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+
+  .nav-desktop {
+    display: none; gap: 6px; align-items: center;
+  }
+  .nav-btn {
+    padding: 8px 13px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--ink-muted);
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--brand-soft); color: var(--brand);
+  }
+  .header-cta {
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--brand); color: #fff;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  @media (min-width: 820px) {
+    .nav-desktop { display: flex; }
+  }
+
+  /* Mobile horizontal nav */
+  .nav-mobile {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    padding: 8px 16px 10px; border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .nav-mobile::-webkit-scrollbar { display: none; }
+  @media (min-width: 820px) { .nav-mobile { display: none; } }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(circle at 80% 25%, rgba(217, 155, 88, 0.36), transparent 48%),
+      radial-gradient(circle at 18% 80%, rgba(95, 160, 126, 0.35), transparent 52%),
+      linear-gradient(135deg, #274435 0%, #3d5d48 52%, #6d5841 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1120px; margin: 0 auto;
+    padding: 40px 20px 44px;
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+  @media (min-width: 820px) {
+    .hero-inner { padding: 56px 24px 60px; }
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.24);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    margin: 0 0 10px;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: clamp(22px, 4.4vw, 34px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.35;
+  }
+  .hero-desc {
+    margin: 0 auto 22px; max-width: 560px;
+    font-size: 14px; color: rgba(255,255,255,0.88);
+  }
+  .hero-pills {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .hero-pill {
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.26);
+    color: #fff;
+    transition: background .15s;
+  }
+  .hero-pill.primary {
+    background: #fff; color: #1e3a2c; border-color: #fff;
+  }
+  .hero-dots {
+    display: flex; justify-content: center; gap: 7px; margin-top: 22px;
+  }
+  .hero-dot {
+    width: 8px; height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.4); transition: width .2s, background .2s;
+  }
+  .hero-dot.active { width: 22px; background: #fff; }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px; margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* 6-card Grid (inspired by 광양사랑의교회) */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1020px) {
+    .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-title {
+    margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .new-badge {
+    display: inline-grid; place-items: center;
+    width: 17px; height: 17px; border-radius: 4px;
+    background: var(--badge-new); color: #fff;
+    font-size: 10px; font-weight: 800;
+  }
+  .card-more {
+    font-size: 12px; font-weight: 600; color: var(--ink-faint);
+  }
+  .card-more:hover { color: var(--brand); }
+
+  /* Featured sermon item */
+  .sermon-lead {
+    display: flex; gap: 12px; align-items: center;
+    padding: 10px; border-radius: 12px;
+    background: var(--surface-soft); margin-bottom: 10px;
+    text-align: left; width: 100%;
+  }
+  .sermon-thumb {
+    width: 84px; height: 56px; border-radius: 9px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--brand), #4f7761);
+    color: #fff; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    font-size: 11px; font-weight: 700; text-align: center; padding: 4px;
+  }
+  .sermon-lead-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .sermon-lead-meta { font-size: 12px; color: var(--ink-muted); }
+
+  .post-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .post-item {
+    display: flex; align-items: baseline; gap: 8px;
+    font-size: 13.5px; text-align: left; width: 100%;
+    padding: 4px 0;
+  }
+  .post-item:hover .post-txt { color: var(--brand); text-decoration: underline; }
+  .post-date {
+    font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .post-txt {
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* Sharing photo tiles */
+  .tile-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 12px;
+  }
+  .photo-tile {
+    aspect-ratio: 4/3; border-radius: 10px;
+    padding: 8px; color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    font-size: 11.5px; font-weight: 700; text-align: left;
+    position: relative; overflow: hidden;
+  }
+  .photo-tile span { position: relative; z-index: 1; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+  .t1 { background: linear-gradient(145deg, #3c5d4c, #253b2f); }
+  .t2 { background: linear-gradient(145deg, #4b6578, #2c3e4c); }
+  .t3 { background: linear-gradient(145deg, #8c6b43, #5c4427); }
+  .t4 { background: linear-gradient(145deg, #5f7662, #384a3b); }
+  .t5 { background: linear-gradient(145deg, #495d69, #2b3840); }
+  .t6 { background: linear-gradient(145deg, #9b825d, #655237); }
+
+  .sub-links {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px;
+    padding-top: 10px; border-top: 1px dashed var(--line);
+    font-size: 13px; color: var(--ink-muted);
+  }
+  .sub-links button { text-align: left; padding: 3px 0; font-weight: 500; }
+  .sub-links button:hover { color: var(--brand); }
+
+  /* Faith journey cards */
+  .journey-cards {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 12px;
+  }
+  .journey-card {
+    border-radius: 11px; padding: 10px 8px; min-height: 104px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: #fff; text-align: left; font-size: 11.5px; line-height: 1.35;
+  }
+  .j1 { background: linear-gradient(160deg, #5d7a64, #2f4736); }
+  .j2 { background: linear-gradient(160deg, #91714f, #57412b); }
+  .j3 { background: linear-gradient(160deg, #4b6376, #283947); }
+  .journey-tag { font-size: 10px; opacity: 0.85; font-weight: 700; }
+
+  .quick-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  .quick-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 10px; border-radius: 10px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 600; text-align: left;
+  }
+  .quick-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .quick-tag {
+    font-size: 10px; font-weight: 800; color: var(--brand);
+    background: var(--brand-soft); padding: 2px 6px; border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Online Bulletin Banner */
+  .bulletin-banner {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    color: #fff; width: 100%; text-align: left;
+  }
+  .bulletin-banner strong { font-size: 14px; display: block; }
+  .bulletin-banner span { font-size: 12px; opacity: 0.85; }
+  .bulletin-go { font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+  /* Worship times strip */
+  .worship-strip {
+    margin-top: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .worship-strip { grid-template-columns: 1.4fr 1fr; align-items: center; }
+  }
+  .worship-times {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .w-box {
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px; text-align: center;
+  }
+  .w-box strong { display: block; font-size: 12.5px; color: var(--brand); margin-bottom: 2px; }
+  .w-box span { font-size: 13.5px; font-weight: 700; }
+  .offering-box {
+    background: var(--accent-soft); border: 1px solid rgba(184, 123, 61, 0.28);
+    border-radius: 12px; padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .offering-box small { display: block; font-size: 11.5px; color: var(--accent); font-weight: 700; }
+  .offering-box strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .copy-btn {
+    padding: 7px 11px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Subpages */
+  .page-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .page-title {
+    margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .page-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-muted); }
+  .info-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .info-box {
+    background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px;
+  }
+  .info-box h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--brand); }
+  .info-box p, .info-box li { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+  .info-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+  .bulletin-table {
+    width: 100%; border-collapse: collapse; font-size: 13.5px;
+  }
+  .bulletin-table th, .bulletin-table td {
+    padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left;
+  }
+  .bulletin-table th { color: var(--ink-muted); font-weight: 600; width: 34%; }
+
+  /* Form */
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .form-row input, .form-row textarea, .form-row select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-soft);
+    color: var(--ink); font: inherit; font-size: 14px;
+  }
+  .submit-btn {
+    padding: 11px 18px; border-radius: 10px;
+    background: var(--brand); color: #fff; font-weight: 700; font-size: 14px;
+  }
+  .saved-note {
+    margin-top: 10px; font-size: 13px; color: var(--brand); font-weight: 600;
+  }
+
+  /* Footer bar */
+  .contact-bar {
+    margin-top: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13px; color: var(--ink-muted);
+  }
+  .map-links { display: flex; flex-wrap: wrap; gap: 7px; }
+  .map-chip {
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #fff;
+  }
+  .m-naver { background: #2db400; }
+  .m-kakao { background: #d6a400; color: #1f1b0a; }
+  .m-google { background: #4a6b82; }
+  .m-call { background: var(--brand); }
+
+  footer {
+    background: #1f2a24; color: #c7d1cb;
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+    font-size: 12px;
+  }
+  .footer-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(15, 20, 17, 0.58);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; max-width: 540px; width: 100%;
+    max-height: 82vh; overflow-y: auto; padding: 20px;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .modal-head h3 { margin: 0; font-size: 17px; }
+  .modal-close {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--surface-soft); font-weight: 700;
+  }
+  .modal-body { font-size: 14px; color: var(--ink-muted); white-space: pre-line; }
+
+  /* ===== 화면 보기 전환 (PC버전 / 모바일버전) ===== */
+  .util-bar {
+    max-width: 1120px; margin: 0 auto;
+    padding: 6px 16px 0;
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    font-size: 11.5px; color: var(--ink-faint);
+  }
+  .util-bar .util-label { margin-right: auto; font-weight: 600; letter-spacing: -0.01em; }
+  .view-switch {
+    display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+  }
+  .view-btn {
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; color: var(--ink-muted); white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .view-btn:hover { color: var(--brand); }
+  .view-btn[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  .footer-view {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    width: 100%;
+  }
+  .footer-view .view-label { margin-right: 4px; font-size: 11.5px; }
+  .footer-view .view-btn { border: 1px solid rgba(255,255,255,0.3); color: #dfe7e1; }
+  .footer-view .view-btn[aria-pressed="true"] { background: #fff; color: #1f2a24; border-color: #fff; }
+
+  /* 모바일버전 하단 고정 퀵바 */
+  .mobile-quickbar {
+    display: none;
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(430px, 100%); z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    box-shadow: 0 -6px 18px rgba(31, 42, 36, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .mobile-quickbar { background: rgba(24, 30, 27, 0.96); }
+  }
+  .qb-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 4px; border-radius: 10px; text-align: center;
+    font-size: 11px; font-weight: 700; color: var(--ink-muted);
+  }
+  .qb-btn .qb-ico { font-size: 17px; line-height: 1.1; }
+  .qb-btn:hover, .qb-btn:active { background: var(--brand-soft); color: var(--brand); }
+
+  /* ----- 모바일버전: PC에서도 430px 모바일 프레임으로 표시 ----- */
+  html[data-view="mobile"] { background: #dfe4de; }
+  @media (prefers-color-scheme: dark) { html[data-view="mobile"] { background: #10140f; } }
+  html[data-view="mobile"] body {
+    max-width: 430px; margin: 0 auto; min-height: 100vh;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.16);
+  }
+  @media (max-width: 460px) { html[data-view="mobile"] body { box-shadow: none; } }
+  html[data-view="mobile"] .util-bar { padding: 6px 14px 0; }
+  html[data-view="mobile"] .util-bar .util-label { display: none; }
+  html[data-view="mobile"] .header-inner { padding: 10px 14px; }
+  html[data-view="mobile"] .brand-sub { font-size: 10px; }
+  html[data-view="mobile"] .brand-name { font-size: 16px; }
+  html[data-view="mobile"] .header-cta { padding: 7px 11px; font-size: 12px; }
+  html[data-view="mobile"] .nav-desktop { display: none !important; }
+  html[data-view="mobile"] .nav-mobile { display: flex !important; }
+  html[data-view="mobile"] .hero-inner { padding: 30px 16px 34px; }
+  html[data-view="mobile"] .hero-title { font-size: 23px; }
+  html[data-view="mobile"] .hero-desc { font-size: 13px; }
+  html[data-view="mobile"] .container { padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
+  html[data-view="mobile"] .bento-grid { grid-template-columns: 1fr !important; gap: 12px; }
+  html[data-view="mobile"] .worship-strip { grid-template-columns: 1fr !important; padding: 14px; }
+  html[data-view="mobile"] .worship-times { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-view="mobile"] .info-grid { grid-template-columns: 1fr !important; }
+  html[data-view="mobile"] .page-card { padding: 16px; }
+  html[data-view="mobile"] .contact-bar { padding: 12px 14px; font-size: 12px; }
+  html[data-view="mobile"] .modal-box { border-radius: 16px; }
+  html[data-view="mobile"] .mobile-quickbar { display: grid; }
+  html[data-view="mobile"] footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* ----- PC버전: 모바일 기기에서도 1120px 데스크톱 레이아웃 강제 ----- */
+  html[data-view="pc"] .nav-desktop, html.force-pc .nav-desktop { display: flex !important; }
+  html[data-view="pc"] .nav-mobile, html.force-pc .nav-mobile { display: none !important; }
+  html[data-view="pc"] .bento-grid, html.force-pc .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .worship-strip, html.force-pc .worship-strip { grid-template-columns: 1.4fr 1fr !important; align-items: center; }
+  html[data-view="pc"] .worship-times, html.force-pc .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .info-grid, html.force-pc .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .hero-inner, html.force-pc .hero-inner { padding: 56px 24px 60px; }
+  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(22px, 3vw, 34px); }
+  html[data-view="pc"] body, html.force-pc body { max-width: none; }
+  html[data-view="pc"] .mobile-quickbar, html.force-pc .mobile-quickbar { display: none !important; }
+
+  /* ----- 자동: 좁은 화면에서는 퀵바 표시 ----- */
+  @media (max-width: 819px) {
+    html[data-view="auto"] .mobile-quickbar { display: grid; }
+    html[data-view="auto"] .container { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+    html[data-view="auto"] footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="util-bar">
+    <span class="util-label">화면 보기</span>
+    <div class="view-switch" role="group" aria-label="화면 보기 방식 전환">
+      <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
+      <button class="view-btn" data-view-btn="pc" onclick="setView('pc')" aria-pressed="false">💻 PC버전</button>
+      <button class="view-btn" data-view-btn="mobile" onclick="setView('mobile')" aria-pressed="false">📱 모바일버전</button>
+    </div>
+  </div>
+  <div class="header-inner">
+    <button class="brand" onclick="goTab('home')">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 3v18M6 9h12"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-sub">대한예수교장로회(통합) · 사람을 세우는 공동체</span>
+        <span class="brand-name">순천하늘향기교회</span>
+      </span>
+    </button>
+
+    <nav class="nav-desktop" aria-label="주 메뉴">
+      <button class="nav-btn active" data-tab="home" onclick="goTab('home')">홈으로</button>
+      <button class="nav-btn" data-tab="about" onclick="goTab('about')">교회소개</button>
+      <button class="nav-btn" data-tab="word" onclick="goTab('word')">생명의말씀</button>
+      <button class="nav-btn" data-tab="nextgen" onclick="goTab('nextgen')">다음세대·선교</button>
+      <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
+      <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
+    </nav>
+
+    <button class="header-cta" onclick="goTab('visit')">새가족·기도요청</button>
+  </div>
+  <nav class="nav-mobile" aria-label="모바일 메뉴">
+    <button class="nav-btn active" data-tab="home" onclick="goTab('home')">홈으로</button>
+    <button class="nav-btn" data-tab="about" onclick="goTab('about')">교회소개</button>
+    <button class="nav-btn" data-tab="word" onclick="goTab('word')">생명의말씀</button>
+    <button class="nav-btn" data-tab="nextgen" onclick="goTab('nextgen')">다음세대·선교</button>
+    <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
+    <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
+    <h1 class="hero-title" id="hero-title">사람을 세우는 공동체, 순천하늘향기교회</h1>
+    <p class="hero-desc" id="hero-desc">건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다.</p>
+    <div class="hero-pills">
+      <button class="hero-pill primary" onclick="goTab('bulletin')">이번 주 주보 보기</button>
+      <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
+      <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
+    </div>
+    <div class="hero-dots">
+      <button class="hero-dot active" aria-label="슬라이드 1" onclick="setSlide(0)"></button>
+      <button class="hero-dot" aria-label="슬라이드 2" onclick="setSlide(1)"></button>
+      <button class="hero-dot" aria-label="슬라이드 3" onclick="setSlide(2)"></button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view-section active">
+    <div class="bento-grid">
+      <!-- 1. 생명의 말씀들 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">생명의 말씀들</h2>
+          <button class="card-more" onclick="goTab('word')">전체보기 ›</button>
+        </div>
+        <button class="sermon-lead" onclick="openPost('sermon1')">
+          <div class="sermon-thumb">이사야<br>40:12~31</div>
+          <div>
+            <div class="sermon-lead-title">내려놓고 올라타라!</div>
+            <div class="sermon-lead-meta">박용철 담임목사 · 2026.11.29 주일낮예배</div>
+          </div>
+        </button>
+        <ul class="post-list">
+          <li><button class="post-item" onclick="openPost('sermon2')"><span class="post-date">12.06</span><span class="post-txt">대림절 둘째 주일 말씀과 예배 나눔</span></button></li>
+          <li><button class="post-item" onclick="openPost('sermon3')"><span class="post-date">12.03</span><span class="post-txt">목요열린예배 · 다음세대와 함께 드리는 찬양과 말씀</span></button></li>
+          <li><button class="post-item" onclick="openPost('sermon4')"><span class="post-date">11.22</span><span class="post-txt">감사와 소망으로 기다리는 대림절의 첫걸음</span></button></li>
+        </ul>
+      </article>
+
+      <!-- 2. 말씀묵상 & 기도나눔 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">교회 소식 &amp; 기도 <span class="new-badge">N</span></h2>
+          <button class="card-more" onclick="goTab('bulletin')">전체보기 ›</button>
+        </div>
+        <ul class="post-list">
+          <li><button class="post-item" onclick="openPost('news1')"><span class="post-date">12월</span><span class="post-txt">2027 믿음의세대 겨울캠프 &amp; 학교불씨운동 준비</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
+          <li><button class="post-item" onclick="openPost('news4')"><span class="post-date">12.25</span><span class="post-txt">성탄절 축하예배 및 12.31 송구영신예배 안내</span></button></li>
+          <li><button class="post-item" onclick="openPost('news5')"><span class="post-date">선교</span><span class="post-txt">필리핀 3개 선교지 &amp; 순천 CYA · 번개탄TV 협력 후원</span></button></li>
+        </ul>
+      </article>
+
+      <!-- 3. 담임목사 목회비전 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">목회비전 · 하늘향기 칼럼 <span class="new-badge">N</span></h2>
+          <button class="card-more" onclick="goTab('about')">전체보기 ›</button>
+        </div>
+        <ul class="post-list">
+          <li><button class="post-item" onclick="openPost('col1')"><span class="post-date">비전</span><span class="post-txt">하나님과의 친밀함, 영적 풍성한 열매를 맺는 교회</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('col2')"><span class="post-date">선교</span><span class="post-txt">선교는 누구나 할 수 있으며, 당신은 보내는 선교사입니다</span></button></li>
+          <li><button class="post-item" onclick="openPost('col3')"><span class="post-date">사명</span><span class="post-txt">한 손에는 복음, 한 손에는 실력을 갖춘 다음세대</span></button></li>
+          <li><button class="post-item" onclick="openPost('col4')"><span class="post-date">헌신</span><span class="post-txt">교회 재정의 50%는 선교를, 50%는 다음세대를 위해</span></button></li>
+          <li><button class="post-item" onclick="openPost('col5')"><span class="post-date">연혁</span><span class="post-txt">2016년 1월 순천 용당동에서 시작된 하늘향기의 발걸음</span></button></li>
+        </ul>
+      </article>
+
+      <!-- 4. 하늘향기 나눔있는곳 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">하늘향기 나눔있는곳</h2>
+          <button class="card-more" onclick="goTab('nextgen')">사역 보기 ›</button>
+        </div>
+        <div class="tile-grid">
+          <button class="photo-tile t1" onclick="goTab('nextgen')"><span>믿음의세대</span></button>
+          <button class="photo-tile t2" onclick="goTab('nextgen')"><span>어깨동무학교</span></button>
+          <button class="photo-tile t3" onclick="goTab('nextgen')"><span>하늘향기스쿨</span></button>
+          <button class="photo-tile t4" onclick="goTab('nextgen')"><span>목요열린예배</span></button>
+          <button class="photo-tile t5" onclick="goTab('nextgen')"><span>필리핀 선교</span></button>
+          <button class="photo-tile t6" onclick="goTab('nextgen')"><span>순천 CYA</span></button>
+        </div>
+        <div class="sub-links">
+          <button onclick="goTab('nextgen')">· 다음세대 사역</button>
+          <button onclick="goTab('nextgen')">· 해외·기관 선교</button>
+          <button onclick="goTab('bulletin')">· 12월 교회 일정</button>
+          <button onclick="goTab('about')">· 교회 5대 비전</button>
+        </div>
+      </article>
+
+      <!-- 5. 함께 걷는 신앙의 자리 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">함께 걷는 신앙의 자리</h2>
+          <button class="card-more" onclick="goTab('visit')">안내 보기 ›</button>
+        </div>
+        <div class="journey-cards">
+          <button class="journey-card j1" onclick="openPost('col1')">
+            <span class="journey-tag">친밀함</span>
+            <span>인격적인 하나님을 만나 뜻을 구하고 행하는 성도</span>
+          </button>
+          <button class="journey-card j2" onclick="openPost('col2')">
+            <span class="journey-tag">보내는 선교사</span>
+            <span>기도와 물질의 1%로 함께하는 축복의 통로</span>
+          </button>
+          <button class="journey-card j3" onclick="goTab('nextgen')">
+            <span class="journey-tag">다음세대</span>
+            <span>깨어진 가정과 민족을 세우는 믿음의 일꾼</span>
+          </button>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="goTab('visit')"><span class="quick-tag">등록</span>새가족 안내</button>
+          <button class="quick-btn" onclick="goTab('visit')"><span class="quick-tag">기도</span>기도제목 나누기</button>
+          <button class="quick-btn" onclick="goTab('about')"><span class="quick-tag">예배</span>주일·목요예배</button>
+          <button class="quick-btn" onclick="goTab('nextgen')"><span class="quick-tag">캠프</span>2027 겨울캠프</button>
+        </div>
+      </article>
+
+      <!-- 6. 예배 안내 & 온라인 주보 -->
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">예배 &amp; 온라인 주보</h2>
+          <button class="card-more" onclick="goTab('bulletin')">주보 전문 ›</button>
+        </div>
+        <ul class="post-list" style="margin-bottom: 14px;">
+          <li class="post-item"><span class="post-date">주일낮</span><span class="post-txt">오전 10:40 · 순천하늘향기교회 예배실</span></li>
+          <li class="post-item"><span class="post-date">성경공부</span><span class="post-txt">주일 오후 14:00 · 말씀과 삶 나눔</span></li>
+          <li class="post-item"><span class="post-date">목요예배</span><span class="post-txt">매주 목요일 오후 19:30 · 목요열린예배</span></li>
+          <li class="post-item"><span class="post-date">새벽기도</span><span class="post-txt">매일 새벽 05:30 · 기도의 자리</span></li>
+        </ul>
+        <button class="bulletin-banner" onclick="goTab('bulletin')">
+          <div>
+            <strong>📖 온라인 주보</strong>
+            <span>제10권 48호 주보 · 예배 순서와 소식 보기</span>
+          </div>
+          <span class="bulletin-go">주보 보기 ›</span>
+        </button>
+      </article>
+    </div>
+
+    <!-- 예배시간 & 헌금 계좌 바 -->
+    <div class="worship-strip">
+      <div class="worship-times">
+        <div class="w-box"><strong>주일 낮 예배</strong><span>오전 10:40</span></div>
+        <div class="w-box"><strong>주일 성경공부</strong><span>오후 14:00</span></div>
+        <div class="w-box"><strong>목요 열린예배</strong><span>오후 19:30</span></div>
+        <div class="w-box"><strong>새벽 기도회</strong><span>새벽 05:30</span></div>
+      </div>
+      <div class="offering-box">
+        <div>
+          <small>온라인 헌금 계좌 (농협 · 순천하늘향기교회)</small>
+          <strong id="acct-num" style="user-select: all;">351-0883-3753-93</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 연락처 & 지도 -->
+    <div class="contact-bar">
+      <div>전남 순천시 삼산로 102 송암빌딩 3층 (용당동) &nbsp;|&nbsp; ☎ 070-4843-7505 · 010-6644-2326 &nbsp;|&nbsp; ✉ byc1969@hanmail.net</div>
+      <div class="map-links">
+        <a class="map-chip m-call" href="tel:01066442326">목양실 전화</a>
+        <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank">네이버 지도</a>
+        <a class="map-chip m-kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank">카카오맵</a>
+        <a class="map-chip m-google" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%82%A8+%EC%88%9C%EC%B2%9C%EC%8B%9C+%EC%82%BC%EC%82%B0%EB%A1%9C+102" target="_blank">구글 지도</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT VIEW -->
+  <section id="view-about" class="view-section">
+    <div class="page-card">
+      <h2 class="page-title">순천하늘향기교회 소개</h2>
+      <p class="page-sub">대한예수교장로회(통합) 순천노회 소속 · 담임 박용철 목사</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>교회 비전과 걸어온 길</h4>
+          <p>순천하늘향기교회는 2016년 1월 3일 순천시 삼산로 102 송암빌딩 3층에서 개척예배를 드리고, 2016년 4월 26일 순천노회 허락을 받아 설립예배를 드렸습니다.<br><br>“하나님과의 친밀함”으로 인격적인 하나님을 만나고, 그분의 뜻을 구하고 알고 행하여 영적 풍성한 열매를 맺는 성도와 교회가 되기를 힘씁니다.</p>
+        </div>
+        <div class="info-box">
+          <h4>2026 교회 표어: 사람을 세우는 공동체</h4>
+          <ul>
+            <li>영혼구원과 제자삼는 교회</li>
+            <li>자녀교육을 책임지는 교회</li>
+            <li>지역사회를 섬기는 교회</li>
+            <li>연합을 이루는 교회</li>
+            <li>통일 후 교육을 책임지는 교회</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>우리의 사명 선언</h4>
+          <p>영적 예배로 하나님께 대한 사랑을 고백하고, 지역사회 봉사를 통해 그 사랑을 나타내며, 가르쳐 지키게 함으로 성숙한 성도가 되게 하여 교회에서는 헌신의 사명을 다하며 세상에 대하여는 선교의 사명을 다하는 교회가 되자.</p>
+        </div>
+        <div class="info-box">
+          <h4>예배 시간 안내</h4>
+          <ul>
+            <li><strong>주일 낮 예배</strong> : 주일 오전 10:40</li>
+            <li><strong>주일 성경공부</strong> : 주일 오후 14:00</li>
+            <li><strong>목요 열린예배</strong> : 목요일 오후 19:30</li>
+            <li><strong>새벽 기도회</strong> : 매일 새벽 05:30</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORD VIEW -->
+  <section id="view-word" class="view-section">
+    <div class="page-card">
+      <h2 class="page-title">생명의 말씀 &amp; 예배 나눔</h2>
+      <p class="page-sub">주일 낮 예배와 목요열린예배를 통해 선포되는 말씀의 자리입니다.</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>내려놓고 올라타라! (2026.11.29)</h4>
+          <p><strong>본문</strong> 이사야 40장 12절 ~ 31절<br><strong>설교</strong> 박용철 담임목사<br><br>우리의 힘과 염려를 내려놓고, 오직 여호와를 앙망하는 자에게 주시는 새 힘을 붙들고 올라타는 믿음의 결단을 나눕니다.</p>
+        </div>
+        <div class="info-box">
+          <h4>목요열린예배 (매주 목요일 19:30)</h4>
+          <p>다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. (12월 말씀 나눔: 최유빈, 임우현, 박용철, 박성경)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXTGEN & MISSION VIEW -->
+  <section id="view-nextgen" class="view-section">
+    <div class="page-card">
+      <h2 class="page-title">다음세대 사역 &amp; 국내외 선교</h2>
+      <p class="page-sub">재정의 50%는 선교를 위해, 50%는 다음세대를 위해 사용합니다.</p>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>다음세대 &amp; 대안교육 사역</h4>
+          <ul>
+            <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 다음세대가 복음과 실력을 함께 세워가는 대안교육 공동체</li>
+            <li><strong>믿음의세대</strong>: 예배자 훈련 및 2027 겨울캠프 · 학교불씨운동 준비</li>
+            <li><strong>순천 CYA &amp; 번개탄TV</strong>: 청소년 상담·문화·방송 사역 협력 (임우현 목사)</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h4>해외 선교 후원</h4>
+          <ul>
+            <li><strong>필리핀 씨티홈교회</strong>: 방과후 학교 사역 (허정봉 · 최정성 선교사)</li>
+            <li><strong>필리핀 세부교회</strong>: 대학생 사역 및 새틀라이트 교회 (김승석 · 이춘실 선교사)</li>
+            <li><strong>필리핀 Jesus the Light of the World Church</strong>: 현지 사역 (로렌스 목사 · 임진수 선교사)</li>
+            <li><strong>성서유니온</strong>: 말씀 묵상 사역 후원</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BULLETIN VIEW -->
+  <section id="view-bulletin" class="view-section">
+    <div class="page-card">
+      <h2 class="page-title">온라인 주보 (제10권 48호)</h2>
+      <p class="page-sub">2026년 11월 29일 주일 낮 예배 순서 및 교회 소식</p>
+      <table class="bulletin-table">
+        <tr><th>경배와 찬양</th><td>다 함께</td></tr>
+        <tr><th>예배로의 초대</th><td>박용철 목사</td></tr>
+        <tr><th>찬송 / 교독문</th><td>찬송 40장 · 교독문 115번(구주강림 1)</td></tr>
+        <tr><th>신앙고백 / 찬송</th><td>사도신경 · 찬송 104장</td></tr>
+        <tr><th>대표기도</th><td>박주원 청년</td></tr>
+        <tr><th>성경봉독</th><td>이사야 40장 12절 ~ 31절</td></tr>
+        <tr><th>말씀선포</th><td>“내려놓고 올라타라!” (박용철 목사)</td></tr>
+        <tr><th>찬송 · 봉헌 · 축도</th><td>찬송 370장 · 박용철 목사</td></tr>
+      </table>
+      <div class="info-box" style="margin-top: 16px;">
+        <h4>함께 기도할 제목</h4>
+        <ul>
+          <li>다음세대를 통해 깨어진 가정, 공동체, 교회를 세워 민족과 열방을 세우는 순천하늘향기교회, 어깨동무학교, 믿음의세대가 되도록</li>
+          <li>협력하는 순천CYA, 어깨동무 사역원, 임우현 목사님과 선교사님들을 위하여</li>
+          <li>12월 사역 일정 (12/15 노회교육훈련부 전체모임, 12/25 성탄절, 12/31 송구영신예배)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT & REQUEST VIEW -->
+  <section id="view-visit" class="view-section">
+    <div class="page-card">
+      <h2 class="page-title">오시는 길 · 새가족 &amp; 기도요청</h2>
+      <p class="page-sub">전라남도 순천시 삼산로 102 송암빌딩 3층 (용당동) · 070-4843-7505 / 010-6644-2326</p>
+      <div class="map-links" style="margin-bottom: 18px;">
+        <a class="map-chip m-call" href="tel:01066442326">전화 연결</a>
+        <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank">네이버 지도</a>
+        <a class="map-chip m-kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank">카카오맵</a>
+        <a class="map-chip m-google" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%82%A8+%EC%88%9C%EC%B2%9C%EC%8B%9C+%EC%82%BC%EC%82%B0%EB%A1%9C+102" target="_blank">구글 지도</a>
+      </div>
+
+      <div class="info-box">
+        <h4>새가족 등록 / 기도제목 남기기</h4>
+        <div class="form-row">
+          <label for="req-type">구분</label>
+          <select id="req-type">
+            <option value="새가족 방문/등록 문의">새가족 방문/등록 문의</option>
+            <option value="기도제목 나눔">기도제목 나눔</option>
+            <option value="다음세대·어깨동무학교 문의">다음세대·어깨동무학교 문의</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="req-name">성함 / 연락처</label>
+          <input id="req-name" type="text" placeholder="예: 홍길동 (010-0000-0000)">
+        </div>
+        <div class="form-row">
+          <label for="req-msg">내용</label>
+          <textarea id="req-msg" rows="3" placeholder="기도제목이나 궁금한 점을 남겨 주세요."></textarea>
+        </div>
+        <button class="submit-btn" onclick="saveRequest()">목양실에 남기기</button>
+        <div id="saved-note" class="saved-note"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 모바일버전 하단 고정 퀵바 -->
+<nav class="mobile-quickbar" aria-label="빠른 메뉴">
+  <button class="qb-btn" onclick="goTab('about')"><span class="qb-ico" aria-hidden="true">⛪</span><span>예배안내</span></button>
+  <button class="qb-btn" onclick="goTab('bulletin')"><span class="qb-ico" aria-hidden="true">📖</span><span>주보</span></button>
+  <a class="qb-btn" href="tel:01066442326"><span class="qb-ico" aria-hidden="true">📞</span><span>전화</span></a>
+  <button class="qb-btn" onclick="goTab('visit')"><span class="qb-ico" aria-hidden="true">📍</span><span>오시는길</span></button>
+</nav>
+
+<footer>
+  <div class="footer-inner">
+    <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
+    <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>
+    <div class="footer-view">
+      <span class="view-label">화면 보기</span>
+      <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
+      <button class="view-btn" data-view-btn="pc" onclick="setView('pc')" aria-pressed="false">💻 PC버전</button>
+      <button class="view-btn" data-view-btn="mobile" onclick="setView('mobile')" aria-pressed="false">📱 모바일버전</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div id="modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modal-title">제목</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    badge: "2026 교회 표어 · 순천노회 소속",
+    title: "사람을 세우는 공동체, 순천하늘향기교회",
+    desc: "건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다."
+  },
+  {
+    badge: "하나님과의 친밀함 · 선교적 교회",
+    title: "재정의 50%는 선교, 50%는 다음세대",
+    desc: "하늘향기스쿨과 어깨동무학교, 믿음의세대와 해외 3개 선교지를 통해 민족과 열방을 섬깁니다."
+  },
+  {
+    badge: "환영합니다 · 주일 오전 10:40",
+    title: "처음 오신 분들도 편안히 머무는 예배의 자리",
+    desc: "영적 예배로 사랑을 고백하고 지역사회와 다음세대를 섬기는 순천하늘향기교회에 오신 것을 환영합니다."
+  }
+];
+
+const POSTS = {
+  sermon1: {
+    title: "내려놓고 올라타라! (박용철 목사 · 2026.11.29)",
+    body: "본문: 이사야 40장 12절 ~ 31절\n\n오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요.\n내 생각과 염려를 내려놓고 하나님의 약속 위에 올라타는 한 주가 되기를 축복합니다."
+  },
+  sermon2: {
+    title: "대림절 둘째 주일 말씀과 예배 나눔 (12.06)",
+    body: "다시 오실 예수 그리스도를 기다리며 회개와 감사와 소망 가운데 드리는 대림절 예배입니다.\n주일 낮 예배는 매주 오전 10시 40분에 드립니다."
+  },
+  sermon3: {
+    title: "목요열린예배 · 다음세대와 함께 드리는 예배",
+    body: "매주 목요일 오후 7시 30분, 드로잉 워십팀·물댄동산과 함께 찬양하고 말씀을 나누는 목요열린예배입니다."
+  },
+  sermon4: {
+    title: "감사와 소망으로 기다리는 대림절의 첫걸음",
+    body: "한 해를 돌아보며 은혜를 기억하고, 다음세대를 향한 하나님의 부르심 앞에 새롭게 서는 시간입니다."
+  },
+  news1: {
+    title: "2027 믿음의세대 겨울캠프 & 학교불씨운동",
+    body: "2026년 정기모임(주일 오후 5시)과 예배자 훈련에 이어, 2027년 학교불씨운동과 순천노회 연합회 겨울캠프를 준비하고 있습니다. 많은 기도와 동역 부탁드립니다."
+  },
+  news2: {
+    title: "순천 어깨동무학교 CMS 200구좌 후원 기도제목",
+    body: "다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요."
+  },
+  news3: {
+    title: "12월 노회 및 교육훈련부 사역 일정",
+    body: "• 12월 3일: 교육훈련부 정책세미나(서울)\n• 12월 7일: 번개탄 홈커밍데이(평촌)\n• 12월 8일: 총회교육훈련부 세미나(대전)\n• 12월 15일: 노회교육훈련부 전체모임(노회관)\n• 12월 22일: 교육훈련부 부서모임"
+  },
+  news4: {
+    title: "성탄절 & 송구영신예배 안내",
+    body: "• 12월 25일(금): 성탄절 축하예배\n• 12월 31일(목): 송구영신예배\n한 해를 감사로 마무리하고 새해를 말씀과 기도로 맞이합니다."
+  },
+  news5: {
+    title: "국내외 협력 선교 안내",
+    body: "순천하늘향기교회는 필리핀 씨티홈교회(허정봉 선교사), 세부교회(김승석 선교사), 예수빛교회(임진수 선교사), 순천 CYA, 번개탄TV, 성서유니온을 함께 후원하고 있습니다."
+  },
+  col1: {
+    title: "하나님과의 친밀함, 영적 풍성한 열매",
+    body: "순천하늘향기교회와 성도는 건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회를 추구합니다."
+  },
+  col2: {
+    title: "당신은 보내는 선교사입니다",
+    body: "선교는 누구나 할 수 있으며 누구나 해야 합니다. 모든 분들이 물질후원의 1%라도 함께 해주시기를 소망하며, 기도와 물질의 후원부대가 되어 주시길 바랍니다."
+  },
+  col3: {
+    title: "한 손에는 복음, 한 손에는 실력",
+    body: "자녀교육과 대안교육을 책임지며 지역사회를 섬기고, 통일 이후의 세대까지 준비하는 교육선교 공동체입니다."
+  },
+  col4: {
+    title: "재정의 50% 선교 · 50% 다음세대",
+    body: "교회의 재정을 건물이나 자체 유지에만 쓰지 않고, 절반은 선교지를 향해, 절반은 다음세대를 세우는 일에 흘려보냅니다."
+  },
+  col5: {
+    title: "2016년부터 이어진 순천하늘향기교회 발걸음",
+    body: "2016년 1월 3일 개척예배와 4월 26일 설립예배 이후 지금까지 순천 용당동에서 다음세대와 가정을 세우는 사역을 이어가고 있습니다."
+  }
+};
+
+function goTab(tab) {
+  document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('view-' + tab);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setSlide(idx) {
+  const s = SLIDES[idx] || SLIDES[0];
+  document.getElementById('hero-badge').textContent = s.badge;
+  document.getElementById('hero-title').textContent = s.title;
+  document.getElementById('hero-desc').textContent = s.desc;
+  document.querySelectorAll('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+let slideIdx = 0;
+setInterval(() => {
+  slideIdx = (slideIdx + 1) % SLIDES.length;
+  setSlide(slideIdx);
+}, 6000);
+
+function openPost(key) {
+  const p = POSTS[key];
+  if (!p) return;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-body').textContent = p.body;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function saveRequest() {
+  const type = document.getElementById('req-type').value;
+  const name = document.getElementById('req-name').value.trim();
+  const msg = document.getElementById('req-msg').value.trim();
+  if (!name || !msg) {
+    document.getElementById('saved-note').textContent = "성함/연락처와 내용을 입력해 주세요.";
+    return;
+  }
+  const entry = { type, name, msg, at: new Date().toISOString() };
+  try {
+    const prev = JSON.parse(localStorage.getItem('church_requests') || '[]');
+    prev.unshift(entry);
+    localStorage.setItem('church_requests', JSON.stringify(prev.slice(0, 20)));
+  } catch (e) {}
+  document.getElementById('req-name').value = '';
+  document.getElementById('req-msg').value = '';
+  document.getElementById('saved-note').textContent = "저장되었습니다! (현재 시안에서는 기기 내 임시 저장되며, 실제 웹사이트 연결 시 목양실로 바로 전송되도록 연동할 수 있어요.)";
+}
+
+/* ===== 화면 보기 전환 (PC버전 / 모바일버전 / 자동) ===== */
+function currentView() {
+  return document.documentElement.getAttribute('data-view') || 'auto';
+}
+
+function syncViewButtons() {
+  var v = currentView();
+  document.querySelectorAll('[data-view-btn]').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.getAttribute('data-view-btn') === v ? 'true' : 'false');
+  });
+}
+
+function setView(v) {
+  if (v !== 'pc' && v !== 'mobile') v = 'auto';
+  var root = document.documentElement;
+  root.setAttribute('data-view', v);
+  root.classList.toggle('force-pc', v === 'pc');
+  try { if (window.SF_saveView) window.SF_saveView(v); } catch (e) {}
+  try { if (window.SF_applyViewport) window.SF_applyViewport(v); } catch (e) {}
+  syncViewButtons();
+  try {
+    var url = new URL(location.href);
+    if (v === 'auto') url.searchParams.delete('view'); else url.searchParams.set('view', v);
+    history.replaceState(null, '', url.toString());
+  } catch (e) {}
+  closeModal();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+syncViewButtons();
+window.addEventListener('load', function () {
+  try { if (window.SF_applyViewport) window.SF_applyViewport(currentView()); } catch (e) {}
+  syncViewButtons();
+});
+</script>
+</body>
+</html>

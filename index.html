@@ -2,8 +2,48 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" id="sf-viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>순천하늘향기교회</title>
+<link rel="canonical" href="https://schfch.kr/">
+<script>
+/* 화면 보기 모드: 'auto'(기본) · 'pc' · 'mobile'  |  /m/ 페이지는 'mobile'이 기본 */
+var SF_DEFAULT_VIEW = 'auto';
+(function () {
+  var root = document.documentElement;
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('view'); } catch (e) {}
+  function getSaved() { try { return localStorage.getItem('sf_view'); } catch (e) { return null; } }
+  function saveView(v) {
+    try { if (v === 'auto') localStorage.removeItem('sf_view'); else localStorage.setItem('sf_view', v); } catch (e) {}
+  }
+  var stored = getSaved();
+  var view;
+  if (q === 'pc' || q === 'mobile') view = q;
+  else if (SF_DEFAULT_VIEW === 'mobile') view = 'mobile';
+  else view = (stored === 'pc' || stored === 'mobile') ? stored : 'auto';
+
+  function applyViewport(v) {
+    var vp = document.getElementById('sf-viewport');
+    if (!vp) return;
+    if (v === 'pc') {
+      var sw = (window.screen && window.screen.width) ? window.screen.width : 0;
+      var scale = sw ? Math.min(1, sw / 1120) : 0.35;
+      vp.setAttribute('content', 'width=1120, initial-scale=' + scale.toFixed(3));
+    } else {
+      vp.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+    }
+  }
+
+  root.setAttribute('data-view', view);
+  root.classList.toggle('force-pc', view === 'pc');
+  applyViewport(view);
+  if (q === 'pc' || q === 'mobile') saveView(q);
+
+  window.SF_getSavedView = getSaved;
+  window.SF_saveView = saveView;
+  window.SF_applyViewport = applyViewport;
+})();
+</script>
 <style>
   :root {
     --bg: #f6f4ee;
@@ -461,11 +501,120 @@
     background: var(--surface-soft); font-weight: 700;
   }
   .modal-body { font-size: 14px; color: var(--ink-muted); white-space: pre-line; }
+
+  /* ===== 화면 보기 전환 (PC버전 / 모바일버전) ===== */
+  .util-bar {
+    max-width: 1120px; margin: 0 auto;
+    padding: 6px 16px 0;
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    font-size: 11.5px; color: var(--ink-faint);
+  }
+  .util-bar .util-label { margin-right: auto; font-weight: 600; letter-spacing: -0.01em; }
+  .view-switch {
+    display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px;
+    background: var(--surface-soft); border: 1px solid var(--line);
+  }
+  .view-btn {
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; color: var(--ink-muted); white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .view-btn:hover { color: var(--brand); }
+  .view-btn[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  .footer-view {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    width: 100%;
+  }
+  .footer-view .view-label { margin-right: 4px; font-size: 11.5px; }
+  .footer-view .view-btn { border: 1px solid rgba(255,255,255,0.3); color: #dfe7e1; }
+  .footer-view .view-btn[aria-pressed="true"] { background: #fff; color: #1f2a24; border-color: #fff; }
+
+  /* 모바일버전 하단 고정 퀵바 */
+  .mobile-quickbar {
+    display: none;
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(430px, 100%); z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    box-shadow: 0 -6px 18px rgba(31, 42, 36, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .mobile-quickbar { background: rgba(24, 30, 27, 0.96); }
+  }
+  .qb-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 4px; border-radius: 10px; text-align: center;
+    font-size: 11px; font-weight: 700; color: var(--ink-muted);
+  }
+  .qb-btn .qb-ico { font-size: 17px; line-height: 1.1; }
+  .qb-btn:hover, .qb-btn:active { background: var(--brand-soft); color: var(--brand); }
+
+  /* ----- 모바일버전: PC에서도 430px 모바일 프레임으로 표시 ----- */
+  html[data-view="mobile"] { background: #dfe4de; }
+  @media (prefers-color-scheme: dark) { html[data-view="mobile"] { background: #10140f; } }
+  html[data-view="mobile"] body {
+    max-width: 430px; margin: 0 auto; min-height: 100vh;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgba(0, 0, 0, 0.16);
+  }
+  @media (max-width: 460px) { html[data-view="mobile"] body { box-shadow: none; } }
+  html[data-view="mobile"] .util-bar { padding: 6px 14px 0; }
+  html[data-view="mobile"] .util-bar .util-label { display: none; }
+  html[data-view="mobile"] .header-inner { padding: 10px 14px; }
+  html[data-view="mobile"] .brand-sub { font-size: 10px; }
+  html[data-view="mobile"] .brand-name { font-size: 16px; }
+  html[data-view="mobile"] .header-cta { padding: 7px 11px; font-size: 12px; }
+  html[data-view="mobile"] .nav-desktop { display: none !important; }
+  html[data-view="mobile"] .nav-mobile { display: flex !important; }
+  html[data-view="mobile"] .hero-inner { padding: 30px 16px 34px; }
+  html[data-view="mobile"] .hero-title { font-size: 23px; }
+  html[data-view="mobile"] .hero-desc { font-size: 13px; }
+  html[data-view="mobile"] .container { padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
+  html[data-view="mobile"] .bento-grid { grid-template-columns: 1fr !important; gap: 12px; }
+  html[data-view="mobile"] .worship-strip { grid-template-columns: 1fr !important; padding: 14px; }
+  html[data-view="mobile"] .worship-times { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-view="mobile"] .info-grid { grid-template-columns: 1fr !important; }
+  html[data-view="mobile"] .page-card { padding: 16px; }
+  html[data-view="mobile"] .contact-bar { padding: 12px 14px; font-size: 12px; }
+  html[data-view="mobile"] .modal-box { border-radius: 16px; }
+  html[data-view="mobile"] .mobile-quickbar { display: grid; }
+  html[data-view="mobile"] footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* ----- PC버전: 모바일 기기에서도 1120px 데스크톱 레이아웃 강제 ----- */
+  html[data-view="pc"] .nav-desktop, html.force-pc .nav-desktop { display: flex !important; }
+  html[data-view="pc"] .nav-mobile, html.force-pc .nav-mobile { display: none !important; }
+  html[data-view="pc"] .bento-grid, html.force-pc .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .worship-strip, html.force-pc .worship-strip { grid-template-columns: 1.4fr 1fr !important; align-items: center; }
+  html[data-view="pc"] .worship-times, html.force-pc .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .info-grid, html.force-pc .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html[data-view="pc"] .hero-inner, html.force-pc .hero-inner { padding: 56px 24px 60px; }
+  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(22px, 3vw, 34px); }
+  html[data-view="pc"] body, html.force-pc body { max-width: none; }
+  html[data-view="pc"] .mobile-quickbar, html.force-pc .mobile-quickbar { display: none !important; }
+
+  /* ----- 자동: 좁은 화면에서는 퀵바 표시 ----- */
+  @media (max-width: 819px) {
+    html[data-view="auto"] .mobile-quickbar { display: grid; }
+    html[data-view="auto"] .container { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+    html[data-view="auto"] footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  }
 </style>
 </head>
 <body>
 
 <header class="site-header">
+  <div class="util-bar">
+    <span class="util-label">화면 보기</span>
+    <div class="view-switch" role="group" aria-label="화면 보기 방식 전환">
+      <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
+      <button class="view-btn" data-view-btn="pc" onclick="setView('pc')" aria-pressed="false">💻 PC버전</button>
+      <button class="view-btn" data-view-btn="mobile" onclick="setView('mobile')" aria-pressed="false">📱 모바일버전</button>
+    </div>
+  </div>
   <div class="header-inner">
     <button class="brand" onclick="goTab('home')">
       <span class="brand-mark" aria-hidden="true">
@@ -817,10 +966,24 @@
   </section>
 </main>
 
+<!-- 모바일버전 하단 고정 퀵바 -->
+<nav class="mobile-quickbar" aria-label="빠른 메뉴">
+  <button class="qb-btn" onclick="goTab('about')"><span class="qb-ico" aria-hidden="true">⛪</span><span>예배안내</span></button>
+  <button class="qb-btn" onclick="goTab('bulletin')"><span class="qb-ico" aria-hidden="true">📖</span><span>주보</span></button>
+  <a class="qb-btn" href="tel:01066442326"><span class="qb-ico" aria-hidden="true">📞</span><span>전화</span></a>
+  <button class="qb-btn" onclick="goTab('visit')"><span class="qb-ico" aria-hidden="true">📍</span><span>오시는길</span></button>
+</nav>
+
 <footer>
   <div class="footer-inner">
     <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
     <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>
+    <div class="footer-view">
+      <span class="view-label">화면 보기</span>
+      <button class="view-btn" data-view-btn="auto" onclick="setView('auto')" aria-pressed="false">자동</button>
+      <button class="view-btn" data-view-btn="pc" onclick="setView('pc')" aria-pressed="false">💻 PC버전</button>
+      <button class="view-btn" data-view-btn="mobile" onclick="setView('mobile')" aria-pressed="false">📱 모바일버전</button>
+    </div>
   </div>
 </footer>
 
@@ -967,6 +1130,41 @@ function saveRequest() {
   document.getElementById('req-msg').value = '';
   document.getElementById('saved-note').textContent = "저장되었습니다! (현재 시안에서는 기기 내 임시 저장되며, 실제 웹사이트 연결 시 목양실로 바로 전송되도록 연동할 수 있어요.)";
 }
+
+/* ===== 화면 보기 전환 (PC버전 / 모바일버전 / 자동) ===== */
+function currentView() {
+  return document.documentElement.getAttribute('data-view') || 'auto';
+}
+
+function syncViewButtons() {
+  var v = currentView();
+  document.querySelectorAll('[data-view-btn]').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.getAttribute('data-view-btn') === v ? 'true' : 'false');
+  });
+}
+
+function setView(v) {
+  if (v !== 'pc' && v !== 'mobile') v = 'auto';
+  var root = document.documentElement;
+  root.setAttribute('data-view', v);
+  root.classList.toggle('force-pc', v === 'pc');
+  try { if (window.SF_saveView) window.SF_saveView(v); } catch (e) {}
+  try { if (window.SF_applyViewport) window.SF_applyViewport(v); } catch (e) {}
+  syncViewButtons();
+  try {
+    var url = new URL(location.href);
+    if (v === 'auto') url.searchParams.delete('view'); else url.searchParams.set('view', v);
+    history.replaceState(null, '', url.toString());
+  } catch (e) {}
+  closeModal();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+syncViewButtons();
+window.addEventListener('load', function () {
+  try { if (window.SF_applyViewport) window.SF_applyViewport(currentView()); } catch (e) {}
+  syncViewButtons();
+});
 </script>
 </body>
 </html>

@@ -333,6 +333,12 @@ var SF_DEFAULT_VIEW = 'auto';
   .word-call.feature strong { color: #fff; font-size: 15px; }
   .word-call.feature small { color: rgba(255, 255, 255, 0.84); font-size: 12px; }
   .word-call.feature .wc-go { color: #ffe9a8; }
+  .word-call strong, .word-call small { word-break: keep-all; }
+  @media (max-width: 480px) {
+    .word-call.feature { padding: 14px 15px; }
+    .word-call.feature strong { font-size: 14px; }
+    .word-call.feature .wc-go { display: none; }
+  }
 
   /* Featured sermon item */
   .sermon-lead {
@@ -1356,7 +1362,7 @@ var SF_DEFAULT_VIEW = 'auto';
       <p class="page-sub">주일 낮 예배와 목요열린예배를 통해 선포되는 말씀의 자리입니다.</p>
       <a class="word-call feature" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">
         <span class="wc-ico" aria-hidden="true">📖</span>
-        <span class="wc-txt"><strong>오늘의 묵상 · 매일성경(청매) 바로가기</strong><small>성서유니온 오늘의 본문 · 해설 · 묵상나눔</small></span>
+        <span class="wc-txt"><strong>오늘의 묵상 · 매일성경(청매)</strong><small>성서유니온 오늘의 본문 · 해설 · 묵상나눔</small></span>
         <span class="wc-go" aria-hidden="true">바로가기 ↗</span>
       </a>
       <div class="info-grid">

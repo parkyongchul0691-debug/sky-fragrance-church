@@ -1203,6 +1203,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .yt-h-side b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; }
   .yt-h-side small { font-size: 9.5px; font-weight: 700; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .yt-h-side .yt-more { margin-top: 5px; justify-content: center; text-align: center; }
+  .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--line); font-size: 11.5px; font-weight: 800; color: var(--brand); text-align: left; }
+  .card-foot:hover { background: var(--brand-soft); }
 </style>
 </head>
 <body>
@@ -1350,6 +1352,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('news4')"><span class="post-date">12.25</span><span class="post-txt">성탄절 축하예배 및 12.31 송구영신예배 안내</span></button></li>
           <li><button class="post-item" onclick="openPost('news5')"><span class="post-date">선교</span><span class="post-txt">필리핀 3개 선교지 &amp; 순천 CYA · 번개탄TV 협력 후원</span></button></li>
         </ul>
+        <button class="card-foot" type="button" onclick="goTab('visit')">🙏 기도요청 · 새가족 안내 <span aria-hidden="true">›</span></button>
       </article>
 
       <!-- 3. 담임목사 목회비전 -->
@@ -1365,6 +1368,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('col4')"><span class="post-date">헌신</span><span class="post-txt">교회 재정의 50%는 선교를, 50%는 다음세대를 위해</span></button></li>
           <li><button class="post-item" onclick="openPost('col5')"><span class="post-date">연혁</span><span class="post-txt">2016년 1월 순천 용당동에서 시작된 하늘향기의 발걸음</span></button></li>
         </ul>
+        <button class="card-foot" type="button" onclick="goTab('about')">하늘향기 칼럼 전체 보기 <span aria-hidden="true">›</span></button>
       </article>
 
       <!-- 4. 하늘향기 나눔있는곳 -->

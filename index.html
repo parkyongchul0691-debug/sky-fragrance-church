@@ -1192,6 +1192,16 @@ var SF_DEFAULT_VIEW = 'auto';
   .footer-affil img, .footer-affil .affil-mark { height: 24px; }
   .footer-view { margin-top: 8px; padding-top: 8px; }
   .footer-visits { margin-top: 8px; padding-top: 8px; }
+
+  /* 홈 카드 유튜브: 썸네일 + 설명 2단 (컴팩트) */
+  .yt-h { display: flex; gap: 9px; align-items: stretch; }
+  .yt-h .yt-lead { flex: 0 0 62%; align-self: flex-start; }
+  .yt-h .yt-play { width: 34px; height: 34px; }
+  .yt-h .yt-play::before { border-left-width: 11px; border-top-width: 6px; border-bottom-width: 6px; }
+  .yt-h-side { flex: 1 1 38%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .yt-h-side b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--ink); word-break: keep-all; }
+  .yt-h-side small { font-size: 9.5px; font-weight: 700; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .yt-h-side .yt-more { margin-top: 5px; justify-content: center; text-align: center; }
 </style>
 </head>
 <body>
@@ -1305,12 +1315,17 @@ var SF_DEFAULT_VIEW = 'auto';
             <span class="yt-brand"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#d0211a"/><path d="M11.2 5.9v8.2l7-4.1z" fill="#fff"/></svg>유튜브 설교 영상</span>
             <a class="yt-channel" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg" target="_blank" rel="noopener">채널 ↗</a>
           </div>
-          <a class="yt-lead" href="https://www.youtube.com/watch?v=ZY8yBnl1Bg4" target="_blank" rel="noopener" onclick="return openVideo(event, 'ZY8yBnl1Bg4', '2022년 1월 9일 순천하늘향기교회 주일예배')">
-            <img src="https://i.ytimg.com/vi/ZY8yBnl1Bg4/hqdefault.jpg" alt="2022년 1월 9일 순천하늘향기교회 주일예배 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
-            <span class="yt-play" aria-hidden="true"></span>
-            <span class="yt-lead-cap"><b>2022년 1월 9일 순천하늘향기교회 주일예배</b><small>2022.01.13 업로드</small></span>
-          </a>
-          <button class="yt-more" type="button" onclick="goTab('word')">최근 설교 영상 3편 더 보기 <span aria-hidden="true">›</span></button>
+          <div class="yt-h">
+            <a class="yt-lead" href="https://www.youtube.com/watch?v=ZY8yBnl1Bg4" target="_blank" rel="noopener" onclick="return openVideo(event, 'ZY8yBnl1Bg4', '2022년 1월 9일 순천하늘향기교회 주일예배')">
+              <img src="https://i.ytimg.com/vi/ZY8yBnl1Bg4/hqdefault.jpg" alt="2022년 1월 9일 순천하늘향기교회 주일예배 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
+              <span class="yt-play" aria-hidden="true"></span>
+            </a>
+            <div class="yt-h-side">
+              <b>2022년 1월 9일 순천하늘향기교회 주일예배</b>
+              <small>2022.01.13 업로드</small>
+              <button class="yt-more" type="button" onclick="goTab('word')">영상 4편 전체 보기 <span aria-hidden="true">›</span></button>
+            </div>
+          </div>
         </div>
         <a class="word-call" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">
           <span class="wc-ico" aria-hidden="true">📖</span>

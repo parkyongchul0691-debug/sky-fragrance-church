@@ -618,9 +618,17 @@ var SF_DEFAULT_VIEW = 'auto';
     background: radial-gradient(circle, rgba(255, 233, 168, 0.26), transparent 70%);
   }
   .camp-spot-poster { position: relative; z-index: 1; }
-  .camp-spot-poster img {
-    display: block; width: 100%; border-radius: 9px;
+  .spot-poster-btn {
+    display: block; width: 100%; padding: 0;
+    border-radius: 9px; overflow: hidden;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  }
+  .camp-spot-poster img {
+    display: block; width: 100%;
+  }
+  @media (max-width: 460px) {
+    .camp-spot { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 13px; }
+    .camp-spot-title { font-size: 15.5px; }
   }
   .camp-spot-body { position: relative; z-index: 1; min-width: 0; }
   .camp-spot-badge {
@@ -979,7 +987,9 @@ var SF_DEFAULT_VIEW = 'auto';
     <!-- 2027 겨울캠프 스포트라이트 -->
     <article class="camp-spot">
       <div class="camp-spot-poster">
-        <img src="images/camp-2027-poster.jpg" alt="2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터" loading="lazy">
+        <button class="spot-poster-btn" type="button" onclick="openLightbox('images/camp-2027-poster.jpg', '2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터')">
+          <img src="images/camp-2027-poster.jpg" alt="2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터" loading="lazy">
+        </button>
       </div>
       <div class="camp-spot-body">
         <span class="camp-spot-badge">NEW · 2027 겨울캠프</span>

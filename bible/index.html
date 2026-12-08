@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>오늘의 매일성경(청매) · 순천하늘향기교회</title>
+<meta http-equiv="refresh" content="1; url=https://sum.su.or.kr:8888/bible/today">
+<link rel="canonical" href="https://sum.su.or.kr:8888/bible/today">
+<link rel="icon" href="/images/church-logo.png">
+<style>
+  :root {
+    --bg: #f6f4ee; --surface: #ffffff; --line: #e4dfd3;
+    --brand: #2d5240; --brand-deep: #1e3a2c; --brand-soft: #e9f0ec;
+    --ink: #1f2a24; --ink-muted: #5d6861;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151a17; --surface: #1e2521; --line: #2e3832;
+      --brand: #5fa07e; --brand-deep: #3d7559; --brand-soft: #22352b;
+      --ink: #eef2ef; --ink-muted: #aeb8b1;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    display: grid; place-items: center; padding: 24px;
+    line-height: 1.55;
+  }
+  .box {
+    width: 100%; max-width: 420px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px 24px; text-align: center;
+    box-shadow: 0 6px 24px rgba(31, 42, 36, 0.07);
+  }
+  .ico { font-size: 34px; line-height: 1; }
+  h1 { margin: 12px 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+  h1 span { display: block; font-size: 12px; font-weight: 600; color: var(--brand); letter-spacing: 0.02em; margin-bottom: 4px; }
+  p { margin: 0 0 18px; font-size: 13.5px; color: var(--ink-muted); }
+  .go {
+    display: inline-block; padding: 11px 22px; border-radius: 999px;
+    background: var(--brand); color: #fff; font-size: 14px; font-weight: 700;
+    text-decoration: none;
+  }
+  .go:hover { background: var(--brand-deep); }
+  .small { margin: 16px 0 0; font-size: 12px; color: var(--ink-muted); }
+  .small a { color: var(--brand); font-weight: 700; text-decoration: none; }
+  .bar { margin: 18px auto 0; width: 120px; height: 3px; border-radius: 2px; background: var(--brand-soft); overflow: hidden; }
+  .bar i { display: block; width: 40%; height: 100%; background: var(--brand); animation: slide 1.1s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+</style>
+</head>
+<body>
+  <main class="box">
+    <div class="ico" aria-hidden="true">📖</div>
+    <h1><span>순천하늘향기교회 · 생명의말씀</span>오늘의 매일성경(청매)</h1>
+    <p>성서유니온 오늘의 묵상으로 이동합니다.</p>
+    <a class="go" href="https://sum.su.or.kr:8888/bible/today">오늘의 매일성경 바로 보기 ↗</a>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p class="small">자동으로 넘어가지 않으면 위 버튼을 눌러 주세요.<br><a href="/">교회 홈페이지로 돌아가기</a></p>
+  </main>
+  <script>
+    setTimeout(function () {
+      location.replace("https://sum.su.or.kr:8888/bible/today");
+    }, 800);
+  </script>
+</body>
+</html>

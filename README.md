@@ -18,12 +18,14 @@
 - **12월 동역자 기도편지 · 성탄 인사**
   - `files/prayer-letter-2026-12.pdf` (PDF 열기·내려받기)
   - 홈 하단 소식 카드 + `온라인주보` 탭의 기도제목·칼럼 요약
+- **목요열린예배 안내** — 2026. 12. 10(목) 19:30 · 순천어깨동무학교 · 말씀 임우현 목사 · 찬양 DRAWING WORSHIP
+  - 홈 `예배 & 온라인 주보` 카드 · `교회소개` 탭의 `#thursday-worship` 섹션 · 소식 목록/모달
 
 ## 파일
 
 - `index.html` — PC/모바일 자동 레이아웃 (기본)
 - `m/index.html` — 모바일 전용 진입 페이지 (이미지·PDF는 `../images/`, `../files/` 상대경로)
-- `images/` — 캠프 포스터·브로슈어 3장, 12월 성탄 인사 카드
+- `images/` — 캠프 포스터·브로슈어 3장, 12월 성탄 인사 카드, 목요열린예배 포스터
 - `files/` — 12월 기도편지 PDF
 
 `mini-apps/sky-fragrance-church/index.html`(앱 미니앱)은 같은 내용을 `https://schfch.kr/images/...` 절대경로로 참조하도록 동기화되어 있습니다.

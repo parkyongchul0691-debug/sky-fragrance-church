@@ -838,17 +838,22 @@ var SF_DEFAULT_VIEW = 'auto';
   html[data-view="pc"] .camp-info-grid, html.force-pc .camp-info-grid { grid-template-columns: 1.15fr 1fr !important; }
 
   /* ===== 12월 동역자 기도편지 · 성탄 인사 ===== */
-  .letter-strip {
+  .letter-strip, .event-strip {
     display: grid; grid-template-columns: 1fr; gap: 14px;
     margin-top: 16px; padding: 16px;
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--radius); box-shadow: var(--shadow);
   }
   @media (min-width: 720px) {
-    .letter-strip { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 22px; padding: 20px; }
+    .letter-strip, .event-strip { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 22px; padding: 20px; }
   }
-  .letter-strip.plain {
+  .letter-strip.plain, .event-strip.plain {
     margin-top: 14px; padding: 0; border: 0; box-shadow: none; background: transparent;
+  }
+  .thu-thumb {
+    width: 74px; height: 60px; flex-shrink: 0;
+    object-fit: cover; object-position: center 22%;
+    border-radius: 9px; display: block;
   }
   .letter-media { max-width: 320px; margin: 0 auto; width: 100%; }
   .letter-media button {
@@ -1010,6 +1015,7 @@ var SF_DEFAULT_VIEW = 'auto';
         <ul class="post-list">
           <li><button class="post-item" onclick="openPost('camp')"><span class="post-date">캠프</span><span class="post-txt">2027 믿음의 세대 겨울캠프 RE-STORE · 1/28~30 참가 신청</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('letter')"><span class="post-date">12월</span><span class="post-txt">12월 동역자 기도편지 · 성탄 인사 카드</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('thursday')"><span class="post-date">12.10</span><span class="post-txt">목요열린예배 · 임우현 목사 · 순천어깨동무학교</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
           <li><button class="post-item" onclick="openPost('news4')"><span class="post-date">12.25</span><span class="post-txt">성탄절 축하예배 및 12.31 송구영신예배 안내</span></button></li>
@@ -1089,6 +1095,13 @@ var SF_DEFAULT_VIEW = 'auto';
           <h2 class="card-title">예배 &amp; 온라인 주보</h2>
           <button class="card-more" onclick="goTab('bulletin')">주보 전문 ›</button>
         </div>
+        <button class="sermon-lead" type="button" onclick="openPost('thursday')">
+          <img class="thu-thumb" src="images/thursday-worship-2026-12-10.jpg" alt="목요열린예배 포스터 · 임우현 목사" loading="lazy">
+          <div>
+            <div class="sermon-lead-title">목요열린예배 · 임우현 목사</div>
+            <div class="sermon-lead-meta">12.10(목) 오후 7:30 · 순천어깨동무학교</div>
+          </div>
+        </button>
         <ul class="post-list" style="margin-bottom: 14px;">
           <li class="post-item"><span class="post-date">주일낮</span><span class="post-txt">오전 10:40 · 순천하늘향기교회 예배실</span></li>
           <li class="post-item"><span class="post-date">성경공부</span><span class="post-txt">주일 오후 14:00 · 말씀과 삶 나눔</span></li>
@@ -1180,9 +1193,52 @@ var SF_DEFAULT_VIEW = 'auto';
           <ul>
             <li><strong>주일 낮 예배</strong> : 주일 오전 10:40</li>
             <li><strong>주일 성경공부</strong> : 주일 오후 14:00</li>
-            <li><strong>목요 열린예배</strong> : 목요일 오후 19:30</li>
+            <li><strong>목요 열린예배</strong> : 목요일 오후 19:30 <button class="card-more" type="button" onclick="goThursday()" style="display:inline; padding:0; font-weight:800; color:var(--brand);">이번 주 안내 ›</button></li>
             <li><strong>새벽 기도회</strong> : 매일 새벽 05:30</li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 목요열린예배 -->
+    <div class="page-card" id="thursday-worship">
+      <h2 class="page-title">목요열린예배 <span style="font-size: 14px; font-weight: 700; color: var(--ink-muted);">Thursday Open Worship</span></h2>
+      <p class="page-sub">2026. 12. 10(목) 오후 7:30 · 순천어깨동무학교(순천시 삼산로 102 송암빌딩 3층) · 말씀 임우현 목사 · 찬양 DRAWING WORSHIP</p>
+      <div class="event-strip plain">
+        <div class="letter-media">
+          <button type="button" onclick="openLightbox('images/thursday-worship-2026-12-10.jpg', 'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사')">
+            <img src="images/thursday-worship-2026-12-10.jpg" alt="목요열린예배 포스터 · 임우현 목사" loading="lazy">
+          </button>
+        </div>
+        <div class="letter-body">
+          <p class="letter-text">매주 목요일 오후 7시 30분, 다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. 이번 주는 임우현 목사(번개탄 TV · 징검다리 선교회 대표)가 말씀을 전하고, DRAWING WORSHIP 팀이 찬양을 인도합니다.</p>
+          <div class="prayer-grid" style="margin-top: 12px;">
+            <div class="prayer-box">
+              <h4>이번 주 예배 안내</h4>
+              <ul>
+                <li><strong>일시</strong> 2026. 12. 10(목) 오후 7:30</li>
+                <li><strong>장소</strong> 순천어깨동무학교 · 순천시 삼산로 102 송암빌딩 3층</li>
+                <li><strong>말씀</strong> 임우현 목사</li>
+                <li><strong>찬양</strong> DRAWING WORSHIP</li>
+              </ul>
+            </div>
+            <div class="prayer-box">
+              <h4>오시는 길</h4>
+              <ul>
+                <li>순천하늘향기교회와 같은 건물(송암빌딩 3층)입니다.</li>
+                <li>주차는 건물 주변 공영·민영 주차장을 이용해 주세요.</li>
+              </ul>
+              <div class="map-links" style="margin-top: 8px;">
+                <a class="map-chip m-call" href="tel:01066442326">목양실 전화</a>
+                <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">네이버 지도</a>
+                <a class="map-chip m-kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">카카오맵</a>
+              </div>
+            </div>
+          </div>
+          <div class="letter-actions">
+            <button class="file-btn solid" type="button" onclick="openLightbox('images/thursday-worship-2026-12-10.jpg', 'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사')">포스터 크게 보기</button>
+            <button class="file-btn" type="button" onclick="openPost('thursday')">예배 소개 카드</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1200,7 +1256,7 @@ var SF_DEFAULT_VIEW = 'auto';
         </div>
         <div class="info-box">
           <h4>목요열린예배 (매주 목요일 19:30)</h4>
-          <p>다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. (12월 말씀 나눔: 최유빈, 임우현, 박용철, 박성경)</p>
+          <p>다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. (12월 말씀 나눔: 최유빈, 임우현, 박용철, 박성경 · 12.10은 임우현 목사) <button class="card-more" type="button" onclick="goThursday()" style="display:inline; padding:0; font-weight:800; color:var(--brand);">이번 주 목요열린예배 안내 ›</button></p>
         </div>
       </div>
     </div>
@@ -1627,6 +1683,15 @@ const POSTS = {
       + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
       + '</div>'
   },
+  thursday: {
+    title: "Gt 목요열린예배 — 2026. 12. 10(목) 오후 7:30 · 임우현 목사",
+    html: '<div class="rc-camp">'
+      + '<p class="rc-verse">매주 목요일 오후 7시 30분, 다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다.</p>'
+      + '<p><strong>일시</strong> 2026. 12. 10(목) 오후 7:30<br><strong>장소</strong> 순천어깨동무학교 (순천시 삼산로 102 송암빌딩 3층)<br><strong>말씀</strong> 임우현 목사 (번개탄 TV · 징검다리 선교회 대표)<br><strong>찬양</strong> DRAWING WORSHIP</p>'
+      + '<div class="rc-actions"><button type="button" class="camp-btn solid" onclick="openLightbox(\'images/thursday-worship-2026-12-10.jpg\', \'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사\')">포스터 크게 보기</button>'
+      + '<button type="button" class="camp-btn solid" onclick="closeModal();goThursday();">예배 안내 자세히 보기</button></div>'
+      + '</div>'
+  },
   news2: {
     title: "순천 어깨동무학교 CMS 200구좌 후원 기도제목",
     body: "다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요."
@@ -1712,6 +1777,14 @@ function goLetter() {
   closeModal();
   goTab('bulletin');
   const el = document.getElementById('prayer-letter');
+  if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+
+/* 목요열린예배 안내로 이동 */
+function goThursday() {
+  closeModal();
+  goTab('about');
+  const el = document.getElementById('thursday-worship');
   if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 }
 

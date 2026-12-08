@@ -2758,9 +2758,10 @@ function sfCloseAuth() {
 function sfBusy(id, on) {
   var el = document.getElementById(id);
   if (!el) return;
+  var key = String(id).replace(/^auth-/, '');
   el.querySelectorAll('.auth-submit, .auth-google').forEach(function (b) {
     b.disabled = !!on;
-    if (b.classList.contains('auth-submit')) b.textContent = on ? '처리 중…' : (id === 'signup' ? '가입하기' : id === 'reset' ? '재설정 메일 보내기' : '로그인');
+    if (b.classList.contains('auth-submit')) b.textContent = on ? '처리 중…' : (key === 'signup' ? '가입하기' : key === 'reset' ? '재설정 메일 보내기' : '로그인');
   });
 }
 

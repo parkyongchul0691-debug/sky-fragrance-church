@@ -6,6 +6,18 @@
 <title>순천하늘향기교회</title>
 <meta name="description" content="순천하늘향기교회 · 2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE (다시, 살아나다) · 2027. 1. 28(목)~30(토) · 순천시 청소년 수련원">
 <link rel="canonical" href="https://schfch.kr/">
+<link rel="icon" type="image/png" href="https://schfch.kr/images/church-logo.png">
+<link rel="apple-touch-icon" href="https://schfch.kr/images/church-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="순천하늘향기교회">
+<meta property="og:title" content="순천하늘향기교회 · 대한예수교장로회(통합) 순천노회">
+<meta property="og:description" content="사람을 세우는 공동체, 순천하늘향기교회. 건강한 가정을 세우고 다음세대를 일으키는 선교적 교회입니다.">
+<meta property="og:image" content="https://schfch.kr/images/church-logo-banner.png">
+<meta property="og:url" content="https://schfch.kr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeon+Sung&display=swap">
 <script>
 /* 화면 보기 모드: 'auto'(기본) · 'pc' · 'mobile'  |  /m/ 페이지는 'mobile'이 기본 */
 var SF_DEFAULT_VIEW = 'auto';
@@ -115,14 +127,21 @@ var SF_DEFAULT_VIEW = 'auto';
     min-width: 0;
   }
   .brand-mark {
-    width: 38px; height: 38px; border-radius: 11px;
-    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
-    color: #fff; display: grid; place-items: center; flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(45, 82, 64, 0.25);
+    width: 40px; height: 40px; flex-shrink: 0;
+    display: block; border-radius: 50%;
+    filter: drop-shadow(0 2px 6px rgba(45, 82, 64, 0.20));
   }
+  .brand-mark img { width: 100%; height: 100%; display: block; border-radius: 50%; }
   .brand-text { display: flex; flex-direction: column; min-width: 0; }
-  .brand-sub { font-size: 11px; color: var(--brand); font-weight: 600; letter-spacing: -0.01em; }
-  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand-sub {
+    font-family: 'Yeon Sung', 'Nanum Brush Script', Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 12.5px; color: var(--brand); font-weight: 400; letter-spacing: 0.01em; line-height: 1.25;
+  }
+  .brand-name {
+    font-family: 'Yeon Sung', 'Nanum Brush Script', Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    font-size: 23px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.15;
+    white-space: nowrap; color: var(--ink);
+  }
 
   .nav-desktop {
     display: none; gap: 6px; align-items: center;
@@ -478,6 +497,16 @@ var SF_DEFAULT_VIEW = 'auto';
     max-width: 1120px; margin: 0 auto;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
   }
+  .footer-affil {
+    width: 100%; display: flex; align-items: center; gap: 9px;
+    padding-bottom: 10px; margin-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: 'Yeon Sung', Pretendard, -apple-system, sans-serif;
+    font-size: 13.5px; color: #dfe7e1; letter-spacing: 0.01em;
+  }
+  .footer-affil img { display: block; height: 30px; width: auto; }
+  .footer-affil .affil-mark { height: 30px; width: 30px; border-radius: 50%; }
+  .footer-affil b { font-weight: 400; color: #fff; }
 
   /* Modal */
   .modal-backdrop {
@@ -566,8 +595,8 @@ var SF_DEFAULT_VIEW = 'auto';
   html[data-view="mobile"] .util-bar { padding: 6px 14px 0; }
   html[data-view="mobile"] .util-bar .util-label { display: none; }
   html[data-view="mobile"] .header-inner { padding: 10px 14px; }
-  html[data-view="mobile"] .brand-sub { font-size: 10px; }
-  html[data-view="mobile"] .brand-name { font-size: 16px; }
+  html[data-view="mobile"] .brand-sub { font-size: 11.5px; }
+  html[data-view="mobile"] .brand-name { font-size: 20px; }
   html[data-view="mobile"] .header-cta { padding: 7px 11px; font-size: 12px; }
   html[data-view="mobile"] .nav-desktop { display: none !important; }
   html[data-view="mobile"] .nav-mobile { display: flex !important; }
@@ -930,9 +959,7 @@ var SF_DEFAULT_VIEW = 'auto';
   <div class="header-inner">
     <button class="brand" onclick="goTab('home')">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M12 3v18M6 9h12"/>
-        </svg>
+        <img src="images/church-logo.png" alt="" width="40" height="40">
       </span>
       <span class="brand-text">
         <span class="brand-sub">대한예수교장로회(통합) · 사람을 세우는 공동체</span>
@@ -1603,6 +1630,10 @@ var SF_DEFAULT_VIEW = 'auto';
 
 <footer>
   <div class="footer-inner">
+    <div class="footer-affil">
+      <img src="images/church-logo.png" alt="대한예수교장로회(통합) 총회 마크" width="30" height="30" class="affil-mark" loading="lazy">
+      <span><b>대한예수교장로회(통합) 순천노회</b> 소속 교회</span>
+    </div>
     <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
     <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>
     <div>

@@ -26,9 +26,12 @@
   .spin { width: 26px; height: 26px; margin: 18px auto 4px; border-radius: 50%;
           border: 3px solid var(--line); border-top-color: var(--brand); animation: sp .9s linear infinite; }
   @keyframes sp { to { transform: rotate(360deg); } }
-  .link { display: inline-block; margin-top: 16px; padding: 10px 16px; border-radius: 10px;
-          background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+  .link { display: block; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--brand);
+          background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none;
+          font-family: inherit; cursor: pointer; width: 100%; }
   .link.ghost { background: var(--surface); color: var(--brand); border: 1px solid var(--line); }
+  .cause { margin-top: 12px; font-size: 11px; color: #9aa5a0; letter-spacing: .2px; }
   .err { color: #b4402f; }
   [hidden] { display: none !important; }
 </style>
@@ -39,23 +42,69 @@
   <h1 id="ttl">간편 로그인</h1>
   <p id="msg">로그인 페이지로 이동하는 중입니다.</p>
   <div class="spin" id="spin"></div>
-  <a class="link" id="retry" href="/" hidden>홈페이지로 돌아가기</a>
+  <div class="actions" id="actions" hidden>
+    <button type="button" class="link" id="retry">다시 시도</button>
+    <a class="link ghost" id="home" href="/">홈페이지로 돌아가기</a>
+  </div>
+  <div class="cause" id="cause" hidden></div>
 </div>
 
 <script>
 /* 카카오·네이버 로그인 시작 페이지
-   예) /auth/?p=kakao&to=pc   /auth/?p=naver&to=mobile  */
+   예) /auth/?p=kakao&to=pc   /auth/?p=naver&to=mobile
+   1순위 fetch(CORS·쿠키 미전송) → 2순위 jsonp 폴백 */
 var SF_RELAY = 'https://script.google.com/macros/s/AKfycbxsG1B9rPDuqhb7iMVqXzzcGhQXpL_kbEFNYPA79nVkpdrnjChEN1CCDLaaVwR4ujBA/exec';
+var SF_TIMEOUT = 22000;
 
 function q(name) {
   var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
   return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
 }
 
-function jsonp(params, cb) {
+function toQS(params) {
+  return Object.keys(params).map(function (k) {
+    return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+  }).join('&');
+}
+
+/* 1순위: 순수 JSON fetch (cb 파라미터 없음, 쿠키·캐시 없이) */
+function fetchRelay(params, cb) {
+  if (typeof fetch !== 'function' || typeof AbortController !== 'function') {
+    cb(false, null, 'network');
+    return;
+  }
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, SF_TIMEOUT);
+  var settled = false;
+  function finish(ok, data, cause) {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    cb(ok, data, cause);
+  }
+  fetch(SF_RELAY + '?' + toQS(params), {
+    method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store',
+    redirect: 'follow', signal: ctrl.signal
+  }).then(function (res) {
+    return res.text().then(function (text) {
+      var data = null;
+      try { data = JSON.parse(text); } catch (e) { data = null; }
+      if (!data || typeof data !== 'object') { finish(false, null, 'network'); return; }
+      finish(true, data, '');
+    });
+  }).catch(function (e) {
+    finish(false, null, (e && e.name === 'AbortError') ? 'timeout' : 'network');
+  });
+}
+
+/* 2순위(폴백): 기존 JSONP */
+function jsonpRelay(params, cb) {
   var name = 'sfRelay' + Math.floor(Math.random() * 1e9);
   var done = false;
   var s = document.createElement('script');
+  var p = {};
+  Object.keys(params).forEach(function (k) { p[k] = params[k]; });
+  p.cb = name;
   function finish(ok, data) {
     if (done) return;
     done = true;
@@ -66,46 +115,79 @@ function jsonp(params, cb) {
   }
   var timer = setTimeout(function () { finish(false, { error: 'timeout' }); }, 20000);
   window[name] = function (data) { finish(true, data); };
-  params.cb = name;
-  var qs = Object.keys(params).map(function (k) {
-    return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
-  }).join('&');
-  s.src = SF_RELAY + '?' + qs;
+  s.src = SF_RELAY + '?' + toQS(p);
   s.onerror = function () { finish(false, { error: 'network' }); };
   document.head.appendChild(s);
+}
+
+/* fetch 실패 시에만 jsonp를 한 번 시도 */
+function relay(params, cb) {
+  fetchRelay(params, function (ok, data, cause) {
+    if (ok) { cb(true, data, ''); return; }
+    jsonpRelay(params, function (ok2, data2) {
+      if (ok2) { cb(true, data2, ''); return; }
+      cb(false, data2, (data2 && data2.error) || cause || 'network');
+    });
+  });
 }
 
 var provider = q('p');
 var to = q('to') === 'mobile' ? 'mobile' : 'pc';
 var label = provider === 'naver' ? '네이버' : (provider === 'kakao' ? '카카오' : '');
 
-function fail(text) {
-  document.getElementById('ttl').textContent = '로그인을 시작할 수 없습니다';
-  document.getElementById('msg').innerHTML = '<span class="err">' + text + '</span>';
-  document.getElementById('spin').hidden = true;
-  var r = document.getElementById('retry');
-  r.hidden = false;
-  r.href = to === 'mobile' ? '/m/' : '/';
+var $ttl = document.getElementById('ttl');
+var $msg = document.getElementById('msg');
+var $spin = document.getElementById('spin');
+var $actions = document.getElementById('actions');
+var $cause = document.getElementById('cause');
+var $home = document.getElementById('home');
+
+function resetUI() {
+  $ttl.textContent = label + ' 로그인으로 이동합니다';
+  $msg.innerHTML = '로그인 페이지로 이동하는 중입니다.';
+  $spin.hidden = false;
+  $actions.hidden = true;
+  $cause.hidden = true;
+  $cause.textContent = '';
+}
+
+function fail(text, cause) {
+  $ttl.textContent = '로그인을 시작할 수 없습니다';
+  $msg.innerHTML = '<span class="err">' + text + '</span>';
+  $spin.hidden = true;
+  $actions.hidden = false;
+  $home.href = to === 'mobile' ? '/m/' : '/';
+  if (cause) {
+    $cause.hidden = false;
+    $cause.textContent = '오류 코드: ' + cause;
+  }
+}
+
+function handle(ok, data, cause) {
+  if (ok && data && data.ok && data.url) {
+    location.replace(data.url);
+    return;
+  }
+  var err = (data && data.error) || cause || '';
+  if (err === 'provider_not_configured') {
+    fail(label + ' 로그인이 아직 준비 중입니다. 조금 뒤에 다시 시도해 주세요.', '');
+  } else if (err === 'timeout' || err === 'network') {
+    fail('로그인 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', err);
+  } else {
+    fail('로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.', err);
+  }
+}
+
+function attempt() {
+  resetUI();
+  relay({ a: 'start', p: provider, to: to }, handle);
 }
 
 if (!label) {
-  fail('로그인 방법을 알 수 없습니다. 홈페이지에서 다시 시도해 주세요.');
+  fail('로그인 방법을 알 수 없습니다. 홈페이지에서 다시 시도해 주세요.', '');
 } else {
-  document.getElementById('ttl').textContent = label + ' 로그인으로 이동합니다';
-  jsonp({ a: 'start', p: provider, to: to }, function (ok, data) {
-    if (ok && data && data.ok && data.url) {
-      location.replace(data.url);
-      return;
-    }
-    var err = (data && data.error) || '';
-    if (err === 'provider_not_configured') {
-      fail(label + ' 로그인이 아직 준비 중입니다. 조금 뒤에 다시 시도해 주세요.');
-    } else if (err === 'timeout' || err === 'network') {
-      fail('로그인 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
-    } else {
-      fail('로그인을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-    }
-  });
+  document.getElementById('retry').addEventListener('click', attempt);
+  attempt();
 }
 </script>
 </body>

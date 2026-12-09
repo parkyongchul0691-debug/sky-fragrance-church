@@ -3408,14 +3408,18 @@ function sfSetAffil(open) {
   var m = sfAffilMenu(); if (!m) return;
   m.hidden = !open;
   var on = !!open;
+  if (!on) sfAffilByHover = false;
   Array.prototype.forEach.call(document.querySelectorAll('[data-affil-toggle]'), function (b) {
     b.setAttribute('aria-expanded', on ? 'true' : 'false');
     b.classList.toggle('is-open', on);
   });
 }
+var sfAffilByHover = false;
 function sfToggleAffil(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   var m = sfAffilMenu(); if (!m) return;
+  /* 마우스 오버로 이미 열려 있으면 그 첫 클릭은 닫지 않는다 */
+  if (sfAffilByHover) { sfAffilByHover = false; return; }
   sfSetAffil(m.hidden);
 }
 var sfAffilHoverTimer = null;
@@ -3424,7 +3428,7 @@ function sfAffilHover(on) {
   if (!window.matchMedia('(min-width: 820px)').matches) return;
   if (document.documentElement.getAttribute('data-view') === 'mobile') return;
   clearTimeout(sfAffilHoverTimer);
-  if (on) { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(true); }, 130); }
+  if (on) { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(true); sfAffilByHover = true; }, 130); }
   else { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(false); }, 220); }
 }
 function sfAffilHoverCancel() { clearTimeout(sfAffilHoverTimer); }

@@ -335,7 +335,7 @@
   }
   .map-links a:hover { border-color: var(--brand); background: var(--brand-soft); }
 
-  /* ───── 모집 요강(미정 항목) ───── */
+  /* ───── 모집 요강 ───── */
   .open-list { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
   .open-list div { background: var(--surface-soft); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .open-list dt { font-size: 13px; font-weight: 800; color: var(--ink); }
@@ -719,15 +719,14 @@
     </div>
   </section>
 
-  <!-- ═══ 4. 모집 요강 (미정 항목) ═══ -->
+  <!-- ═══ 4. 모집 요강 ═══ -->
   <!--
-    ★ 미정 항목 안내 (2026-12-10 작성)
-    아래 .open-list 안의 세 값은 아직 확정되지 않아 비워 두었습니다.
-    숫자가 정해지면 이 세 곳의 텍스트만 바꾸면 됩니다. (다른 곳은 고칠 필요 없음)
-      · 모집 인원      → <dd id="adm-quota">      (초·중·고별 인원)
-      · 등록금·장학    → <dd id="adm-fee">        (등록금, 장학·감면 내용)
-      · 입학설명회     → <dd id="adm-info-session"> (확정 날짜가 정해지면 날짜·시간·장소)
-    같은 값이 모바일 페이지(m/admission/index.html)에도 있습니다. 두 파일을 함께 고쳐 주세요.
+    ★ 확정값 반영 (2026-12-10 확정)
+      · 모집 인원   → 정원 내 결원 충원 · 인원은 상담 시 안내
+      · 등록금·장학 → 상담 시 안내
+      · 입학설명회  → 2027년 1월 16일(토) 오전 11시 · 순천어깨동무학교
+    PC판(이 파일)만 고치고 `python3 scripts/build_mobile_admission.py` 로
+    모바일판(m/admission/index.html)을 다시 만듭니다.
   -->
   <section class="sec" id="guide">
     <div class="sec-head">
@@ -735,13 +734,13 @@
         <span class="sec-kicker">2027 Guide</span>
         <h2>2027학년도 모집 안내</h2>
       </div>
-      <p>확정되는 대로 공지합니다</p>
+      <p>정원 내 결원 충원 · 상시모집</p>
     </div>
     <div class="card">
       <dl class="open-list">
         <div>
           <dt>모집 인원 (초·중·고)</dt>
-          <dd id="adm-quota">추후 공지</dd>
+          <dd id="adm-quota">정원 내 결원 충원 · 인원은 상담 시 안내</dd>
         </div>
         <div>
           <dt>등록금 · 장학</dt>
@@ -749,12 +748,12 @@
         </div>
         <div>
           <dt>입학설명회</dt>
-          <dd id="adm-info-session"><b>2027년 1월 중 예정</b> — 날짜 확정 후 공지</dd>
+          <dd id="adm-info-session"><b>2027년 1월 16일(토)</b> 오전 11시 · 순천어깨동무학교</dd>
         </div>
       </dl>
       <p class="open-note">
-        모집은 학년 정원에 따라 상시로 진행합니다. 인원과 등록금·장학 내용은 확정되는 대로
-        이 페이지와 교회 홈페이지에 함께 공지하며, 그 전에 궁금하신 점은 전화로 먼저 문의하셔도 됩니다.
+        모집은 학년 정원의 결원에 따라 상시로 진행합니다. 인원과 등록금·장학 내용은 상담 시 안내드리며,
+        궁금하신 점은 전화로 먼저 문의하셔도 됩니다.
       </p>
     </div>
   </section>

@@ -78,12 +78,12 @@ var SF_DEFAULT_VIEW = 'mobile';
     --radius: 16px;
 
     /* ===== 성탄절 배경 (2026.12 성탄 시즌) ===== */
-    --page-bg-img: url("../images/christmas-bg.jpg");
-    --page-bg-img-narrow: url("../images/christmas-bg-mobile.jpg");
-    --page-veil: linear-gradient(180deg, rgba(246, 244, 238, 0.50) 0%, rgba(246, 244, 238, 0.38) 28%, rgba(246, 244, 238, 0.58) 68%, rgba(246, 244, 238, 0.70) 100%);
-    --page-veil-narrow: linear-gradient(180deg, rgba(246, 244, 238, 0.32) 0%, rgba(246, 244, 238, 0.18) 26%, rgba(246, 244, 238, 0.32) 66%, rgba(246, 244, 238, 0.50) 100%);
-    --surface-glass: rgba(255, 255, 255, 0.93);
-    --header-glass: rgba(255, 255, 255, 0.86);
+    --page-bg-img: url("../images/christmas-bg.jpg?v=2");
+    --page-bg-img-narrow: url("../images/christmas-bg-mobile.jpg?v=2");
+    --page-veil: radial-gradient(130% 100% at 50% 46%, rgba(255, 252, 245, 0) 38%, rgba(26, 22, 10, 0.16) 100%), linear-gradient(180deg, rgba(246, 244, 238, 0.10) 0%, rgba(246, 244, 238, 0.00) 24%, rgba(246, 244, 238, 0.06) 64%, rgba(246, 244, 238, 0.22) 100%);
+    --page-veil-narrow: radial-gradient(120% 90% at 50% 44%, rgba(255, 252, 245, 0) 34%, rgba(26, 22, 10, 0.12) 100%), linear-gradient(180deg, rgba(246, 244, 238, 0.06) 0%, rgba(246, 244, 238, 0.00) 22%, rgba(246, 244, 238, 0.04) 62%, rgba(246, 244, 238, 0.18) 100%);
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --header-glass: rgba(255, 255, 255, 0.80);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -104,10 +104,10 @@ var SF_DEFAULT_VIEW = 'mobile';
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 
       /* 성탄절 배경 · 다크 모드 */
-      --page-veil: linear-gradient(180deg, rgba(14, 19, 16, 0.70) 0%, rgba(14, 19, 16, 0.58) 30%, rgba(14, 19, 16, 0.76) 70%, rgba(14, 19, 16, 0.84) 100%);
-      --page-veil-narrow: linear-gradient(180deg, rgba(14, 19, 16, 0.60) 0%, rgba(14, 19, 16, 0.46) 30%, rgba(14, 19, 16, 0.64) 70%, rgba(14, 19, 16, 0.76) 100%);
-      --surface-glass: rgba(30, 37, 33, 0.92);
-      --header-glass: rgba(24, 30, 27, 0.86);
+      --page-veil: radial-gradient(130% 100% at 50% 46%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.30) 100%), linear-gradient(180deg, rgba(14, 19, 16, 0.44) 0%, rgba(14, 19, 16, 0.30) 30%, rgba(14, 19, 16, 0.50) 70%, rgba(14, 19, 16, 0.66) 100%);
+      --page-veil-narrow: radial-gradient(120% 90% at 50% 44%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.26) 100%), linear-gradient(180deg, rgba(14, 19, 16, 0.34) 0%, rgba(14, 19, 16, 0.22) 30%, rgba(14, 19, 16, 0.40) 70%, rgba(14, 19, 16, 0.56) 100%);
+      --surface-glass: rgba(30, 37, 33, 0.88);
+      --header-glass: rgba(24, 30, 27, 0.80);
     }
   }
   * { box-sizing: border-box; }
@@ -281,8 +281,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     background:
       radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
       radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.26), transparent 52%),
-      linear-gradient(135deg, rgba(17, 34, 25, 0.94) 0%, rgba(28, 50, 36, 0.91) 54%, rgba(56, 51, 31, 0.90) 100%),
-      var(--page-bg-img) center 30% / cover no-repeat;
+      linear-gradient(135deg, rgba(13, 28, 20, 0.78) 0%, rgba(23, 45, 31, 0.66) 54%, rgba(52, 45, 24, 0.72) 100%),
+      var(--page-bg-img) center 42% / cover no-repeat;
     color: #fff;
     overflow: hidden;
   }
@@ -301,8 +301,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     background:
       radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
       radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.24), transparent 52%),
-      linear-gradient(135deg, rgba(17, 34, 25, 0.84) 0%, rgba(28, 50, 36, 0.80) 54%, rgba(56, 51, 31, 0.82) 100%),
-      var(--page-bg-img) center 22% / cover no-repeat;
+      linear-gradient(135deg, rgba(14, 30, 21, 0.64) 0%, rgba(24, 46, 32, 0.54) 54%, rgba(52, 46, 26, 0.62) 100%),
+      var(--page-bg-img) center 26% / cover no-repeat;
   }
   /* 성탄 배경과 부드럽게 이어지는 히어로 하단 */
   .hero::after {
@@ -360,6 +360,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     background: rgba(255,255,255,0.4); transition: width .2s, background .2s;
   }
   .hero-dot.active { width: 22px; background: #fff; }
+  /* 성탄 사진이 진하게 비치는 만큼 흰 글씨에 옅은 그림자를 더한다 */
+  .hero-title, .hero-desc { text-shadow: 0 1px 14px rgba(6, 14, 10, 0.55); }
 
   /* Main Container */
   .container {
@@ -384,6 +386,8 @@ var SF_DEFAULT_VIEW = 'mobile';
 
   .card {
     background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 18px;
@@ -658,6 +662,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .worship-strip {
     margin-top: 16px;
     background: var(--surface-glass); border: 1px solid var(--line); border-radius: var(--radius);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
     padding: 16px 18px; box-shadow: var(--shadow);
     display: grid; grid-template-columns: 1fr; gap: 12px;
   }
@@ -692,6 +698,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   /* Subpages */
   .page-card {
     background: var(--surface-glass); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
     border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
     margin-bottom: 16px;
   }

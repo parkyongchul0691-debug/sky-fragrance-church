@@ -476,8 +476,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .share-photo.wide { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
   .share-photo.wide img { object-position: center; }
   .share-links { display: flex; flex-wrap: wrap; gap: 5px; }
-  .share-links button { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
-  .share-links button:hover { border-color: var(--brand); color: var(--brand); }
+  .share-links button, .share-links a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .share-links button:hover, .share-links a:hover { border-color: var(--brand); color: var(--brand); }
 
   /* ===== 푸터 방문자 수 ===== */
   .footer-visits { width: 100%; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; font-size: 11.5px; color: #a9b7ae; font-variant-numeric: tabular-nums; }
@@ -595,6 +595,38 @@ var SF_DEFAULT_VIEW = 'mobile';
   .info-box h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--brand); }
   .info-box p, .info-box li { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
   .info-box ul { margin: 6px 0 0; padding-left: 18px; }
+
+  /* 순천어깨동무학교 공식 홈페이지 연계 */
+  .page-card.school-card { padding: 0; overflow: hidden; }
+  html[data-view="mobile"] .page-card.school-card { padding: 0; }
+  .school-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+    padding: 15px 18px; background: var(--brand-soft); border-bottom: 1px solid var(--line);
+  }
+  .school-head-txt { min-width: 0; flex: 1 1 auto; }
+  .school-kicker { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
+  .school-title { margin: 3px 0 2px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .school-slogan { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
+  .school-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 0 0 auto;
+    padding: 9px 15px; border-radius: 999px; background: var(--brand); color: #fff;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap; line-height: 1.2;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .school-btn:hover { background: var(--brand-deep); transform: translateY(-1px); }
+  .school-body { padding: 14px 18px 16px; }
+  .school-lead { margin: 0 0 11px; font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
+  .school-lead b { color: var(--ink); font-weight: 800; }
+  .school-principles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0 0 11px; padding: 0; list-style: none; }
+  .school-principles li {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0;
+    padding: 7px 3px 6px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--line);
+    font-size: 11px; font-weight: 700; color: var(--ink-muted); text-align: center; letter-spacing: -0.02em;
+  }
+  .school-principles li b { font-size: 14px; font-weight: 900; line-height: 1; color: var(--brand); }
+  .school-meta { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 0; font-size: 12px; color: var(--ink-muted); }
+  .school-meta a { font-weight: 800; color: var(--brand); }
+  .school-meta a:hover { text-decoration: underline; }
 
   .bulletin-table {
     width: 100%; border-collapse: collapse; font-size: 13.5px;
@@ -1183,7 +1215,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   .share-more { display: flex; align-items: center; justify-content: center; border-style: dashed; }
   .share-more span { position: static; padding: 0; background: none; color: var(--brand); font-size: 10.5px; line-height: 1.35; }
   .share-links { gap: 4px; }
-  .share-links button { padding: 3px 7px; font-size: 10.5px; }
+  .share-links button, .share-links a { padding: 3px 7px; font-size: 10.5px; }
   .sub-links { font-size: 11.5px; gap: 3px 8px; padding-top: 7px; }
   .sub-links button { padding: 1px 0; }
 
@@ -1636,6 +1668,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         <div class="share-links">
           <button type="button" onclick="goCamp()">겨울캠프</button>
           <button type="button" onclick="goTab('nextgen')">어깨동무학교</button>
+          <a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">어깨동무학교 홈페이지 ↗</a>
           <button type="button" onclick="goTab('nextgen')">하늘향기스쿨</button>
           <button type="button" onclick="goTab('nextgen')">목요열린예배</button>
           <button type="button" onclick="goTab('nextgen')">필리핀 선교</button>
@@ -2058,6 +2091,29 @@ var SF_DEFAULT_VIEW = 'mobile';
       </div>
     </article>
 
+    <!-- 순천어깨동무학교 · 공식 홈페이지 연계 -->
+    <article class="page-card school-card" id="school-odm">
+      <div class="school-head">
+        <div class="school-head-txt">
+          <span class="school-kicker">전라남도 교육청 등록 대안교육기관 · 지정기부금 단체</span>
+          <h2 class="school-title">순천어깨동무학교</h2>
+          <p class="school-slogan">시대를 책임질 하나님의 사람</p>
+        </div>
+        <a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 바로가기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="school-body">
+        <p class="school-lead"><b>CLEAN EDUCATION</b> — 공동체·리더십·경험학습·개별학습·자연학습, 다섯 가지 원리를 따라 다음세대를 하나님의 사람으로 양육하는 대안교육 공동체입니다.</p>
+        <ul class="school-principles">
+          <li><b>C</b>공동체</li>
+          <li><b>L</b>리더십</li>
+          <li><b>E</b>경험학습</li>
+          <li><b>A</b>개별학습</li>
+          <li><b>N</b>자연학습</li>
+        </ul>
+        <p class="school-meta"><span>📍 순천시 삼산로 102 송암빌딩 3층</span><span>🎓 교장 박용철 목사</span><a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">입학·후원 안내 ↗</a></p>
+      </div>
+    </article>
+
     <div class="page-card">
       <h2 class="page-title">다음세대 사역 &amp; 국내외 선교</h2>
       <p class="page-sub">재정의 50%는 선교를 위해, 50%는 다음세대를 위해 사용합니다.</p>
@@ -2065,7 +2121,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         <div class="info-box">
           <h4>다음세대 &amp; 대안교육 사역</h4>
           <ul>
-            <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 다음세대가 복음과 실력을 함께 세워가는 대안교육 공동체</li>
+            <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 공동체·리더십·경험학습·개별학습·자연학습 CLEAN EDUCATION 다섯 원리로 세우는 대안교육 공동체 · 전라남도 교육청 등록 &lt;지정기부금 단체&gt; (<a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>)</li>
             <li><strong>믿음의세대</strong>: 예배자 훈련과 2027 겨울캠프 RE-STORE(1/28~30) · 학교불씨운동 준비</li>
             <li><strong>순천 CYA &amp; 번개탄TV</strong>: 청소년 상담·문화·방송 사역 협력 (임우현 목사)</li>
           </ul>
@@ -2488,7 +2544,10 @@ const POSTS = {
   },
   news2: {
     title: "순천 어깨동무학교 CMS 200구좌 후원 기도제목",
-    body: "다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요."
+    body: "다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요.",
+    html: '<p>다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요.</p>'
+      + '<p><strong>순천어깨동무학교</strong> — 시대를 책임질 하나님의 사람<br>CLEAN EDUCATION(공동체·리더십·경험학습·개별학습·자연학습) · 전라남도 교육청 등록 대안교육기관 &lt;지정기부금 단체&gt;<br>순천시 삼산로 102 송암빌딩 3층 · 교장 박용철 목사</p>'
+      + '<p style="margin-top:10px"><a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">🏫 순천어깨동무학교 공식 홈페이지 바로가기 <span aria-hidden="true">↗</span></a></p>'
   },
   news3: {
     title: "12월 노회 및 교육훈련부 사역 일정",

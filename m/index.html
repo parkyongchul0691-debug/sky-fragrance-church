@@ -1532,7 +1532,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   /* 오른쪽 — 순천어깨동무학교 · 믿음의 세대 선교회 후원 요청서 */
   .spot-support {
     position: relative; overflow: hidden; display: flex; flex-direction: column;
-    background: linear-gradient(140deg, #4d3620 0%, #6d5128 42%, #2e4034 100%);
+    background: linear-gradient(140deg, #4d3620 0%, #7d5b28 44%, #2e4034 100%);
     color: #fff; border-radius: var(--radius); padding: 14px;
     box-shadow: 0 10px 26px rgba(38, 29, 16, 0.24);
   }
@@ -1545,7 +1545,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   .ss-logos { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
   .ss-logo {
     display: flex; align-items: center; justify-content: center;
-    width: 30px; height: 30px; padding: 3px; border-radius: 9px;
+    width: 32px; height: 32px; padding: 3px; border-radius: 9px;
     background: #fff; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
   }
   .ss-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -1587,6 +1587,22 @@ var SF_DEFAULT_VIEW = 'mobile';
     .ss-title { font-size: 17px; }
     .ss-sub { font-size: 12px; }
   }
+
+  /* 📱 모바일 보기(430px 프레임)에서는 반반 대신 한 줄로 쌓고 기존 컴팩트 배치 유지 */
+  html[data-view="mobile"] .spot-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  html[data-view="mobile"] .spot-pair .camp-spot {
+    grid-template-columns: 62px minmax(0, 1fr); gap: 10px; padding: 8px 11px; height: auto;
+  }
+  html[data-view="mobile"] .spot-pair .camp-spot-title { font-size: 13.5px; margin-bottom: 2px; }
+  html[data-view="mobile"] .spot-pair .camp-spot-title small { display: inline; margin: 0 0 0 5px; font-size: 11px; }
+  html[data-view="mobile"] .spot-pair .camp-spot-meta { font-size: 10.5px; margin-bottom: 4px; }
+  html[data-view="mobile"] .spot-pair .camp-spot-verse { display: none; }
+  html[data-view="mobile"] .spot-pair .camp-btn { padding: 4px 9px; font-size: 11px; }
+  html[data-view="mobile"] .spot-support { padding: 12px 13px; height: auto; }
+  html[data-view="mobile"] .ss-logo { width: 27px; height: 27px; }
+  html[data-view="mobile"] .ss-title { font-size: 15px; }
+  html[data-view="mobile"] .ss-sub { font-size: 11px; }
+  html[data-view="mobile"] .spot-support .ss-actions .camp-btn { padding: 7px 12px; font-size: 11.5px; }
 </style>
 <!-- Firebase SDK (회원 인증) -->
 <script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>

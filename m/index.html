@@ -286,6 +286,24 @@ var SF_DEFAULT_VIEW = 'mobile';
     color: #fff;
     overflow: hidden;
   }
+
+  /* 좁은 화면·모바일 버전: 히어로에서도 성탄 사진이 은은하게 비치도록 */
+  @media (max-width: 640px) {
+    .hero {
+      background:
+        radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
+        radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.24), transparent 52%),
+        linear-gradient(135deg, rgba(17, 34, 25, 0.84) 0%, rgba(28, 50, 36, 0.80) 54%, rgba(56, 51, 31, 0.82) 100%),
+        var(--page-bg-img) center 22% / cover no-repeat;
+    }
+  }
+  html[data-view="mobile"] .hero {
+    background:
+      radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
+      radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.24), transparent 52%),
+      linear-gradient(135deg, rgba(17, 34, 25, 0.84) 0%, rgba(28, 50, 36, 0.80) 54%, rgba(56, 51, 31, 0.82) 100%),
+      var(--page-bg-img) center 22% / cover no-repeat;
+  }
   /* 성탄 배경과 부드럽게 이어지는 히어로 하단 */
   .hero::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;

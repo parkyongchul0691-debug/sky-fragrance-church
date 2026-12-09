@@ -1110,6 +1110,18 @@ var SF_DEFAULT_VIEW = 'auto';
   .file-btn.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
   .file-btn.solid:hover { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
 
+  /* 주보 PDF 목록 */
+  .bulletin-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .bulletin-files li {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .bulletin-files .bf-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .bulletin-files .bf-info strong { font-size: 13.5px; letter-spacing: -0.01em; }
+  .bulletin-files .bf-info span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+  .bulletin-files .bf-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bulletin-files .bf-actions .file-btn { padding: 7px 12px; font-size: 12px; }
+
   .prayer-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   @media (min-width: 720px) { .prayer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .prayer-box {
@@ -1744,7 +1756,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <li class="post-item"><span class="post-date">새벽기도</span><span class="post-txt">매일 새벽 05:30 · 기도의 자리</span></li>
         </ul>
         <div class="card-fill">
-          <div class="cf-head"><span class="cf-tag">주보</span>제10권 48호 · 12월 둘째 주</div>
+          <div class="cf-head"><span class="cf-tag">주보</span>제10권 49호 · 대림절 둘째 주일</div>
           <p class="cf-sub">주일 낮 예배와 성경공부, 목요열린예배 순서와 교회 소식을 한 장에 담았습니다.</p>
           <ul class="cf-list">
             <li>성탄절 축하예배 12.25(금) · 송구영신예배 12.31(목)</li>
@@ -1754,7 +1766,7 @@ var SF_DEFAULT_VIEW = 'auto';
         <button class="bulletin-banner" onclick="goTab('bulletin')">
           <div>
             <strong>📖 온라인 주보</strong>
-            <span>제10권 48호 주보 · 예배 순서와 소식 보기</span>
+            <span>제10권 49호 주보 · 예배 순서와 소식 보기</span>
           </div>
           <span class="bulletin-go">주보 보기 ›</span>
         </button>
@@ -2141,27 +2153,62 @@ var SF_DEFAULT_VIEW = 'auto';
   <!-- BULLETIN VIEW -->
   <section id="view-bulletin" class="view-section">
     <div class="page-card">
-      <h2 class="page-title">온라인 주보 (제10권 48호)</h2>
-      <p class="page-sub">2026년 11월 29일 주일 낮 예배 순서 및 교회 소식</p>
+      <h2 class="page-title">온라인 주보 (제10권 49호)</h2>
+      <p class="page-sub">2026년 12월 6일 주일 낮 예배 순서 및 교회 소식</p>
       <table class="bulletin-table">
         <tr><th>경배와 찬양</th><td>다 함께</td></tr>
         <tr><th>예배로의 초대</th><td>박용철 목사</td></tr>
-        <tr><th>찬송 / 교독문</th><td>찬송 40장 · 교독문 115번(구주강림 1)</td></tr>
-        <tr><th>신앙고백 / 찬송</th><td>사도신경 · 찬송 104장</td></tr>
-        <tr><th>대표기도</th><td>박주원 청년</td></tr>
-        <tr><th>성경봉독</th><td>이사야 40장 12절 ~ 31절</td></tr>
-        <tr><th>말씀선포</th><td>“내려놓고 올라타라!” (박용철 목사)</td></tr>
-        <tr><th>찬송 · 봉헌 · 축도</th><td>찬송 370장 · 박용철 목사</td></tr>
+        <tr><th>찬송 / 교독문</th><td>찬송 66장 · 교독문 116번(구주강림 2)</td></tr>
+        <tr><th>신앙고백 / 찬송</th><td>사도신경 · 찬송 135장</td></tr>
+        <tr><th>기도</th><td>박용철 목사</td></tr>
+        <tr><th>축복 / 교회소식</th><td>축복의 통로 · 박용철 목사</td></tr>
+        <tr><th>성경봉독</th><td>이사야 43장 14절 ~ 28절 (구약 1021면)</td></tr>
+        <tr><th>말씀선포</th><td>“새 일을 행하시는 하나님!” (박용철 목사)</td></tr>
+        <tr><th>찬송 · 봉헌 · 축도</th><td>찬송 175장 · 박용철 목사</td></tr>
       </table>
+      <div class="letter-actions" style="margin-top: 16px;">
+        <a class="file-btn solid" href="files/bulletin-2026-12-06.pdf" target="_blank" rel="noopener">📄 12월 6일 주보 PDF 열기</a>
+        <a class="file-btn" href="files/bulletin-2026-12-06.pdf" download>PDF 내려받기</a>
+      </div>
       <div class="info-box" style="margin-top: 16px;">
         <h4>함께 기도할 제목</h4>
         <ul>
           <li>다음세대를 통해 깨어진 가정, 공동체, 교회를 세워 민족과 열방을 세우는 순천하늘향기교회, 어깨동무학교, 믿음의세대가 되도록</li>
           <li>협력하는 순천CYA, 어깨동무 사역원, 임우현 목사님과 선교사님들을 위하여</li>
           <li>2027 믿음의 세대 16차 겨울 캠프(1/28~30, RE-STORE)에 청소년들이 말씀과 생기로 다시 살아나도록</li>
-          <li>12월 사역 일정 (12/15 노회교육훈련부 전체모임, 12/25 성탄절, 12/31 송구영신예배)</li>
+          <li>대림절 둘째 주일·성서주일로 말씀으로 오신 주님을 찬양하며 말씀에 순종하는 한 주가 되도록</li>
+          <li>교회사역과 새롭게 동역하는 선생님들, 사업·취업·시험을 준비하는 지체들(박상효, 박주형)을 위하여</li>
+          <li>12월 사역 일정 (12/15 노회교육훈련부 전체모임, 12/22 교육훈련부 부서모임, 12/25 성탄절, 12/31 송구영신예배)</li>
         </ul>
       </div>
+    </div>
+
+    <!-- 주보 PDF 보관함 -->
+    <div class="page-card" id="bulletin-pdf">
+      <h2 class="page-title">주보 PDF</h2>
+      <p class="page-sub">최근 주보를 PDF로 바로 열람하거나 내려받으실 수 있습니다.</p>
+      <ul class="bulletin-files">
+        <li>
+          <div class="bf-info">
+            <strong>제10권 49호 · 2026년 12월 6일 주보</strong>
+            <span>대림절 둘째 주일 · “새 일을 행하시는 하나님!” (이사야 43:14~28)</span>
+          </div>
+          <div class="bf-actions">
+            <a class="file-btn" href="files/bulletin-2026-12-06.pdf" target="_blank" rel="noopener">PDF 열기</a>
+            <a class="file-btn" href="files/bulletin-2026-12-06.pdf" download>내려받기</a>
+          </div>
+        </li>
+        <li>
+          <div class="bf-info">
+            <strong>제10권 48호 · 2026년 11월 29일 주보</strong>
+            <span>대림절 첫째 주일 · “내려놓고 올라타라!” (이사야 40:12~31)</span>
+          </div>
+          <div class="bf-actions">
+            <a class="file-btn" href="files/bulletin-2026-11-29.pdf" target="_blank" rel="noopener">PDF 열기</a>
+            <a class="file-btn" href="files/bulletin-2026-11-29.pdf" download>내려받기</a>
+          </div>
+        </li>
+      </ul>
     </div>
 
     <!-- 목회일정 (구글 캘린더 '순천하늘향기교회 목회일정' 실시간) -->

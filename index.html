@@ -1499,6 +1499,93 @@ var SF_DEFAULT_VIEW = 'auto';
     opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
   }
   #auth-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== 홈 스포트라이트 반반 — 2027 겨울캠프 · 다음세대 후원 요청서 (2026-12-09) ===== */
+  .spot-pair {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    gap: 10px; margin-bottom: 16px;
+  }
+  .spot-pair > .camp-spot, .spot-pair > .spot-support { margin-bottom: 0; }
+  @media (min-width: 760px) {
+    .spot-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  }
+
+  /* 왼쪽 — 캠프 배너를 반폭에 맞춰 조정 */
+  @media (min-width: 760px) {
+    .spot-pair .camp-spot { grid-template-columns: 104px minmax(0, 1fr); gap: 13px; padding: 15px; height: 100%; }
+    .spot-pair .camp-spot-badge { margin-bottom: 5px; padding: 2px 8px; font-size: 10px; }
+    .spot-pair .camp-spot-title { font-size: 15.5px; margin-bottom: 5px; line-height: 1.3; }
+    .spot-pair .camp-spot-title small { display: block; margin: 3px 0 0; font-size: 11.5px; }
+    .spot-pair .camp-spot-meta { font-size: 11.5px; margin-bottom: 4px; line-height: 1.4; }
+    .spot-pair .camp-spot-verse { font-size: 11px; line-height: 1.45; margin-bottom: 9px; }
+    .spot-pair .camp-btn { padding: 7px 11px; font-size: 11.5px; }
+  }
+  @media (min-width: 1180px) {
+    .spot-pair .camp-spot { grid-template-columns: 122px minmax(0, 1fr); gap: 16px; padding: 16px; }
+    .spot-pair .camp-spot-title { font-size: 17px; }
+    .spot-pair .camp-spot-title small { font-size: 12.5px; }
+    .spot-pair .camp-spot-meta { font-size: 12px; }
+    .spot-pair .camp-spot-verse { font-size: 11.5px; }
+  }
+
+  /* 오른쪽 — 순천어깨동무학교 · 믿음의 세대 선교회 후원 요청서 */
+  .spot-support {
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background: linear-gradient(140deg, #4d3620 0%, #6d5128 42%, #2e4034 100%);
+    color: #fff; border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 10px 26px rgba(38, 29, 16, 0.24);
+  }
+  .spot-support::after {
+    content: ""; position: absolute; right: -46px; top: -54px;
+    width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 214, 150, 0.28), transparent 70%);
+  }
+  .spot-support > * { position: relative; z-index: 1; }
+  .ss-logos { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .ss-logo {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; padding: 3px; border-radius: 9px;
+    background: #fff; box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
+  }
+  .ss-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ss-badge {
+    display: inline-block; align-self: flex-start; margin-bottom: 6px; padding: 3px 9px;
+    border-radius: 999px; background: rgba(255, 214, 150, 0.18);
+    border: 1px solid rgba(255, 214, 150, 0.5); color: #ffd79a;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em; word-break: keep-all;
+  }
+  .ss-title {
+    margin: 0 0 6px; font-size: 16px; font-weight: 800;
+    line-height: 1.32; letter-spacing: -0.02em;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ss-title small {
+    display: block; margin-top: 2px; font-size: 12px; font-weight: 700;
+    color: #ffd79a; letter-spacing: 0;
+  }
+  .ss-sub {
+    margin: 0 0 11px; font-size: 11.5px; line-height: 1.55;
+    color: rgba(255, 255, 255, 0.86); word-break: keep-all;
+  }
+  .ss-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .camp-btn.amber { background: #edb056; border-color: #edb056; color: #33230f; }
+  .camp-btn.amber:hover { background: #f7c273; }
+  @media (max-width: 460px) {
+    .spot-support { padding: 12px 13px; }
+    .ss-logo { width: 27px; height: 27px; }
+    .ss-title { font-size: 15px; }
+    .ss-sub { font-size: 11px; }
+    .ss-actions { gap: 5px; }
+    .spot-support .camp-btn { padding: 7px 11px; font-size: 11.5px; }
+  }
+  @media (min-width: 760px) {
+    .spot-support { padding: 15px; height: 100%; }
+  }
+  @media (min-width: 1180px) {
+    .spot-support { padding: 16px; }
+    .ss-title { font-size: 17px; }
+    .ss-sub { font-size: 12px; }
+  }
 </style>
 <!-- Firebase SDK (회원 인증) -->
 <script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
@@ -1609,7 +1696,8 @@ var SF_DEFAULT_VIEW = 'auto';
 <main class="container">
   <!-- HOME VIEW -->
   <section id="view-home" class="view-section active">
-    <!-- 2027 겨울캠프 스포트라이트 -->
+    <!-- 홈 스포트라이트 반반: 2027 겨울캠프 · 다음세대 후원 요청서 -->
+    <div class="spot-pair">
     <article class="camp-spot">
       <div class="camp-spot-poster">
         <button class="spot-poster-btn" type="button" onclick="openLightbox('images/camp-2027-poster.jpg', '2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 포스터')">
@@ -1627,6 +1715,21 @@ var SF_DEFAULT_VIEW = 'auto';
         </div>
       </div>
     </article>
+
+    <article class="spot-support">
+      <div class="ss-logos">
+        <span class="ss-logo"><img src="images/logo-odm-mark.png" alt="순천어깨동무학교" width="30" height="30" loading="lazy" decoding="async"></span>
+        <span class="ss-logo"><img src="images/logo-faith-mark.png" alt="믿음의 세대 선교회" width="30" height="30" loading="lazy" decoding="async"></span>
+      </div>
+      <span class="ss-badge">함께 세우는 다음세대 · 지정기부금 단체</span>
+      <h2 class="ss-title">순천어깨동무학교 · 믿음의 세대 선교회<small>후원 요청서</small></h2>
+      <p class="ss-sub">대안교육 공동체와 청소년 사역에 정기·일시 후원으로 동참해 주세요.</p>
+      <div class="ss-actions">
+        <a class="camp-btn amber" href="https://schfch.kr/support/">💝 후원 신청하기</a>
+        <button class="camp-btn" type="button" onclick="openLightbox('support/qr.png', '후원 신청서 QR · schfch.kr/support')">QR 코드 보기</button>
+      </div>
+    </article>
+    </div>
 
     <div class="bento-grid">
       <!-- 1. 생명의 말씀들 -->

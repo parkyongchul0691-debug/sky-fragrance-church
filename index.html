@@ -784,7 +784,9 @@ var SF_DEFAULT_VIEW = 'auto';
   /* Footer bar */
   .contact-bar {
     margin-top: 16px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface-glass); border: 1px solid var(--line); border-radius: var(--radius);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
     padding: 14px 18px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     font-size: 13px; color: var(--ink-muted);
@@ -1208,7 +1210,9 @@ var SF_DEFAULT_VIEW = 'auto';
   .letter-strip, .event-strip {
     display: grid; grid-template-columns: 1fr; gap: 14px;
     margin-top: 16px; padding: 16px;
-    background: var(--surface); border: 1px solid var(--line);
+    background: var(--surface-glass); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
     border-radius: var(--radius); box-shadow: var(--shadow);
   }
   @media (min-width: 720px) {

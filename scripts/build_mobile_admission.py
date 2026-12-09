@@ -39,6 +39,11 @@ MOBILE_CSS = """
   html[data-view="mobile"] .grad .yr { width: 52px; height: 52px; }
   html[data-view="mobile"] .sticky-cta { padding-left: 12px; padding-right: 12px; }
   html[data-view="mobile"] .sticky-cta a.go { padding: 13px 18px; font-size: 14px; }
+  /* 모집 요강: 값이 길어(모집 인원·입학설명회) 좌우 배치로는 줄바꿈이 어색하다 → 좁은 폭에서는 위아래로 */
+  @media (max-width: 430px) {
+    html[data-view="mobile"] .open-list div { flex-direction: column; align-items: flex-start; gap: 3px; }
+    html[data-view="mobile"] .open-list dd { text-align: left; }
+  }
   @media (max-width: 400px) {
     html[data-view="mobile"] .hero h1 { font-size: 26px; }
   }

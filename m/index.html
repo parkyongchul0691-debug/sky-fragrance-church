@@ -229,6 +229,11 @@ var SF_DEFAULT_VIEW = 'mobile';
     .site-header .nav-desktop { gap: 4px; }
     .site-header .nav-desktop .nav-btn { padding: 6px 9px; font-size: 12.5px; }
   }
+  /* 모바일 보기(좁은 화면·모바일버전 전환)에서는 카드를 한 줄씩 폭에 맞춰 */
+  html[data-view="mobile"] .affil-inner {
+    display: grid; grid-template-columns: 1fr; padding: 9px 12px 11px; gap: 8px;
+  }
+  html[data-view="mobile"] .affil-card { min-width: 0; }
 
   /* Hero */
   .hero {

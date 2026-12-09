@@ -182,6 +182,53 @@ var SF_DEFAULT_VIEW = 'auto';
   .nav-mobile::-webkit-scrollbar { display: none; }
   @media (min-width: 820px) { .nav-mobile { display: none; } }
 
+  /* ===== 부속기관 드롭다운 (2026-12-09) ===== */
+  .site-header .nav-drop { display: flex; align-items: center; }
+  .site-header .nav-drop > .nav-btn { display: inline-flex; align-items: center; gap: 4px; }
+  .site-header .nav-drop > .nav-btn.is-open { background: var(--brand-soft); color: var(--brand); }
+  .site-header .nav-caret {
+    width: 0; height: 0; display: inline-block; flex: 0 0 auto;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 4.5px solid currentColor;
+    opacity: .55; transition: transform .18s;
+  }
+  .site-header .nav-drop > .nav-btn.is-open .nav-caret { transform: rotate(180deg); }
+  .affil-flyout {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 45;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 34px rgba(24, 38, 30, 0.16);
+  }
+  .affil-flyout[hidden] { display: none; }
+  .affil-inner {
+    max-width: 1120px; margin: 0 auto; padding: 11px 14px 13px;
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;
+  }
+  .affil-card {
+    flex: 0 1 auto; min-width: 240px;
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface-soft);
+    transition: border-color .15s, background .15s;
+  }
+  .affil-card:hover, .affil-card:focus-visible { border-color: var(--brand); background: var(--brand-soft); }
+  .affil-ico { font-size: 19px; line-height: 1; flex: 0 0 auto; }
+  .affil-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .affil-name { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.25; }
+  .affil-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+  .affil-go { margin-left: 14px; font-size: 13px; color: var(--brand); flex: 0 0 auto; }
+  @media (max-width: 640px) {
+    .affil-inner { display: grid; grid-template-columns: 1fr; padding: 9px 12px 11px; gap: 8px; }
+    .affil-card { padding: 10px 12px; }
+    .affil-name { font-size: 13.5px; }
+    .affil-desc { font-size: 11px; }
+  }
+  /* 메뉴가 하나 늘어도 820~1140px에서 한 줄 유지 */
+  @media (min-width: 820px) and (max-width: 1140px) {
+    .site-header .nav-desktop { gap: 4px; }
+    .site-header .nav-desktop .nav-btn { padding: 6px 9px; font-size: 12.5px; }
+  }
+
   /* Hero */
   .hero {
     position: relative;
@@ -613,6 +660,9 @@ var SF_DEFAULT_VIEW = 'auto';
     transition: background 0.15s, transform 0.15s;
   }
   .school-btn:hover { background: var(--brand-deep); transform: translateY(-1px); }
+  .school-btn.donate { background: var(--accent); }
+  .school-btn.donate:hover { background: #9c6a33; }
+  .school-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
   .school-body { padding: 14px 18px 16px; }
   .school-lead { margin: 0 0 11px; font-size: 13px; line-height: 1.65; color: var(--ink-muted); }
   .school-lead b { color: var(--ink); font-weight: 800; }
@@ -1472,6 +1522,9 @@ var SF_DEFAULT_VIEW = 'auto';
       <button class="nav-btn" data-tab="nextgen" onclick="goTab('nextgen')">다음세대·선교</button>
       <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
       <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
+      <div class="nav-drop">
+        <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)" onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
+      </div>
     </nav>
 
     <button class="header-cta" onclick="goTab('visit')">새가족·기도요청</button>
@@ -1489,7 +1542,30 @@ var SF_DEFAULT_VIEW = 'auto';
     <button class="nav-btn" data-tab="nextgen" onclick="goTab('nextgen')">다음세대·선교</button>
     <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
     <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
+    <div class="nav-drop">
+      <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
+    </div>
   </nav>
+  <div class="affil-flyout" id="affilFlyout" hidden onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">
+    <div class="affil-inner">
+      <a class="affil-card" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">
+        <span class="affil-ico" aria-hidden="true">🏫</span>
+        <span class="affil-txt">
+          <span class="affil-name">순천어깨동무학교</span>
+          <span class="affil-desc">전라남도교육청 등록 대안교육기관 · 지정기부금 단체</span>
+        </span>
+        <span class="affil-go" aria-hidden="true">↗</span>
+      </a>
+      <a class="affil-card" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">
+        <span class="affil-ico" aria-hidden="true">✝️</span>
+        <span class="affil-txt">
+          <span class="affil-name">믿음의 세대</span>
+          <span class="affil-desc">다음세대 · 청소년 겨울캠프 선교회</span>
+        </span>
+        <span class="affil-go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
 </header>
 
 <section class="hero">
@@ -1683,6 +1759,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <button type="button" onclick="goTab('nextgen')">목요열린예배</button>
           <button type="button" onclick="goTab('nextgen')">필리핀 선교</button>
           <button type="button" onclick="goTab('nextgen')">순천 CYA</button>
+          <a href="https://schfch.kr/support/">💝 후원 신청 ↗</a>
           <a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">어깨동무학교 홈페이지 ↗</a>
         </div>
         <div class="sub-links">
@@ -1968,6 +2045,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <p class="camp-h2-meta">🗓 2027. 01. 28(목) ~ 30(토) · 2박 3일<br>📍 순천시 청소년 수련원 <span>(전남 순천시 서면 청소년수련원길 167)</span></p>
           <div class="camp-cta">
             <a class="camp-btn primary" href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지 · 캠프 신청하기</a>
+            <a class="camp-btn ghost" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 후원 신청하기</a>
             <a class="camp-btn ghost" href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith</a>
           </div>
         </div>
@@ -2096,6 +2174,7 @@ var SF_DEFAULT_VIEW = 'auto';
         </div>
 
         <div class="camp-cta" style="margin-top: 14px;">
+          <a class="camp-btn solid" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 캠프·선교회 후원 신청하기</a>
           <a class="camp-btn solid" href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지 · 캠프 신청하기 ↗</a>
           <a class="camp-btn solid" href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith ↗</a>
         </div>
@@ -2110,7 +2189,10 @@ var SF_DEFAULT_VIEW = 'auto';
           <h2 class="school-title">순천어깨동무학교</h2>
           <p class="school-slogan">시대를 책임질 하나님의 사람</p>
         </div>
-        <a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 바로가기 <span aria-hidden="true">↗</span></a>
+        <div class="school-actions">
+          <a class="school-btn donate" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 후원 신청하기</a>
+          <a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <div class="school-body">
         <p class="school-lead"><b>CLEAN EDUCATION</b> — 공동체·리더십·경험학습·개별학습·자연학습, 다섯 가지 원리를 따라 다음세대를 하나님의 사람으로 양육하는 대안교육 공동체입니다.</p>
@@ -2121,7 +2203,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <li><b>A</b>개별학습</li>
           <li><b>N</b>자연학습</li>
         </ul>
-        <p class="school-meta"><span>📍 순천시 삼산로 102 송암빌딩 3층</span><span>🎓 교장 박용철 목사</span><a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">입학·후원 안내 ↗</a></p>
+        <p class="school-meta"><span>📍 순천시 삼산로 102 송암빌딩 3층</span><span>🎓 교장 박용철 목사</span><a href="https://schfch.kr/support/">💝 후원 신청하기 ↗</a><a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">입학 안내 ↗</a></p>
       </div>
     </article>
 
@@ -2132,8 +2214,8 @@ var SF_DEFAULT_VIEW = 'auto';
         <div class="info-box">
           <h4>다음세대 &amp; 대안교육 사역</h4>
           <ul>
-            <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 공동체·리더십·경험학습·개별학습·자연학습 CLEAN EDUCATION 다섯 원리로 세우는 대안교육 공동체 · 전라남도 교육청 등록 &lt;지정기부금 단체&gt; (<a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>)</li>
-            <li><strong>믿음의세대</strong>: 예배자 훈련과 2027 겨울캠프 RE-STORE(1/28~30) · 학교불씨운동 준비</li>
+            <li><strong>하늘향기스쿨 · 순천 어깨동무학교</strong>: 공동체·리더십·경험학습·개별학습·자연학습 CLEAN EDUCATION 다섯 원리로 세우는 대안교육 공동체 · 전라남도 교육청 등록 &lt;지정기부금 단체&gt; (<a href="https://schfch.kr/support/">후원 신청 ↗</a> · <a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>)</li>
+            <li><strong>믿음의세대</strong>: 예배자 훈련과 2027 겨울캠프 RE-STORE(1/28~30) · 학교불씨운동 준비 (<a href="https://schfch.kr/support/">후원 신청 ↗</a>)</li>
             <li><strong>순천 CYA &amp; 번개탄TV</strong>: 청소년 상담·문화·방송 사역 협력 (임우현 목사)</li>
           </ul>
         </div>
@@ -2593,7 +2675,7 @@ const POSTS = {
     body: "다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요.",
     html: '<p>다음세대 대안교육을 감당하는 어깨동무학교의 안정적인 운영과 학생 모집을 위해 CMS 200구좌 후원이 채워지도록 함께 기도해 주세요.</p>'
       + '<p><strong>순천어깨동무학교</strong> — 시대를 책임질 하나님의 사람<br>CLEAN EDUCATION(공동체·리더십·경험학습·개별학습·자연학습) · 전라남도 교육청 등록 대안교육기관 &lt;지정기부금 단체&gt;<br>순천시 삼산로 102 송암빌딩 3층 · 교장 박용철 목사</p>'
-      + '<p style="margin-top:10px"><a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">🏫 순천어깨동무학교 공식 홈페이지 바로가기 <span aria-hidden="true">↗</span></a></p>'
+      + '<p style="margin-top:10px"><a class="school-btn donate" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 후원 신청하기</a> <a class="school-btn" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">🏫 공식 홈페이지 <span aria-hidden="true">↗</span></a></p>'
   },
   news3: {
     title: "12월 노회 및 교육훈련부 사역 일정",
@@ -3313,6 +3395,43 @@ setTimeout(function () {
     document.querySelectorAll('.auth-env').forEach(function (n) { n.hidden = false; });
   }
 }, 9000);
+
+/* ===== 부속기관 드롭다운 ===== */
+function sfAffilMenu() { return document.getElementById('affilFlyout'); }
+function sfSetAffil(open) {
+  var m = sfAffilMenu(); if (!m) return;
+  m.hidden = !open;
+  var on = !!open;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-affil-toggle]'), function (b) {
+    b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    b.classList.toggle('is-open', on);
+  });
+}
+function sfToggleAffil(e) {
+  if (e) { e.preventDefault(); e.stopPropagation(); }
+  var m = sfAffilMenu(); if (!m) return;
+  sfSetAffil(m.hidden);
+}
+var sfAffilHoverTimer = null;
+function sfAffilHover(on) {
+  if (!window.matchMedia) return;
+  if (!window.matchMedia('(min-width: 820px)').matches) return;
+  if (document.documentElement.getAttribute('data-view') === 'mobile') return;
+  clearTimeout(sfAffilHoverTimer);
+  if (on) { sfSetAffil(true); }
+  else { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(false); }, 240); }
+}
+document.addEventListener('click', function (e) {
+  var m = sfAffilMenu();
+  if (!m || m.hidden) return;
+  if (m.contains(e.target)) {
+    if (e.target.closest && e.target.closest('a')) sfSetAffil(false);
+    return;
+  }
+  if (e.target && e.target.closest && e.target.closest('[data-affil-toggle]')) return;
+  sfSetAffil(false);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sfSetAffil(false); });
 
 syncViewButtons();
 window.addEventListener('load', function () {

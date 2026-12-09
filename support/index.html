@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>후원 신청 · 순천어깨동무학교 · 믿음의 세대 선교회</title>
+<meta name="description" content="순천어깨동무학교(전라남도교육청 등록 대안교육기관·지정기부금 단체)와 믿음의 세대 선교회의 다음세대 사역을 위한 온라인 후원 신청서입니다.">
+<link rel="canonical" href="https://schfch.kr/support/">
+<link rel="icon" type="image/png" href="https://schfch.kr/images/pck-mark-icon.png">
+<link rel="apple-touch-icon" href="https://schfch.kr/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="순천하늘향기교회">
+<meta property="og:title" content="후원 신청 · 순천어깨동무학교 · 믿음의 세대 선교회">
+<meta property="og:description" content="기도와 물질의 동역자로 함께해 주세요. 온라인 후원 신청서와 후원 계좌 안내.">
+<meta property="og:image" content="https://schfch.kr/images/church-logo-banner.png">
+<meta property="og:url" content="https://schfch.kr/support/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2d5240">
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --surface: #ffffff;
+    --surface-soft: #faf8f3;
+    --ink: #1f2a24;
+    --ink-muted: #5d6861;
+    --ink-faint: #8a938d;
+    --line: #e4dfd3;
+    --brand: #2d5240;
+    --brand-deep: #1e3a2c;
+    --brand-soft: #e9f0ec;
+    --accent: #b87b3d;
+    --accent-soft: #f7efe5;
+    --shadow: 0 4px 18px rgba(31, 42, 36, 0.07);
+    --shadow-lg: 0 14px 40px rgba(31, 42, 36, 0.10);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+  img { max-width: 100%; display: block; }
+
+  /* ── 상단 바 ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(246, 244, 238, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 940px; margin: 0 auto; padding: 11px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand img { height: 34px; width: auto; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.28; min-width: 0; }
+  .brand-txt b { font-size: 14px; letter-spacing: -0.01em; }
+  .brand-txt span { font-size: 11px; color: var(--brand); font-weight: 700; letter-spacing: 0.02em; }
+  .home-link {
+    flex-shrink: 0; font-size: 12.5px; font-weight: 700; color: var(--brand);
+    background: var(--brand-soft); padding: 7px 13px; border-radius: 999px;
+  }
+  .home-link:hover { background: #dde9e2; }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 18px 64px; }
+
+  /* ── 히어로 ── */
+  .hero {
+    margin: 22px 0 18px; padding: 34px 26px 30px;
+    border-radius: 24px;
+    background:
+      radial-gradient(120% 120% at 88% 0%, rgba(184, 123, 61, 0.14) 0%, rgba(184, 123, 61, 0) 55%),
+      linear-gradient(160deg, #f0ece1 0%, #f8f6f0 60%, #f3efe6 100%);
+    border: 1px solid #e7e1d3;
+    box-shadow: var(--shadow);
+  }
+  .kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--accent); background: #fff8ee; border: 1px solid #efdfc9;
+    padding: 5px 12px; border-radius: 999px;
+  }
+  .hero h1 {
+    margin: 15px 0 10px; font-size: 30px; line-height: 1.32; letter-spacing: -0.025em;
+    color: var(--brand-deep);
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { margin: 0; color: var(--ink-muted); font-size: 14.5px; max-width: 40em; }
+  .hero-verse {
+    margin-top: 16px; padding-left: 14px; border-left: 3px solid #ddcdb4;
+    font-size: 13px; color: #6d6a5f;
+  }
+  .hero-verse b { color: var(--brand); }
+
+  /* ── 두 사역 요약 ── */
+  .org-grid { display: grid; gap: 12px; margin: 16px 0 8px; }
+  @media (min-width: 720px) { .org-grid { grid-template-columns: 1fr 1fr; } }
+  .org {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 18px 16px; box-shadow: var(--shadow);
+  }
+  .org-ico { font-size: 22px; line-height: 1; }
+  .org h2 { margin: 9px 0 4px; font-size: 17px; letter-spacing: -0.02em; }
+  .org .tagline { margin: 0 0 9px; font-size: 12px; font-weight: 700; color: var(--brand); }
+  .org ul { margin: 0; padding-left: 17px; font-size: 13px; color: var(--ink-muted); }
+  .org li { margin: 3px 0; }
+  .org .badge {
+    display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700;
+    color: var(--brand); background: var(--brand-soft); padding: 4px 9px; border-radius: 7px;
+  }
+
+  /* ── 카드 공통 ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 20px; margin-top: 16px; box-shadow: var(--shadow);
+  }
+  @media (min-width: 720px) { .card { padding: 28px 28px; } }
+  .card > h2.sec {
+    margin: 0 0 4px; font-size: 19px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .card > h2.sec .n {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 8px;
+    background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .card > p.sub { margin: 0 0 18px; font-size: 13px; color: var(--ink-faint); }
+
+  /* ── 후원 대상 선택 ── */
+  .pick-grid { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .pick-grid.three { grid-template-columns: repeat(3, 1fr); } }
+  .pick { position: relative; display: block; cursor: pointer; }
+  .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pick-body {
+    display: block; height: 100%; padding: 14px 14px 13px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface-soft);
+    transition: border-color .15s, background .15s, box-shadow .15s;
+  }
+  .pick-body b { display: block; font-size: 14.5px; letter-spacing: -0.01em; }
+  .pick-body small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; }
+  .pick input:checked + .pick-body {
+    border-color: var(--brand); background: var(--brand-soft);
+    box-shadow: 0 0 0 3px rgba(45, 82, 64, 0.08);
+  }
+  .pick input:focus-visible + .pick-body { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pick-body .tick {
+    position: absolute; top: 10px; right: 12px; font-size: 13px; color: var(--brand);
+    opacity: 0; transition: opacity .15s;
+  }
+  .pick input:checked + .pick-body .tick { opacity: 1; }
+
+  /* ── 후원 구분 (세그먼트) ── */
+  .seg { display: flex; gap: 8px; }
+  .seg label { flex: 1; position: relative; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span {
+    display: block; text-align: center; padding: 12px 8px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--surface-soft);
+    font-size: 14px; font-weight: 700; color: var(--ink-muted); transition: .15s;
+  }
+  .seg input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ── 금액 칩 ── */
+  .amount-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip {
+    padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--surface-soft); font-size: 13.5px; font-weight: 700; color: var(--ink-muted);
+    transition: .15s;
+  }
+  .chip:hover { border-color: #cfc9b8; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* ── 필드 ── */
+  .field { margin-top: 18px; }
+  .field label.lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+  .field label.lbl .req { color: var(--accent); margin-left: 2px; }
+  .field label.lbl .opt { color: var(--ink-faint); font-weight: 600; font-size: 11.5px; margin-left: 4px; }
+  .input, textarea.input {
+    width: 100%; padding: 12px 14px; font: inherit; font-size: 15px; color: var(--ink);
+    background: var(--surface-soft); border: 1.5px solid var(--line); border-radius: 12px;
+    transition: border-color .15s, background .15s;
+  }
+  .input::placeholder { color: #b3b9b3; }
+  .input:focus, textarea.input:focus {
+    outline: none; border-color: var(--brand); background: #fff;
+    box-shadow: 0 0 0 3px rgba(45, 82, 64, 0.08);
+  }
+  textarea.input { min-height: 96px; resize: vertical; line-height: 1.6; }
+  .amount-input { max-width: 260px; }
+  .amount-input + .won { margin-left: 8px; font-size: 14px; font-weight: 700; color: var(--ink-muted); }
+  .amount-row { display: flex; align-items: center; }
+  .hint { margin: 7px 0 0; font-size: 11.5px; color: var(--ink-faint); }
+  .row-2 { display: grid; gap: 0 14px; }
+  @media (min-width: 640px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+
+  /* ── 동의 ── */
+  .consent-box {
+    margin-top: 18px; padding: 15px 15px 14px; border-radius: 14px;
+    background: var(--brand-soft); border: 1px solid #d7e3db;
+  }
+  .consent-head { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+  .consent-head input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--brand); flex-shrink: 0; }
+  .consent-head b { font-size: 13.5px; }
+  .consent-box details { margin: 9px 0 0 27px; }
+  .consent-box summary { font-size: 12px; color: var(--brand); font-weight: 700; cursor: pointer; }
+  .consent-box .terms { font-size: 11.5px; color: var(--ink-muted); margin: 8px 0 0; line-height: 1.7; }
+
+  /* ── 제출 ── */
+  .submit-row { margin-top: 22px; }
+  .btn-submit {
+    width: 100%; padding: 16px 18px; border-radius: 14px;
+    background: linear-gradient(160deg, #35604b, #24422f);
+    color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 8px 20px rgba(30, 58, 44, 0.22);
+    transition: transform .12s, box-shadow .12s, opacity .2s;
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(30, 58, 44, 0.26); }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit[disabled] { opacity: .6; cursor: progress; transform: none; }
+  .submit-note { margin: 10px 0 0; font-size: 11.5px; color: var(--ink-faint); text-align: center; }
+  .form-error { margin: 12px 0 0; padding: 10px 13px; border-radius: 10px; background: #fdf0ee; color: #a33a2c; font-size: 12.5px; font-weight: 700; display: none; }
+  .form-error.on { display: block; }
+  iframe.sink { position: absolute; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+
+  /* ── 완료 화면 ── */
+  .done { display: none; text-align: center; padding: 10px 4px 6px; }
+  .done.on { display: block; }
+  .done .mark {
+    width: 62px; height: 62px; margin: 4px auto 14px; border-radius: 50%;
+    background: var(--brand-soft); color: var(--brand);
+    display: flex; align-items: center; justify-content: center; font-size: 30px;
+  }
+  .done h2 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.02em; }
+  .done p { margin: 0 auto; max-width: 26em; font-size: 13.5px; color: var(--ink-muted); }
+  .done .actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .btn-line {
+    display: inline-block; padding: 11px 18px; border-radius: 11px; font-size: 13.5px; font-weight: 700;
+    border: 1.5px solid var(--brand); color: var(--brand);
+  }
+  .btn-line.solid { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  /* ── 계좌 안내 ── */
+  .acct-list { display: grid; gap: 10px; }
+  .acct {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 16px; border-radius: 14px; background: var(--surface-soft);
+    border: 1px solid var(--line);
+  }
+  .acct-main { min-width: 0; }
+  .acct-main .who { font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: 0.01em; }
+  .acct-main .num {
+    display: block; margin-top: 2px; font-size: 17px; font-weight: 800; letter-spacing: 0.01em;
+    user-select: all; -webkit-user-select: all; word-break: break-all;
+  }
+  .acct-main .bank { font-size: 11.5px; color: var(--ink-faint); }
+  .copy {
+    flex-shrink: 0; padding: 9px 13px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    background: #fff; border: 1.5px solid var(--line); color: var(--brand); white-space: nowrap;
+  }
+  .copy:hover { border-color: var(--brand); }
+  .copy.done { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .acct-sub .who { color: var(--ink-muted); }
+
+  .notice {
+    margin-top: 14px; padding: 15px 16px; border-radius: 14px;
+    background: var(--accent-soft); border: 1px solid #ecdcc6; font-size: 12.5px; color: #6b5b47;
+  }
+  .notice b { color: #8a5b23; }
+  .notice ul { margin: 7px 0 0; padding-left: 17px; }
+  .notice li { margin: 3px 0; }
+
+  .contact { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact a {
+    flex: 1 1 190px; text-align: center; padding: 12px 14px; border-radius: 12px;
+    background: var(--surface-soft); border: 1px solid var(--line); font-size: 13px; font-weight: 700;
+  }
+  .contact a:hover { border-color: var(--brand); color: var(--brand); }
+
+  footer.page-foot {
+    max-width: 940px; margin: 0 auto; padding: 26px 18px 40px;
+    border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 11.5px; line-height: 1.75;
+  }
+  footer.page-foot b { color: var(--ink-muted); }
+  footer.page-foot .links { margin-top: 6px; }
+  footer.page-foot a { color: var(--brand); font-weight: 700; }
+
+  @media (max-width: 560px) {
+    .hero { padding: 26px 20px 24px; border-radius: 20px; }
+    .hero h1 { font-size: 24px; }
+    .hero p { font-size: 13.5px; }
+    .card { padding: 22px 16px; border-radius: 16px; }
+    .acct-main .num { font-size: 15.5px; }
+    .acct { flex-direction: column; align-items: stretch; gap: 9px; }
+    .copy { width: 100%; text-align: center; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171d19; --surface: #1e2621; --surface-soft: #232c26;
+      --ink: #eef1ee; --ink-muted: #b6bdb8; --ink-faint: #8d968f;
+      --line: #313c35; --brand: #8fc0a5; --brand-deep: #cfe6d8; --brand-soft: #24332a;
+      --accent: #d9a86c; --accent-soft: #2c2519; --shadow: none;
+      --shadow-lg: none;
+    }
+    .hero { background: linear-gradient(160deg, #1f2721, #1b221d); border-color: #2c372f; }
+    .kicker { background: #2c2519; border-color: #3c3222; }
+    .btn-submit { background: linear-gradient(160deg, #3f7259, #2a4b38); color: #0f1512; }
+    .pick input:checked + .pick-body { box-shadow: 0 0 0 3px rgba(143, 192, 165, 0.12); }
+    .seg input:checked + span { color: #10160f; }
+    .chip.on { color: #10160f; }
+    .consent-box { border-color: #2f4036; }
+    .notice { color: #cdb99c; border-color: #3e3323; }
+    .btn-line.solid, .done .mark { color: #10160f; }
+    .copy.done { color: #10160f; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://schfch.kr/">
+      <img src="https://schfch.kr/images/pck-mark.png" alt="순천하늘향기교회">
+      <span class="brand-txt">
+        <b>순천하늘향기교회</b>
+        <span>다음세대 후원</span>
+      </span>
+    </a>
+    <a class="home-link" href="https://schfch.kr/">홈페이지 ↗</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">기도와 물질의 동역자</span>
+    <h1>다음세대를 세우는 일에<br><em>함께 걸어 주세요</em></h1>
+    <p>순천어깨동무학교와 믿음의 세대 선교회는 다음세대를 하나님의 사람으로 세우는 사역을 이어가고 있습니다. 아래에서 후원을 신청하시면 담당자가 확인한 뒤 안내드리고, 후원금은 계좌로 입금하실 수 있습니다.</p>
+    <p class="hero-verse">“할 수만 있다면 모든 분들이 물질후원의 1%라도 함께 해주시길 원합니다. 당신도 축복의 통로가 될 수 있습니다.” <b>— 12월 후원 기도 편지에서</b></p>
+  </section>
+
+  <div class="org-grid">
+    <article class="org">
+      <span class="org-ico" aria-hidden="true">🏫</span>
+      <h2>순천어깨동무학교</h2>
+      <p class="tagline">시대를 책임질 하나님의 사람</p>
+      <ul>
+        <li>CLEAN EDUCATION — 공동체·리더십·경험학습·개별학습·자연학습</li>
+        <li>전라남도교육청 등록 대안교육기관(학력 미인정)</li>
+        <li>2027년 우수프로그램 등록과 신입생 모집 준비</li>
+      </ul>
+      <span class="badge">지정기부금 단체 · 기부금영수증 발급</span>
+    </article>
+    <article class="org">
+      <span class="org-ico" aria-hidden="true">🔥</span>
+      <h2>믿음의 세대 선교회</h2>
+      <p class="tagline">다음세대 · 청소년 겨울캠프 사역</p>
+      <ul>
+        <li>제16차 겨울 청소년 캠프 RE-STORE (2027. 1. 28~30 · 순천)</li>
+        <li>매주 임원모임 · 매달 정기모임 · 목요 열린예배</li>
+        <li>영혼 구원과 참된 예배자를 세우는 다음세대 사역</li>
+      </ul>
+      <span class="badge">청소년 캠프 · 예배 · 훈련</span>
+    </article>
+  </div>
+
+  <!-- ═══ 신청서 ═══ -->
+  <section class="card" id="apply">
+    <h2 class="sec"><span class="n">1</span>온라인 후원 신청서</h2>
+    <p class="sub">신청 내용은 담당자에게 바로 전달됩니다. 입금은 아래 계좌 안내를 이용해 주세요.</p>
+
+    <div id="form-area">
+      <form id="donateForm" method="post" target="sf_sink"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSfuZRaN43F5HQC9cjeO9VvcLrihUTlE1E48I65jLeb8MNsp_Q/formResponse"
+            novalidate>
+        <input type="hidden" name="fvv" value="1">
+        <input type="hidden" name="pageHistory" value="0">
+
+        <!-- 후원 대상 -->
+        <div class="field" style="margin-top:0">
+          <label class="lbl" style="margin-bottom:9px">후원 대상<span class="req">*</span></label>
+          <div class="pick-grid three">
+            <label class="pick">
+              <input type="radio" name="entry.955983166" value="순천어깨동무학교" required>
+              <span class="pick-body">
+                <span class="tick" aria-hidden="true">✓</span>
+                <b>순천어깨동무학교</b>
+                <small>대안교육 · 지정기부금 단체</small>
+              </span>
+            </label>
+            <label class="pick">
+              <input type="radio" name="entry.955983166" value="믿음의 세대 선교회">
+              <span class="pick-body">
+                <span class="tick" aria-hidden="true">✓</span>
+                <b>믿음의 세대 선교회</b>
+                <small>청소년 · 겨울캠프 사역</small>
+              </span>
+            </label>
+            <label class="pick">
+              <input type="radio" name="entry.955983166" value="두 곳 함께">
+              <span class="pick-body">
+                <span class="tick" aria-hidden="true">✓</span>
+                <b>두 곳 함께</b>
+                <small>학교와 캠프 사역을 함께</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 후원 구분 -->
+        <div class="field">
+          <label class="lbl" style="margin-bottom:9px">후원 구분<span class="req">*</span></label>
+          <div class="seg">
+            <label>
+              <input type="radio" name="entry.148640679" value="정기후원" required>
+              <span>정기후원</span>
+            </label>
+            <label>
+              <input type="radio" name="entry.148640679" value="일시후원">
+              <span>일시후원</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 후원 금액 -->
+        <div class="field">
+          <label class="lbl" for="amount">후원 금액<span class="req">*</span></label>
+          <div class="amount-chips" role="group" aria-label="금액 선택">
+            <button type="button" class="chip" data-amount="10000">1만 원</button>
+            <button type="button" class="chip" data-amount="20000">2만 원</button>
+            <button type="button" class="chip" data-amount="30000">3만 원</button>
+            <button type="button" class="chip" data-amount="50000">5만 원</button>
+            <button type="button" class="chip" data-amount="100000">10만 원</button>
+          </div>
+          <div class="amount-row" style="margin-top:10px">
+            <input class="input amount-input" id="amount" name="entry.576423762" type="text"
+                   inputmode="numeric" placeholder="직접 입력" autocomplete="off" required>
+            <span class="won">원</span>
+          </div>
+          <p class="hint">정기후원을 선택하신 경우, 매월 같은 금액으로 안내드립니다.</p>
+        </div>
+
+        <!-- 후원자 정보 -->
+        <div class="row-2">
+          <div class="field">
+            <label class="lbl" for="name">성명<span class="req">*</span></label>
+            <input class="input" id="name" name="entry.1033849007" type="text" placeholder="홍길동" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="lbl" for="phone">연락처<span class="req">*</span></label>
+            <input class="input" id="phone" name="entry.507292228" type="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="email">이메일<span class="opt">선택 · 기부금영수증 안내</span></label>
+          <input class="input" id="email" name="entry.2129600906" type="email" placeholder="name@example.com" autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="prayer">기도제목 · 응원 메시지<span class="opt">선택</span></label>
+          <textarea class="input" id="prayer" name="entry.1710305751" placeholder="함께 기도할 제목이나 전하고 싶은 마음을 적어 주세요."></textarea>
+        </div>
+
+        <!-- 동의 -->
+        <div class="consent-box">
+          <label class="consent-head">
+            <input type="checkbox" id="agree" name="entry.299612717" value="개인정보 수집·이용에 동의합니다" required>
+            <b>개인정보 수집·이용에 동의합니다 <span style="color:var(--accent)">*</span></b>
+          </label>
+          <details>
+            <summary>수집 항목과 이용 목적 보기</summary>
+            <p class="terms">
+              · 수집 항목: 성명, 연락처, 이메일(선택), 후원 내용, 기도제목(선택)<br>
+              · 이용 목적: 후원 신청 접수와 확인, 후원금 입금·정산 안내, 기부금영수증 발급 안내, 기도 편지와 사역 소식 전달<br>
+              · 보유 기간: 후원 종료 후 3년(관련 법령이 정한 기간)<br>
+              · 동의를 거부하실 수 있으며, 이 경우 온라인 신청이 제한되지만 계좌 입금과 유선 안내로 후원하실 수 있습니다.
+            </p>
+          </details>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="submit-row">
+          <button class="btn-submit" type="submit" id="submitBtn">후원 신청 보내기</button>
+          <p class="submit-note">신청서는 순천하늘향기교회 담임 박용철 목사에게 전달됩니다.</p>
+        </div>
+      </form>
+      <iframe class="sink" name="sf_sink" title="제출 처리" aria-hidden="true" tabindex="-1"></iframe>
+    </div>
+
+    <div class="done" id="formDone" role="status" aria-live="polite">
+      <div class="mark" aria-hidden="true">✓</div>
+      <h2>후원 신청이 접수되었습니다</h2>
+      <p>보내 주신 마음에 깊이 감사드립니다. 담당자가 확인한 뒤 연락드리며, 아래 계좌로 입금하시면 후원이 완결됩니다.
+         기도제목은 기도로 함께 붙들겠습니다.</p>
+      <div class="actions">
+        <a class="btn-line solid" href="#accounts">후원 계좌 보기</a>
+        <button class="btn-line" type="button" id="againBtn">한 번 더 신청하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 계좌 안내 ═══ -->
+  <section class="card" id="accounts">
+    <h2 class="sec"><span class="n">2</span>후원 계좌 안내</h2>
+    <p class="sub">아래 계좌로 입금해 주세요. 계좌번호를 길게 누르면 복사할 수 있습니다.</p>
+
+    <div class="acct-list">
+      <div class="acct">
+        <div class="acct-main">
+          <span class="who">순천어깨동무학교</span>
+          <span class="num" id="acct-school">351-1048-7966-23</span>
+          <span class="bank">농협 · 예금주 순천어깨동무학교</span>
+        </div>
+        <button class="copy" type="button" data-copy="351-1048-7966-23">계좌 복사</button>
+      </div>
+
+      <div class="acct acct-sub">
+        <div class="acct-main">
+          <span class="who">순천어깨동무학교 · CMS 자동이체</span>
+          <span class="num" id="acct-school-cms">301-6644-2326-71</span>
+          <span class="bank">농협 · 매월 정기후원(CMS) 계좌</span>
+        </div>
+        <button class="copy" type="button" data-copy="301-6644-2326-71">계좌 복사</button>
+      </div>
+
+      <div class="acct">
+        <div class="acct-main">
+          <span class="who">믿음의 세대 선교회</span>
+          <span class="num" id="acct-camp">351-1082-7532-43</span>
+          <span class="bank">농협 · 청소년 캠프·선교회 사역</span>
+        </div>
+        <button class="copy" type="button" data-copy="351-1082-7532-43">계좌 복사</button>
+      </div>
+
+      <div class="acct acct-sub">
+        <div class="acct-main">
+          <span class="who">순천하늘향기교회 (교회 헌금)</span>
+          <span class="num" id="acct-church">351-0883-3753-93</span>
+          <span class="bank">농협 · 예금주 순천하늘향기교회</span>
+        </div>
+        <button class="copy" type="button" data-copy="351-0883-3753-93">계좌 복사</button>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>기부금영수증 안내</b>
+      <ul>
+        <li>순천어깨동무학교는 <b>지정기부금 단체</b>(고유번호 301-82-88375)로, 후원금에 대해 연말정산용 기부금영수증을 발급합니다.</li>
+        <li>영수증 발급을 원하시면 신청서의 <b>이메일</b>을 남겨 주시거나 아래로 연락해 주세요. 성명·주민등록번호 등 필요한 정보는 담당자가 개별로 안내드립니다.</li>
+        <li>믿음의 세대 선교회 후원금은 다음세대 캠프와 예배·훈련 사역에 사용됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="contact">
+      <a href="tel:01066442326">☎ 박용철 목사 010-6644-2326</a>
+      <a href="mailto:byc1969@hanmail.net">✉ byc1969@hanmail.net</a>
+      <a href="tel:07048437505">☎ 교회 070-4843-7505</a>
+    </div>
+  </section>
+
+  <!-- ═══ 안내 ═══ -->
+  <section class="card">
+    <h2 class="sec"><span class="n">3</span>후원금은 이렇게 쓰입니다</h2>
+    <p class="sub">순천하늘향기교회는 재정의 50%를 선교에, 50%를 다음세대에 사용합니다.</p>
+    <div class="org-grid" style="margin-top:4px">
+      <article class="org" style="box-shadow:none">
+        <h2 style="margin-top:0">순천어깨동무학교</h2>
+        <ul>
+          <li>대안교육 운영과 교사·교육과정</li>
+          <li>2027년 우수프로그램 등록, 신입생 모집</li>
+          <li>학생 돌봄과 급식·체험학습</li>
+        </ul>
+      </article>
+      <article class="org" style="box-shadow:none">
+        <h2 style="margin-top:0">믿음의 세대 선교회</h2>
+        <ul>
+          <li>제16차 겨울 청소년 캠프 RE-STORE (2027. 1. 28~30)</li>
+          <li>목요 열린예배와 임원·스텝 훈련</li>
+          <li>지역 교회와 다음세대 연결</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  <div><b>순천어깨동무학교</b> · 전라남도교육청 등록 대안교육기관 · 지정기부금 단체(301-82-88375) · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
+  <div><b>믿음의 세대 선교회</b> · 다음세대 청소년 사역 · 담임 박용철 목사</div>
+  <div><b>순천하늘향기교회</b> · 대한예수교장로회(통합) 순천노회 · ☎ 070-4843-7505 · 010-6644-2326</div>
+  <div class="links"><a href="https://schfch.kr/">홈페이지</a> · <a href="https://schfch.kr/#letter">12월 기도편지</a> · <a href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener">어깨동무학교 공식 홈페이지 ↗</a> · <a href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 ↗</a></div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('donateForm');
+  var amountInput = document.getElementById('amount');
+  var chips = [].slice.call(document.querySelectorAll('.chip[data-amount]'));
+  var formArea = document.getElementById('form-area');
+  var done = document.getElementById('formDone');
+  var errBox = document.getElementById('formError');
+  var submitBtn = document.getElementById('submitBtn');
+
+  /* 금액 칩 ↔ 직접 입력 */
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('on'); });
+      chip.classList.add('on');
+      amountInput.value = Number(chip.dataset.amount).toLocaleString('ko-KR');
+    });
+  });
+  amountInput.addEventListener('input', function () {
+    var digits = amountInput.value.replace(/[^\d]/g, '');
+    amountInput.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    chips.forEach(function (c) { c.classList.toggle('on', digits && Number(c.dataset.amount) === Number(digits)); });
+    hideError();
+  });
+  amountInput.addEventListener('blur', function () {
+    amountInput.value = amountInput.value.replace(/[^\d]/g, '');
+  });
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add('on');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function hideError() { errBox.classList.remove('on'); }
+
+  form.addEventListener('submit', function (e) {
+    hideError();
+    var target = form.querySelector('input[name="entry.955983166"]:checked');
+    var kind = form.querySelector('input[name="entry.148640679"]:checked');
+    var amount = amountInput.value.replace(/[^\d]/g, '');
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var agree = document.getElementById('agree');
+
+    if (!target) { e.preventDefault(); return showError('후원 대상을 선택해 주세요.'); }
+    if (!kind) { e.preventDefault(); return showError('후원 구분(정기/일시)을 선택해 주세요.'); }
+    if (!amount || Number(amount) < 1000) { e.preventDefault(); return showError('후원 금액을 1,000원 이상으로 입력해 주세요.'); }
+    if (!name) { e.preventDefault(); return showError('성명을 입력해 주세요.'); }
+    if (!phone || phone.replace(/[^\d]/g, '').length < 9) { e.preventDefault(); return showError('연락처를 정확히 입력해 주세요.'); }
+    if (!agree.checked) { e.preventDefault(); return showError('개인정보 수집·이용에 동의해 주세요.'); }
+
+    /* 서버로는 숫자만 전송 */
+    amountInput.value = amount;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중…';
+
+    /* iframe 제출 — 페이지 이동 없이 접수 */
+    setTimeout(function () {
+      formArea.style.display = 'none';
+      done.classList.add('on');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '후원 신청 보내기';
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      try { window.history.replaceState(null, '', '#done'); } catch (err) {}
+    }, 900);
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    form.reset();
+    chips.forEach(function (c) { c.classList.remove('on'); });
+    amountInput.value = '';
+    done.classList.remove('on');
+    formArea.style.display = '';
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* 계좌 복사 */
+  document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      var done2 = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done2, function () { fallback(text, done2); });
+      } else {
+        fallback(text, done2);
+      }
+    });
+  });
+  function fallback(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* 금액 칩 초기 상태 없음 */
+})();
+</script>
+</body>
+</html>

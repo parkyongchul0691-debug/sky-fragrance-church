@@ -1523,7 +1523,7 @@ var SF_DEFAULT_VIEW = 'auto';
       <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
       <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
       <div class="nav-drop">
-        <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)" onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
+        <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)" onmousedown="sfAffilHoverCancel()" onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
       </div>
     </nav>
 
@@ -1543,7 +1543,7 @@ var SF_DEFAULT_VIEW = 'auto';
     <button class="nav-btn" data-tab="bulletin" onclick="goTab('bulletin')">온라인주보</button>
     <button class="nav-btn" data-tab="visit" onclick="goTab('visit')">오시는길</button>
     <div class="nav-drop">
-      <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
+      <button class="nav-btn nav-drop-btn" type="button" data-affil-toggle aria-expanded="false" aria-controls="affilFlyout" onclick="sfToggleAffil(event)" onmousedown="sfAffilHoverCancel()">부속기관<span class="nav-caret" aria-hidden="true"></span></button>
     </div>
   </nav>
   <div class="affil-flyout" id="affilFlyout" hidden onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">
@@ -3418,9 +3418,10 @@ function sfAffilHover(on) {
   if (!window.matchMedia('(min-width: 820px)').matches) return;
   if (document.documentElement.getAttribute('data-view') === 'mobile') return;
   clearTimeout(sfAffilHoverTimer);
-  if (on) { sfSetAffil(true); }
-  else { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(false); }, 240); }
+  if (on) { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(true); }, 130); }
+  else { sfAffilHoverTimer = setTimeout(function () { sfSetAffil(false); }, 220); }
 }
+function sfAffilHoverCancel() { clearTimeout(sfAffilHoverTimer); }
 document.addEventListener('click', function (e) {
   var m = sfAffilMenu();
   if (!m || m.hidden) return;

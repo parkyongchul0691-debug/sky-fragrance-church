@@ -213,7 +213,11 @@ var SF_DEFAULT_VIEW = 'mobile';
     transition: border-color .15s, background .15s;
   }
   .affil-card:hover, .affil-card:focus-visible { border-color: var(--brand); background: var(--brand-soft); }
-  .affil-ico { font-size: 19px; line-height: 1; flex: 0 0 auto; }
+  .affil-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; flex: 0 0 auto;
+  }
+  .affil-ico img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
   .affil-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .affil-name { font-size: 14.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; line-height: 1.25; }
   .affil-desc { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
@@ -656,6 +660,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     padding: 15px 18px; background: var(--brand-soft); border-bottom: 1px solid var(--line);
   }
   .school-head-txt { min-width: 0; flex: 1 1 auto; }
+  .school-logo { flex: 0 0 auto; display: block; width: auto; height: 46px; border-radius: 8px; }
+  html[data-view="mobile"] .school-logo { height: 40px; }
   .school-kicker { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
   .school-title { margin: 3px 0 2px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
   .school-slogan { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
@@ -955,6 +961,13 @@ var SF_DEFAULT_VIEW = 'mobile';
     }
   }
   .camp-banner-txt { grid-area: text; min-width: 0; }
+  .camp-brand {
+    display: flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; margin: 0 0 12px; padding: 7px;
+    border-radius: 14px; background: #fff; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+  }
+  .camp-brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  @media (max-width: 480px) { .camp-brand { width: 52px; height: 52px; padding: 6px; margin-bottom: 10px; } }
   .camp-banner-poster { grid-area: poster; width: 100%; max-width: 260px; margin: 0 auto; }
   .poster-btn { display: block; width: 100%; padding: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34); }
   .poster-btn img { display: block; width: 100%; }
@@ -1553,7 +1566,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   <div class="affil-flyout" id="affilFlyout" hidden onmouseenter="sfAffilHover(true)" onmouseleave="sfAffilHover(false)">
     <div class="affil-inner">
       <a class="affil-card" href="https://rdwmm98.wixsite.com/my-site-1" target="_blank" rel="noopener noreferrer">
-        <span class="affil-ico" aria-hidden="true">🏫</span>
+        <span class="affil-ico" aria-hidden="true"><img src="../images/logo-odm.png" alt="" width="35" height="38" loading="lazy" decoding="async"></span>
         <span class="affil-txt">
           <span class="affil-name">순천어깨동무학교</span>
           <span class="affil-desc">전라남도교육청 등록 대안교육기관 · 지정기부금 단체</span>
@@ -1561,7 +1574,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         <span class="affil-go" aria-hidden="true">↗</span>
       </a>
       <a class="affil-card" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">
-        <span class="affil-ico" aria-hidden="true">✝️</span>
+        <span class="affil-ico" aria-hidden="true"><img src="../images/logo-faith-mark.png" alt="" width="40" height="38" loading="lazy" decoding="async"></span>
         <span class="affil-txt">
           <span class="affil-name">믿음의 세대</span>
           <span class="affil-desc">다음세대 · 청소년 겨울캠프 선교회</span>
@@ -2042,6 +2055,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <article class="page-card camp-panel" id="camp-2027">
       <div class="camp-banner">
         <div class="camp-banner-txt">
+          <div class="camp-brand"><img src="../images/logo-faith-mark.png" alt="믿음의 세대 로고" width="52" height="50" loading="lazy" decoding="async"></div>
           <span class="camp-kicker">2027 겨울캠프 · 제16차</span>
           <h2 class="camp-h2">RE-STORE</h2>
           <p class="camp-h2-sub">다시, 살아나다</p>
@@ -2188,6 +2202,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 순천어깨동무학교 · 공식 홈페이지 연계 -->
     <article class="page-card school-card" id="school-odm">
       <div class="school-head">
+        <img class="school-logo" src="../images/logo-odm.png" alt="순천어깨동무학교 로고" width="43" height="46" loading="lazy" decoding="async">
         <div class="school-head-txt">
           <span class="school-kicker">전라남도 교육청 등록 대안교육기관 · 지정기부금 단체</span>
           <h2 class="school-title">순천어깨동무학교</h2>

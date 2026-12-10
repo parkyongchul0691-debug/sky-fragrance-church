@@ -15,6 +15,7 @@ COPIES = {
     "poster_A2.pdf": "poster-a2.pdf",
     "poster_A3.pdf": "poster-a3.pdf",
     "flyer_A4_trifold.pdf": "flyer-a4-trifold.pdf",
+    "pamphlet_A4_6p.pdf": "pamphlet-a4-6p.pdf",
     "sns_feed_1080x1080.png": "sns-feed-1080x1080.png",
     "sns_feed_1080x1350.png": "sns-feed-1080x1350.png",
     "sns_story_1_1080x1920.png": "sns-story-1.png",
@@ -37,6 +38,12 @@ for i in range(1, 4):
 for i in range(1, 7):
     THUMBS[f"cardnews-thumb-{i:02d}.jpg"] = os.path.join(OUT, f"sns_card_{i:02d}_1080x1080.png")
 
+# 새로 만드는 썸네일 (기존 파일이 없어 크기를 직접 정한다)
+NEW_THUMBS = {
+    f"pamphlet-p{i}-preview.jpg": (os.path.join(PREV, f"pamphlet_p{i}_preview.png"), (360, 509))
+    for i in range(1, 7)
+}
+
 
 def main():
     for s, d in COPIES.items():
@@ -54,6 +61,16 @@ def main():
         top = (im2.height - h) // 2
         im2.crop((left, top, left + w, top + h)).save(target, "JPEG", quality=86, optimize=True)
         print("thumb", d, size)
+    for d, (s, size) in NEW_THUMBS.items():
+        target = os.path.join(DST, d)
+        w, h = size
+        im = Image.open(s).convert("RGB")
+        r = max(w / im.width, h / im.height)
+        im2 = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        left = (im2.width - w) // 2
+        top = (im2.height - h) // 2
+        im2.crop((left, top, left + w, top + h)).save(target, "JPEG", quality=88, optimize=True)
+        print("new thumb", d, size)
 
 
 if __name__ == "__main__":

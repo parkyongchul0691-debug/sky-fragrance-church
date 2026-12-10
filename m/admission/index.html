@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027학년도 신·편입생 모집 · 순천어깨동무학교</title>
-<meta name="description" content="순천어깨동무학교 2027학년도 신·편입생 상시모집. 일주일 체험학습 뒤에 정하세요. 전라남도교육청 등록 대안교육기관 제3호, 초·중·고 통합 6년, 통학형 전일제. 온라인 상담 신청.">
+<meta name="description" content="순천어깨동무학교 2027학년도 신·편입생 상시모집. 일주일 체험학습 뒤에 정하세요. 전남광주통합교육청 등록 대안교육기관 제3호 · 미 학력인증기관, 초·중·고 통합 6년, 통학형 전일제. 온라인 상담 신청.">
 <link rel="canonical" href="https://schfch.kr/admission/">
 <link rel="icon" type="image/png" href="https://schfch.kr/images/pck-mark-icon.png">
 <link rel="apple-touch-icon" href="https://schfch.kr/images/apple-touch-icon.png">
@@ -216,6 +216,31 @@
   }
 
   /* ───── 교육과정 ───── */
+  /* ───── 인재상 · CLEAN · 교과 목록 (2026-12-10 추가) ───── */
+  .vision { margin-top: 18px; padding: 18px 18px 16px; border-radius: 14px;
+            background: var(--accent-soft); border: 1px solid #ecdfcc; }
+  .vision p { margin: 0; font-size: 16px; font-weight: 700; color: var(--brand-deep); line-height: 1.7; letter-spacing: -0.02em; }
+  .portraits { display: grid; gap: 8px; margin: 13px 0 0; padding: 0; list-style: none; }
+  @media (min-width: 600px) { .portraits { grid-template-columns: 1fr 1fr; } }
+  .portraits li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
+  .portraits b { display: block; font-size: 14px; color: var(--brand-deep); }
+  .portraits span { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-muted); }
+  .clean-list { display: grid; gap: 1px; margin: 16px 0 0; padding: 0; list-style: none;
+                background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .clean-list li { display: flex; align-items: baseline; gap: 9px; background: var(--surface-soft); padding: 11px 15px; font-size: 13px; }
+  .clean-list b { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft);
+                  color: var(--brand); font-size: 11.5px; display: grid; place-items: center; }
+  .clean-list em { font-style: normal; font-weight: 800; color: var(--brand-deep); }
+  .clean-list small { font-size: 11.5px; font-weight: 700; color: var(--ink-faint); }
+  .clean-list span { color: var(--ink-muted); }
+  .subj { display: grid; gap: 1px; margin: 10px 0 0; background: var(--line); border: 1px solid var(--line);
+          border-radius: 14px; overflow: hidden; }
+  @media (min-width: 700px) { .subj { grid-template-columns: 1fr 1fr; } }
+  .subj div { background: var(--surface-soft); padding: 12px 15px; }
+  .subj dt { font-size: 13px; font-weight: 800; color: var(--brand-deep); }
+  .subj dd { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+  .card-h { margin: 0 0 4px; font-size: 16px; font-weight: 800; color: var(--brand-deep); letter-spacing: -0.02em; }
+
   .cur-grid { display: grid; gap: 10px; margin-top: 4px; }
   @media (min-width: 640px) { .cur-grid { grid-template-columns: 1fr 1fr; } }
   .cur {
@@ -555,7 +580,7 @@
     </div>
     <h1>아이의 속도로<br>자라는 <em>6년</em></h1>
     <p class="sub">
-      순천어깨동무학교는 전라남도교육청에 등록된 대안교육기관입니다.
+      순천어깨동무학교는 전남광주통합교육청에 등록된 대안교육기관입니다(미 학력인증기관).
       초·중·고를 하나로 이은 6년, 통학형 전일제 공동체에서
       <b>아이의 속도를 존중하며</b> 함께 자랍니다.
     </p>
@@ -568,7 +593,7 @@
     <div><b>2019. 3. 2</b><span>개교</span></div>
     <div><b>초·중·고 6년</b><span>통합 과정</span></div>
     <div><b>통학형 전일제</b><span>매일 학교로</span></div>
-    <div><b>제3호</b><span>전남교육청 등록</span></div>
+    <div><b>제3호</b><span>전남광주통합교육청 등록</span></div>
   </div>
 </header>
 
@@ -587,13 +612,22 @@
       <p class="about-lead">
         순천어깨동무학교는 <b>2019년 3월 2일</b> 순천에서 문을 연 대안교육 공동체입니다.
         <b>2022년 7월 18일</b> 「대안교육기관에 관한 법률」에 따라
-        <b>전라남도교육청 등록 대안교육기관 제3호</b>로 등록되었고,
+        <b>전남광주통합교육청 등록 대안교육기관 제3호 · 미 학력인증기관</b>로 등록되었고(미 학력인증기관),
         초등부터 고등까지를 하나로 이은 <b>6년 통합 과정</b>을 <b>통학형 전일제</b>로 운영합니다.
       </p>
+      <div class="vision">
+        <p>어깨동무는 학교를 세우기 위해 시작되지 않았습니다.<br><b>사람을 세우기 위해</b> 시작되었습니다.</p>
+        <ul class="portraits">
+          <li><b>하나님을 사랑하는 사람</b><span>예배와 말씀 안에서 하나님을 알아 갑니다.</span></li>
+          <li><b>자기다움을 회복하는 사람</b><span>비교가 아니라 자기 속도로 자기 모습을 찾아갑니다.</span></li>
+          <li><b>이웃을 섬기는 사람</b><span>함께 살아가는 법을 몸으로 익힙니다.</span></li>
+          <li><b>세상을 돌보는 사람</b><span>자연과 사람을 아끼는 마음을 기릅니다.</span></li>
+        </ul>
+      </div>
       <dl class="facts">
         <div>
           <dt>등록</dt>
-          <dd>전라남도교육청 등록 대안교육기관 제3호<small>2022년 7월 18일 등록</small></dd>
+          <dd>전남광주통합교육청 등록 대안교육기관 제3호 · 미 학력인증기관<small>2022년 7월 18일 등록</small></dd>
         </div>
         <div>
           <dt>개교</dt>
@@ -608,17 +642,32 @@
           <dd>통학형 전일제<small>매일 학교에 와서 함께 배우고 함께 삶</small></dd>
         </div>
       </dl>
-      <div class="clean-row" aria-label="CLEAN EDUCATION 다섯 원리">
-        <span>C 공동체</span>
-        <span>L 리더십</span>
-        <span>E 경험학습</span>
-        <span>A 개별학습</span>
-        <span>N 자연학습</span>
-      </div>
+      <ul class="clean-list" aria-label="CLEAN EDUCATION 다섯 원리">
+        <li><b>C</b><em>Community</em><small>공동체</small><span>공동체가 답이다</span></li>
+        <li><b>L</b><em>Leadership</em><small>리더십</small><span>리더십은 여전히 필요하다</span></li>
+        <li><b>E</b><em>Experience</em><small>경험학습</small><span>경험만큼 강렬한 것은 없다</span></li>
+        <li><b>A</b><em>Accelerated</em><small>개별학습</small><span>개인은 존중받아 마땅하다</span></li>
+        <li><b>N</b><em>Nature</em><small>자연학습</small><span>자연이 진정한 인간을 만든다</span></li>
+      </ul>
       <p class="open-note">
-        다섯 원리(CLEAN EDUCATION)를 축으로 교과와 경험, 개별 학습을 함께 엮어 갑니다.
+        순전한 하나님의 말씀에 기초한 기독교 세계관을 축으로, 이 다섯 원리로 교과와 경험, 개별 학습을 함께 엮어 갑니다.
         교장은 박용철 목사입니다.
       </p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="card-h">함께하는 공동체 · 인증 프로그램</h3>
+      <p class="open-note" style="margin-top:4px">
+        혼자 세우는 학교가 아닙니다. 같은 마음으로 아이를 세우는 학교와 사람들이 함께합니다.
+      </p>
+      <dl class="subj">
+        <div><dt>한국어깨동무사역원</dt><dd>판교 · 남양주 · 오산 · 순천 · 진해 · 창원 연대</dd></div>
+        <div><dt>ACE SOTA KOREA</dt><dd>미국 A.C.E. Ministries의 SoT(School of Tomorrow®) K-12 커리큘럼 · 전 세계 140여 개국 활용</dd></div>
+        <div><dt>국제청소년성취포상제</dt><dd>한국청소년활동진흥원 연계 인증</dd></div>
+        <div><dt>청소년자기도전포상제</dt><dd>한국청소년활동진흥원 연계 인증</dd></div>
+        <div><dt>번개탄TV</dt><dd>다음세대의 꿈을 키우는 Story 유튜브 방송</dd></div>
+        <div><dt>학부모 성장공동체</dt><dd>매주 기도 · 매월 교육·독서·교제</dd></div>
+        <div><dt>교사 학습공동체</dt><dd>CTC 기독교 세계관 · 전국 대안학교 교사 컨퍼런스</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -749,7 +798,7 @@
         </div>
         <div>
           <dt>등록금 · 장학</dt>
-          <dd id="adm-fee">상담 시 안내</dd>
+          <dd id="adm-fee">장학 — 교인 자녀 · 목회자·선교사 자녀 · 다자녀(2자녀 이상)<small>등록금과 장학 금액은 상담 시 안내</small></dd>
         </div>
         <div>
           <dt>입학설명회</dt>
@@ -817,7 +866,7 @@
         <div class="q"><i aria-hidden="true">Q</i><b>학력이 인정되는 학교인가요?</b></div>
         <div class="a">
           순천어깨동무학교는 「대안교육기관에 관한 법률」에 따라
-          <strong>전라남도교육청에 등록된 대안교육기관(제3호)</strong>입니다.
+          <strong>전남광주통합교육청에 등록된 대안교육기관(제3호 · 미 학력인증기관)</strong>입니다.
           다만 대안교육기관의 교육과정을 이수했다는 것만으로 일반 학교의 학력이 인정되는 것은 아니며,
           <strong>학력 인정과 상급학교 진학 경로는 검정고시 등 별도 절차가 필요할 수 있습니다.</strong>
           아이의 학년과 상황에 따라 달라지므로 단정해서 안내드리지 않고, 상담 때 정확히 확인해 드립니다.
@@ -1013,7 +1062,7 @@
 </main>
 
 <footer class="page-foot">
-  <div><b>순천어깨동무학교</b> · 전라남도교육청 등록 대안교육기관 제3호(2022.7.18) · 2019.3.2 개교 · 초·중·고 통합 6년 · 통학형 전일제</div>
+  <div><b>순천어깨동무학교</b> · 전남광주통합교육청 대안교육기관 제3호(2022.7.18 · 미 학력인증기관) · 2019.3.2 개교 · 초·중·고 통합 6년 · 통학형 전일제</div>
   <div>57935 전남 순천시 삼산로 102 송암빌딩 3층 · ☎ 010-6644-2326 · 교장 박용철 목사</div>
   <div class="links">
     <a href="https://schfch.kr/">순천하늘향기교회 홈페이지</a>

@@ -98,6 +98,7 @@
     .tact .home { display: none; }
     .tbrand img { width: 34px; height: 34px; }
     .tbrand-txt b { font-size: 14.5px; }
+    .tbrand-txt span { font-size: 8.5px; letter-spacing: 0.04em; }
     .mainnav a { padding: 11px 10px 10px; font-size: 12.5px; }
   }
 
@@ -113,7 +114,7 @@
     border: 1px solid #e7e1d3;
     box-shadow: var(--shadow);
   }
-  .hero-in { position: relative; z-index: 2; padding: 44px 34px 120px; text-align: center; }
+  .hero-in { position: relative; z-index: 2; padding: 44px 34px 30px; text-align: center; }
   .hero-wordmark { height: 66px; width: auto; margin: 0 auto; }
   .hero-ribbon {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
@@ -147,8 +148,8 @@
   .btn-line:hover { background: var(--brand-soft); }
   .btn-accent { background: linear-gradient(160deg, #c58a4a, #a56a30); color: #fff; box-shadow: 0 8px 20px rgba(165, 106, 48, 0.24); }
   .hero-trees {
-    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto;
-    z-index: 1; pointer-events: none; user-select: none;
+    position: relative; z-index: 1; display: block; width: 100%; height: auto;
+    pointer-events: none; user-select: none;
   }
   .hero-facts {
     position: relative; z-index: 3;
@@ -274,6 +275,8 @@
   dl.subj div { background: var(--surface); padding: 12px 14px; }
   dl.subj dt { font-size: 12.5px; font-weight: 900; color: var(--brand); }
   dl.subj dd { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-muted); }
+  dl.subj { background: var(--line); }
+  dl.subj.odd div:last-child { grid-column: 1 / -1; }
   @media (max-width: 720px) {
     .cur-grid { grid-template-columns: 1fr; }
     dl.subj { grid-template-columns: 1fr; }
@@ -599,7 +602,7 @@
 
       <h3 class="card-h" style="margin-top:26px">함께하는 공동체 · 연대기관</h3>
       <p class="open-note" style="margin-top:2px">혼자 세우는 학교가 아닙니다. 같은 마음으로 아이를 세우는 학교와 사람들이 함께합니다.</p>
-      <dl class="subj">
+      <dl class="subj odd">
         <div><dt>한국어깨동무사역원</dt><dd>판교·남양주·오산·순천·진해·창원 각 지역의 어깨동무교육공동체. 캠프·온라인수업·탐방 활동으로 긴밀히 연대합니다.</dd></div>
         <div><dt>ACE SOTA KOREA</dt><dd>미국 A.C.E. Ministries의 SoT(School of Tomorrow®) K-12 커리큘럼 · 전 세계 140여 개국 활용</dd></div>
         <div><dt>국제청소년성취포상제</dt><dd>한국청소년활동진흥원 주관 · 공동체 활동 인증</dd></div>
@@ -700,6 +703,7 @@
       <div class="card">
         <h3 class="card-h">모집 홍보 자료실</h3>
         <p>2027학년도 모집 포스터(A2·A3), 가로 3단 팜플렛, A4 6면 안내장, 카드뉴스 6장, SNS 이미지, 블로그·문자 문안을 한곳에서 내려받을 수 있습니다.</p>
+        <div class="tokens" style="margin-top:12px"><span>포스터 A2·A3</span><span>가로 3단 팜플렛</span><span>A4 6면 안내장</span><span>카드뉴스 6장</span><span>SNS 이미지</span><span>블로그·문자 문안</span></div>
         <a class="btn btn-line" href="https://schfch.kr/promo/">자료실 열기 ↗</a>
       </div>
       <div class="card">

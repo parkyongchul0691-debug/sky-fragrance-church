@@ -24,7 +24,7 @@ MOBILE_CSS = """
   /* ── 모바일 보기(/m/) 전용 조정 ── */
   html[data-view="mobile"] { scroll-padding-top: 104px; }
   html[data-view="mobile"] .hero { margin: 12px auto 0; border-radius: 20px; }
-  html[data-view="mobile"] .hero-in { padding: 28px 18px 92px; }
+  html[data-view="mobile"] .hero-in { padding: 26px 18px 20px; }
   html[data-view="mobile"] .hero-wordmark { height: 46px; }
   html[data-view="mobile"] .hero h1 { font-size: 28px; }
   html[data-view="mobile"] .hero .sub { font-size: 13.5px; }

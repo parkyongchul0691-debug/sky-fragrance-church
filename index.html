@@ -3380,7 +3380,6 @@ function dwRender() {
   var vs = document.getElementById('dw-verse'); if (vs) vs.textContent = c.v;
   var pv = document.getElementById('dw-prev'); if (pv) pv.disabled = (i === 0);
   var nx = document.getElementById('dw-next'); if (nx) nx.disabled = (i === DW.cards.length - 1);
-  var tb = document.getElementById('dw-today-btn'); if (tb) tb.disabled = (i === DW.today);
 
   var t = DW.today, tc = DW.cards[t];
   var hi = document.getElementById('dw-home-img');

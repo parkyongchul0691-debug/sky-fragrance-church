@@ -3364,7 +3364,7 @@ function dwTodayIndex() {
 
 function dwSrc(i) {
   var d = DW.cards[i].d;
-  return DW.base + (d < 10 ? '0' + d : d) + '.jpg';
+  return DW.base + '12-' + (d < 10 ? '0' + d : d) + '.jpg';
 }
 function dwDate(i) { return '12월 ' + DW.cards[i].d + '일 ' + DW.cards[i].day; }
 function dwLine(i) { var c = DW.cards[i]; return c.l1 + (c.l2 ? ' ' + c.l2 : ''); }

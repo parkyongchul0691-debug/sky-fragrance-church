@@ -1991,7 +1991,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <div class="dw-home-label">오늘의 말씀 카드 <b id="dw-home-date">12월 10일 목요일</b></div>
           <div class="dw-home-row">
             <button class="dw-home-thumb" type="button" onclick="openDailyWordToday()" aria-label="오늘의 말씀 카드 크게 보기">
-              <img id="dw-home-img" src="assets/daily-word/12-10.jpg" alt="12월 10일 목요일 말씀 카드" width="172" height="172" loading="lazy" decoding="async">
+              <img id="dw-home-img" src="assets/daily-word/12-10.jpg?v=2" alt="12월 10일 목요일 말씀 카드" width="172" height="172" loading="lazy" decoding="async">
             </button>
             <div class="dw-home-txt">
               <button class="dw-home-line" type="button" onclick="openDailyWordToday()" id="dw-home-text">오늘 하루도 하나님이 먼저 걸어가신 길 위에 서 있습니다</button>
@@ -2364,7 +2364,7 @@ var SF_DEFAULT_VIEW = 'auto';
           </div>
         </div>
         <button class="dw-stage" type="button" id="dw-stage" onclick="openDailyWord()" aria-label="말씀 카드 크게 보기">
-          <img id="dw-img" src="assets/daily-word/12-10.jpg" alt="12월 10일 목요일 말씀 카드" width="1080" height="1080" loading="lazy" decoding="async">
+          <img id="dw-img" src="assets/daily-word/12-10.jpg?v=2" alt="12월 10일 목요일 말씀 카드" width="1080" height="1080" loading="lazy" decoding="async">
         </button>
         <div class="dw-cap">
           <strong id="dw-text">오늘 하루도 하나님이 먼저 걸어가신 길 위에 서 있습니다</strong>
@@ -3366,7 +3366,7 @@ function dwTodayIndex() {
 
 function dwSrc(i) {
   var d = DW.cards[i].d;
-  return DW.base + '12-' + (d < 10 ? '0' + d : d) + '.jpg';
+  return DW.base + '12-' + (d < 10 ? '0' + d : d) + '.jpg?v=2';
 }
 function dwDate(i) { return '12월 ' + DW.cards[i].d + '일 ' + DW.cards[i].day; }
 function dwLine(i) { var c = DW.cards[i]; return c.l1 + (c.l2 ? ' ' + c.l2 : ''); }

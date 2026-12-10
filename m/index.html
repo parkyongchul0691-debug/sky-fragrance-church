@@ -3348,19 +3348,21 @@ var DW = {
 };
 
 function dwTodayIndex() {
-  var m = 12, d = 10;
+  var y = 2026, m = 12, d = 10;
   try {
     var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     for (var i = 0; i < p.length; i++) {
+      if (p[i].type === 'year') y = parseInt(p[i].value, 10);
       if (p[i].type === 'month') m = parseInt(p[i].value, 10);
       if (p[i].type === 'day') d = parseInt(p[i].value, 10);
     }
   } catch (e) {
     var n = new Date();
-    m = n.getMonth() + 1; d = n.getDate();
+    y = n.getFullYear(); m = n.getMonth() + 1; d = n.getDate();
   }
-  if (m === 12) return Math.min(30, Math.max(0, d - 1));
-  return m < 12 ? 0 : 30;   /* 12월이 아니면 12월 1일 또는 12월 31일 카드로 */
+  var ym = y * 100 + m;
+  if (ym === 202612) return Math.min(30, Math.max(0, d - 1));  /* 2026년 12월: 그날 카드 */
+  return ym > 202612 ? 30 : 0;   /* 12월이 지나면 12월 31일 카드, 오기 전이면 12월 1일 카드 */
 }
 
 function dwSrc(i) {

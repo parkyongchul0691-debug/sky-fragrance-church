@@ -580,6 +580,8 @@ var SF_DEFAULT_VIEW = 'auto';
   .yt-side .yt-item { padding: 6px; background: var(--surface-soft); border: 1px solid var(--line); }
   .yt-side .yt-thumb { width: 118px; }
   .yt-side-label { margin: 0 0 1px; font-size: 10.5px; font-weight: 800; color: var(--ink-faint); letter-spacing: 0.04em; }
+  .yt-h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .yt-h-actions .yt-more { width: auto; margin-top: 0; padding: 4px 10px; gap: 4px; }
   .yt-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .yt-embed { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
   .yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
@@ -1862,16 +1864,14 @@ var SF_DEFAULT_VIEW = 'auto';
             <a class="yt-channel" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg" target="_blank" rel="noopener">채널 ↗</a>
           </div>
           <!-- 이번 주 예배영상 · 다음 주에는 아래 영상 ID와 제목·날짜만 바꾸면 됩니다 (ID 2곳: 링크·썸네일) -->
-          <div class="yt-h">
-            <a class="yt-lead" href="https://www.youtube.com/watch?v=9Adzkg2ccDE" target="_blank" rel="noopener" onclick="return openVideo(event, '9Adzkg2ccDE', '2026.12.10 목요열린예배 · 임우현 목사')">
-              <img src="https://i.ytimg.com/vi/9Adzkg2ccDE/hqdefault.jpg" alt="2026.12.10 목요열린예배 · 임우현 목사 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
-              <span class="yt-play" aria-hidden="true"></span>
-            </a>
-            <div class="yt-h-side">
-              <b>목요열린예배 · 임우현 목사</b>
-              <small>2026.12.10 · 이번 주 예배영상</small>
-              <a class="yt-channel" style="align-self: flex-start; margin-top: 4px;" href="https://www.youtube.com/watch?v=9Adzkg2ccDE" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
-            </div>
+          <a class="yt-lead" href="https://www.youtube.com/watch?v=9Adzkg2ccDE" target="_blank" rel="noopener" onclick="return openVideo(event, '9Adzkg2ccDE', '2026.12.10 목요열린예배 · 임우현 목사')">
+            <img src="https://i.ytimg.com/vi/9Adzkg2ccDE/hqdefault.jpg" alt="2026.12.10 목요열린예배 · 임우현 목사 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
+            <span class="yt-play" aria-hidden="true"></span>
+            <span class="yt-lead-cap"><b>목요열린예배 · 임우현 목사</b><small>2026.12.10 · 이번 주 예배영상</small></span>
+          </a>
+          <div class="yt-h-actions">
+            <a class="yt-channel" href="https://www.youtube.com/watch?v=9Adzkg2ccDE" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+            <button class="yt-more" type="button" onclick="goTab('word')">영상 더 보기 <span aria-hidden="true">›</span></button>
           </div>
         </div>
         <a class="word-call" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">

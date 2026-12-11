@@ -1859,7 +1859,11 @@ var SF_DEFAULT_VIEW = 'mobile';
   .bk-arch-d, .bk-arch-a { font-size: 11.5px; color: var(--ink-faint); }
   .bk-arch-note, .bk-empty { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-muted); }
   /* 홈 카드 */
-  #bk-home-body { flex: 1 1 auto; display: flex; align-items: center; }
+  #bk-home-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .bh-qs-h { margin: 14px 0 6px; font-size: 11.5px; font-weight: 800; color: var(--accent); }
+  .bh-qs { list-style: none; margin: 0; padding: 0; counter-reset: bhq; display: grid; gap: 7px; font-size: 12px; line-height: 1.58; color: var(--ink-muted); }
+  .bh-qs li { position: relative; counter-increment: bhq; padding-left: 19px; }
+  .bh-qs li::before { content: counter(bhq); position: absolute; left: 0; top: 1px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 9px; font-weight: 800; line-height: 14px; text-align: center; }
   .bh-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; }
   .bh-cover { position: relative; aspect-ratio: 3 / 4.15; border-radius: 2px 7px 7px 2px; padding: 9px 7px 8px 12px; color: #f4ecd9; background: linear-gradient(155deg, #2a4b3b 0%, #1b3a2d 52%, #102520 100%); box-shadow: 0 6px 14px rgba(20, 35, 28, 0.22); display: flex; flex-direction: column; overflow: hidden; }
   .bh-cover i { font-style: normal; font-size: 6.5px; letter-spacing: 0.18em; color: rgba(244, 236, 217, 0.58); }
@@ -4231,6 +4235,10 @@ window.addEventListener('load', function () {
           var q = b.quotes.slice().sort(function (x, y) { return x.text.length - y.text.length; })[0];
           return '<p class="bh-quote">“' + esc(q.text) + '”<span>' + esc(q.ref) + '</span></p>';
         })() : '')
+      + (b.questions && b.questions.length
+          ? '<div class="bh-qs-h">이번 주 함께 나눌 질문</div><ol class="bh-qs">'
+            + b.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>'
+          : '')
       + '<div class="bh-acts"><button class="bh-btn solid" type="button" onclick="goBook()">요약 읽기</button>'
       + '<button class="bh-btn" type="button" onclick="bkOpenChapter()">장별 흐름 · 질문</button></div>'
       + '</div></div>';

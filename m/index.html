@@ -1859,7 +1859,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .bk-arch-d, .bk-arch-a { font-size: 11.5px; color: var(--ink-faint); }
   .bk-arch-note, .bk-empty { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-muted); }
   /* 홈 카드 */
-  .bh-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; }
+  #bk-home-body { flex: 1 1 auto; display: flex; align-items: center; }
+  .bh-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; }
   .bh-cover { position: relative; aspect-ratio: 3 / 4.15; border-radius: 2px 7px 7px 2px; padding: 9px 7px 8px 12px; color: #f4ecd9; background: linear-gradient(155deg, #2a4b3b 0%, #1b3a2d 52%, #102520 100%); box-shadow: 0 6px 14px rgba(20, 35, 28, 0.22); display: flex; flex-direction: column; overflow: hidden; }
   .bh-cover i { font-style: normal; font-size: 6.5px; letter-spacing: 0.18em; color: rgba(244, 236, 217, 0.58); }
   .bh-cover span { margin-top: auto; font-family: "Nanum Myeongjo", "Hahmlet", Georgia, serif; font-size: 11px; line-height: 1.3; }
@@ -1867,6 +1868,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .bh-title { display: block; margin-top: 1px; font-family: "Nanum Myeongjo", "Hahmlet", Georgia, serif; font-size: 17px; line-height: 1.3; }
   .bh-sub { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: var(--ink-muted); }
   .bh-line { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-muted); }
+  .bh-quote { margin: 9px 0 0; padding: 7px 10px; border-left: 2px solid rgba(184, 123, 61, 0.5); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.55; color: var(--ink); }
+  .bh-quote span { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--ink-faint); }
   .bh-acts { margin-top: 10px; display: flex; gap: 7px; flex-wrap: wrap; }
   .bh-btn { cursor: pointer; font-size: 12px; font-weight: 800; border-radius: 9px; padding: 7px 11px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); }
   .bh-btn.solid { background: var(--brand); border-color: var(--brand); color: #fff; }
@@ -4213,6 +4216,10 @@ window.addEventListener('load', function () {
       + '<b class="bh-title">《' + esc(b.title) + '》</b>'
       + '<span class="bh-sub">' + esc(b.author) + ' 지음 · ' + esc(b.translator) + ' 옮김</span>'
       + '<p class="bh-line">' + esc(b.tagline) + '</p>'
+      + (b.quotes && b.quotes.length ? (function () {
+          var q = b.quotes.slice().sort(function (x, y) { return x.text.length - y.text.length; })[0];
+          return '<p class="bh-quote">“' + esc(q.text) + '”<span>' + esc(q.ref) + '</span></p>';
+        })() : '')
       + '<div class="bh-acts"><button class="bh-btn solid" type="button" onclick="goBook()">요약 읽기</button>'
       + '<button class="bh-btn" type="button" onclick="bkOpenChapter()">장별 흐름 · 질문</button></div>'
       + '</div></div>';

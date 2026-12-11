@@ -4224,19 +4224,17 @@ window.addEventListener('load', function () {
       + '</div></div>';
   }
 
-  function renderArchive(list) {
-    var h = '<details class="bk-arch" id="bk-arch"><summary>지난 책 모아 보기 (' + list.length + '권)</summary>';
+  function renderArchive(list, top) {
     if (!list.length) {
-      h += '<p class="bk-arch-note">이번 주 책이 1호입니다. 다음 주부터 지난 책이 이 자리에 차곡차곡 쌓입니다.</p>';
-    } else {
-      h += '<ul class="bk-arch-list">' + list.map(function (b) {
+      return '<div class="bk-arch"><p class="bk-arch-note">📚 이번 주 《' + esc(top.title) + '》이 1호입니다. 다음 주부터 지난 책이 이 자리에 차곡차곡 쌓입니다.</p></div>';
+    }
+    return '<details class="bk-arch" id="bk-arch"><summary>지난 책 모아 보기 (' + list.length + '권)</summary>'
+      + '<ul class="bk-arch-list">' + list.map(function (b) {
         return '<li class="bk-arch-item"><span class="bk-arch-no">제' + b.no + '호</span>'
           + '<span class="bk-arch-t">《' + esc(b.title) + '》</span>'
           + '<span class="bk-arch-a">' + esc(b.author) + '</span>'
           + '<span class="bk-arch-d">' + esc(b.dateLabel) + '</span></li>';
-      }).join('') + '</ul>';
-    }
-    return h + '</details>';
+      }).join('') + '</ul></details>';
   }
 
   function paint(data) {
@@ -4251,7 +4249,7 @@ window.addEventListener('load', function () {
     }
     var top = books[0];
     var past = books.slice(1);
-    if (weekEl) weekEl.innerHTML = renderWeek(top) + renderArchive(past);
+    if (weekEl) weekEl.innerHTML = renderWeek(top) + renderArchive(past, top);
     if (homeEl) homeEl.innerHTML = renderHome(top);
     var issue = document.getElementById('bk-issue');
     if (issue) issue.textContent = '제' + top.no + '호 · ' + top.dateLabel;

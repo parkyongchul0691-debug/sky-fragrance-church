@@ -322,14 +322,40 @@ JS = """
 """
 
 
+def rewrite_inline_json(path):
+    """코너가 이미 있는 파일(미니앱)의 내장 JSON만 최신 data/books.json 으로 바꾼다."""
+    with open(path, encoding="utf-8") as f:
+        html = f.read()
+    with open(DATA, encoding="utf-8") as f:
+        data = json.load(f)
+    start = html.find("window.SF_BOOKS = ")
+    if start < 0:
+        return False
+    end = html.find(";\n", start)
+    if end < 0:
+        return False
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    new_html = html[:start] + "window.SF_BOOKS = " + payload + html[end:]
+    if new_html == html:
+        print("UNCHANGED:", path)
+        return True
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new_html)
+    print("REFRESHED inline data:", path)
+    return True
+
+
 def patch(path, prefix, inline, force):
     with open(path, encoding="utf-8") as f:
         html = f.read()
-    if MARK in html and not force:
-        print("SKIP (already patched):", path)
-        return
-    if MARK in html and force:
-        print("FORCE requested but corner already present — refusing to duplicate:", path)
+    if MARK in html:
+        if force:
+            print("FORCE requested but corner already present — refusing to duplicate:", path)
+            return
+        if inline:
+            rewrite_inline_json(path)
+        else:
+            print("SKIP (already patched):", path)
         return
 
     if html.count("</style>") != 1:

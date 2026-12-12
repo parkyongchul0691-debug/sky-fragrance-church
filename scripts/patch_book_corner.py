@@ -178,19 +178,19 @@ JS = """
       + '<span class="bk-cover-title">' + esc(b.title) + '</span>'
       + '<span class="bk-cover-rule"></span>'
       + '<span class="bk-cover-sub">' + esc(b.subtitle) + '</span>'
-      + '<span class="bk-cover-foot"><b>' + esc(b.author) + ' 지음</b>' + esc(b.translator) + ' 옮김 · ' + esc(b.publisher) + '</span>'
+      + '<span class="bk-cover-foot"><b>' + esc(b.author) + ' 지음</b>' + (b.translator ? esc(b.translator) + ' 옮김 · ' : '') + esc(b.publisher) + '</span>'
       + '</div>';
   }
 
   function metaRows(b) {
     var rows = [
       ['지은이', esc(b.author) + ' (' + esc(b.authorEn) + ')'],
-      ['옮긴이', esc(b.translator)],
+      ['옮긴이', b.translator ? esc(b.translator) : ''],
       ['펴낸곳', esc(b.publisher) + ' · ' + esc(b.edition)],
       ['분량·ISBN', esc(b.pages) + ' · ' + esc(b.isbn)],
       ['원서', esc(b.original)]
     ];
-    return '<dl class="bk-meta">' + rows.map(function (r) {
+    return '<dl class="bk-meta">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
       return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>';
     }).join('') + '</dl>';
   }
@@ -245,7 +245,7 @@ JS = """
     return '<div class="bh-row">' + cover(b, false) + '<div>'
       + '<span class="bh-kicker">제' + b.no + '호 · ' + esc(b.dateLabel) + '</span>'
       + '<b class="bh-title">《' + esc(b.title) + '》</b>'
-      + '<span class="bh-sub">' + esc(b.author) + ' 지음 · ' + esc(b.translator) + ' 옮김</span>'
+      + '<span class="bh-sub">' + esc(b.author) + ' 지음' + (b.translator ? ' · ' + esc(b.translator) + ' 옮김' : '') + '</span>'
       + '<p class="bh-line">' + esc(b.tagline) + '</p>'
       + (b.quotes && b.quotes.length ? (function () {
           var q = b.quotes.slice().sort(function (x, y) { return x.text.length - y.text.length; })[0];

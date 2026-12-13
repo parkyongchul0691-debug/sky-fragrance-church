@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# 검색 로봇이 수집할 필요가 없는 경로
+Disallow: /auth/
+Disallow: /scripts/
+Disallow: /data/
+
+# 네이버 검색 로봇(Yeti)
+User-agent: Yeti
+Allow: /
+
+# 다음 검색 로봇(Daumoa)
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://schfch.kr/sitemap.xml

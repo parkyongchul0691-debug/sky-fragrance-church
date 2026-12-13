@@ -590,6 +590,9 @@ var SF_DEFAULT_VIEW = 'auto';
   @media (max-width: 680px) {
     .yt-feature { grid-template-columns: minmax(0, 1fr); }
   }
+  /* 모바일 보기(/m/·모바일버전)는 창 너비와 상관없이 한 줄로 */
+  html[data-view="mobile"] .yt-feature { grid-template-columns: minmax(0, 1fr); }
+  html[data-view="mobile"] .yt-side { margin-top: 2px; }
 
   /* ===== 나눔 포토 갤러리 (실제 사진 미리보기) ===== */
   .share-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }

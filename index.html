@@ -1088,6 +1088,30 @@ var SF_DEFAULT_VIEW = 'auto';
   .camp-sec-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--brand); }
   .camp-sub { margin: 14px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
 
+  /* ===== 2027 겨울캠프 공식 홍보영상 (2026-12-16) ===== */
+  .camp-video { margin: 0 0 4px; }
+  .camp-video-box {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background: #10241a; box-shadow: 0 12px 28px rgba(16, 36, 26, 0.22);
+    aspect-ratio: 16 / 9; max-width: 960px;
+  }
+  .camp-video-box video {
+    display: block; width: 100%; height: 100%; background: #000;
+    object-fit: contain; cursor: pointer;
+  }
+  .camp-video-cap {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px 10px; margin: 9px 2px 0; max-width: 960px;
+    font-size: 12px; color: var(--ink-muted); line-height: 1.5;
+  }
+  .camp-video-cap a {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface-soft); color: var(--brand); font-weight: 700; font-size: 11.5px;
+    text-decoration: none; white-space: nowrap;
+  }
+  .camp-video-cap a:hover { background: var(--accent-soft); }
+
   .camp-days { display: grid; gap: 10px; grid-template-columns: 1fr; }
   @media (min-width: 780px) { .camp-days { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .camp-day { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); overflow: hidden; }
@@ -2160,6 +2184,7 @@ var SF_DEFAULT_VIEW = 'auto';
         <p class="camp-spot-verse">“내가 생기를 너희에게 들어가게 하리니 너희가 살아나리라”<span>에스겔 37:5</span></p>
         <div class="camp-spot-actions">
           <button class="camp-btn primary" type="button" onclick="goCamp()">캠프 소식 · 일정 보기</button>
+          <button class="camp-btn" type="button" onclick="goCampVideo()">▶ 2분 홍보영상</button>
           <a class="camp-btn ghost" href="https://gofaith.co.kr" target="_blank" rel="noopener">캠프 신청하기 ↗</a>
         </div>
       </div>
@@ -2749,6 +2774,20 @@ var SF_DEFAULT_VIEW = 'auto';
           “주 여호와께서 이 뼈들에게 이같이 말씀하시기를 내가 생기를 너희에게 들어가게 하리니 너희가 살아나리라”
           <span>에스겔 골짜기의 마른 뼈들이 하나님의 말씀과 생기로 다시 살아나 큰 군대를 이룬 회복의 현장 — ‘RE-STORE’는 잃어버린 것을 다시 채우시고 무너진 것을 다시 세우시는 하나님을 만나는 자리입니다. 말씀과 뜨거운 찬양, 간절한 기도로 식어버린 첫사랑을 회복하고 이 땅을 변화시킬 믿음의 세대로 다시 일어섭니다.</span>
         </blockquote>
+
+        <h3 class="camp-sec-title" id="camp-video">공식 홍보영상 <span style="font-weight:700;font-size:12px;color:var(--ink-muted);letter-spacing:0;">2분 · RE-STORE</span></h3>
+        <div class="camp-video">
+          <div class="camp-video-box">
+            <video controls playsinline preload="metadata" poster="images/camp-2027-poster.jpg" width="1920" height="1080" aria-label="2027 믿음의 세대 16차 청소년 겨울 캠프 RE-STORE 공식 홍보영상 (2분)">
+              <source src="files/camp-2027-promo-2min.mp4" type="video/mp4">
+              브라우저가 영상 재생을 지원하지 않습니다. <a href="files/camp-2027-promo-2min.mp4">홍보영상을 내려받아 주세요 (MP4)</a>
+            </video>
+          </div>
+          <p class="camp-video-cap">
+            <span>「2027 믿음의 세대 제16차 청소년 겨울 캠프 RE-STORE · 다시, 살아나다」 공식 홍보영상 (2분)</span>
+            <a href="files/camp-2027-promo-2min.mp4" download="2027-믿음의세대-16차-겨울캠프-홍보영상-2분.mp4">⬇ 영상 내려받기 (MP4 · 49MB)</a>
+          </p>
+        </div>
 
         <h3 class="camp-sec-title">3일 프로그램</h3>
         <div class="camp-days">
@@ -3454,6 +3493,7 @@ const POSTS = {
       + '<p><strong>일정</strong> 2027. 01. 28(목) ~ 30(토) · 2박 3일<br><strong>장소</strong> 순천시 청소년 수련원 (전남 순천시 서면 청소년수련원길 167)</p>'
       + '<p><strong>참가비</strong> 가등록 30,000원(완납 시 등록 확정)<br>1차(~12/31) 100,000원 · 2차(~01/15) 105,000원 · 3차(~01/28) 110,000원<br><strong>입금</strong> 농협 351-1341-2172-23 (믿음의 세대 선교회)<br><strong>문의</strong> 김현지 010-7529-9145 · 박성경 010-8446-9464</p>'
       + '<div class="rc-actions"><button type="button" class="camp-btn solid" onclick="closeModal();goCamp();">3일 프로그램 · 강사진 자세히 보기</button>'
+      + '<button type="button" class="camp-btn solid" onclick="closeModal();goCampVideo();">▶ 공식 홍보영상 (2분) 보기</button>'
       + '<a class="camp-btn solid" href="https://gofaith.co.kr" target="_blank" rel="noopener">캠프 신청하기 ↗</a></div>'
       + '</div>'
   },
@@ -3556,6 +3596,14 @@ function goCamp() {
   closeModal();
   goTab('nextgen');
   const el = document.getElementById('camp-2027');
+  if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+
+/* 2027 겨울캠프 공식 홍보영상으로 이동 */
+function goCampVideo() {
+  closeModal();
+  goTab('nextgen');
+  const el = document.getElementById('camp-video');
   if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 }
 

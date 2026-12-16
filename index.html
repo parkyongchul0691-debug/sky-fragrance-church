@@ -561,6 +561,9 @@ var SF_DEFAULT_VIEW = 'auto';
   .yt-lead-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 12px 9px; color: #fff; text-align: left; background: linear-gradient(transparent, rgba(0, 0, 0, .82)); }
   .yt-lead-cap b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
   .yt-lead-cap small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; color: #f4d9d5; font-variant-numeric: tabular-nums; }
+  .yt-lead video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .yt-player-cap { margin: 7px 2px 0; font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+  .yt-player-cap b { color: var(--ink); font-weight: 800; }
   .yt-list { list-style: none; margin: 9px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
   .yt-item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 4px; border-radius: 10px; text-align: left; }
   .yt-item:hover { background: var(--surface-soft); }
@@ -2224,20 +2227,22 @@ var SF_DEFAULT_VIEW = 'auto';
           <li><button class="post-item" onclick="openPost('sermon3')"><span class="post-date">12.06</span><span class="post-txt">대림절 둘째 주일 말씀과 예배 나눔</span></button></li>
           <li><button class="post-item" onclick="openPost('sermon4')"><span class="post-date">12.03</span><span class="post-txt">목요열린예배 · 다음세대와 함께 드리는 찬양과 말씀</span></button></li>
         </ul>
-        <!-- 유튜브 예배 영상 · 썸네일을 누르면 그 자리에서 재생 -->
+        <!-- 이번 주 예배 영상 (보정본 MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
         <div class="yt-sec">
           <div class="yt-sec-head">
-            <span class="yt-brand"><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#d0211a"/><path d="M11.2 5.9v8.2l7-4.1z" fill="#fff"/></svg>유튜브 예배 영상</span>
+            <span class="yt-brand"><span aria-hidden="true">🎬</span>이번 주 예배 영상</span>
             <a class="yt-channel" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg" target="_blank" rel="noopener">채널 ↗</a>
           </div>
-          <!-- 이번 주 예배영상 · 다음 주에는 아래 영상 ID와 제목·날짜만 바꾸면 됩니다 (ID 2곳: 링크·썸네일) -->
-          <a class="yt-lead" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener" onclick="return openVideo(event, 'klNg5kwogI8', '2026.12.13 주일예배 · 박용철 목사')">
-            <img src="https://i.ytimg.com/vi/klNg5kwogI8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/klNg5kwogI8/hqdefault.jpg'" alt="2026.12.13 주일예배 · 박용철 목사 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
-            <span class="yt-play" aria-hidden="true"></span>
-            <span class="yt-lead-cap"><b>주일예배 · 박용철 목사</b><small>2026.12.13 · 이번 주 예배영상</small></span>
-          </a>
+          <!-- 다음 주에는 아래 동영상 파일·포스터 파일과 제목·날짜만 바꾸면 됩니다 -->
+          <div class="yt-lead">
+            <video controls playsinline preload="metadata" poster="files/sunday-worship-2026-12-13-poster.jpg" width="1280" height="720" aria-label="2026.12.13 주일예배 · 박용철 목사 (음질 보정본)">
+              <source src="files/sunday-worship-2026-12-13.mp4" type="video/mp4">
+              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </video>
+          </div>
+          <p class="yt-player-cap"><b>2026.12.13 주일예배 · 박용철 목사</b> · 소리의 끊김과 음량을 다듬은 보정본</p>
           <div class="yt-h-actions">
-            <a class="yt-channel" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+            <a class="yt-channel" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브 원본 보기 ↗</a>
             <button class="yt-more" type="button" onclick="goTab('word')">영상 더 보기 <span aria-hidden="true">›</span></button>
           </div>
         </div>
@@ -2701,20 +2706,21 @@ var SF_DEFAULT_VIEW = 'auto';
         </div>
         <div id="bk-week-body"><p class="bk-empty">책 소개를 불러오는 중…</p></div>
       </div>
-      <!-- 유튜브 예배 영상 -->
+      <!-- 이번 주 예배 영상 (보정본 MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
       <div class="page-card" id="word-video" style="margin-top: 14px;">
         <div class="yt-panel-head">
-          <h3><svg class="yt-ico" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#d0211a"/><path d="M11.2 5.9v8.2l7-4.1z" fill="#fff"/></svg>예배 영상 · 유튜브</h3>
+          <h3><span aria-hidden="true">🎬</span>이번 주 예배 영상</h3>
           <a class="yt-channel" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg" target="_blank" rel="noopener">채널 바로가기 ↗</a>
         </div>
-        <p class="page-sub" style="margin: -2px 0 12px;">이번 주 예배 영상입니다. 썸네일을 누르면 이 자리에서 바로 재생되고, 지난 설교 영상은 옆 목록에서 이어 볼 수 있습니다.</p>
-        <!-- 이번 주 예배영상 · 다음 주에는 아래 영상 ID와 제목·날짜만 바꾸면 됩니다 -->
+        <p class="page-sub" style="margin: -2px 0 12px;">이번 주 예배 영상입니다. 아래 영상에서 바로 재생되며, 지난 설교 영상은 옆 목록에서 이어 볼 수 있습니다. 유튜브 원본은 아래 ‘유튜브 원본 보기’로도 볼 수 있습니다.</p>
+        <!-- 다음 주에는 아래 동영상 파일·포스터 파일과 제목·날짜만 바꾸면 됩니다 -->
         <div class="yt-feature">
-          <a class="yt-lead" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener" onclick="return openVideo(event, 'klNg5kwogI8', '2026.12.13 주일예배 · 박용철 목사')">
-            <img src="https://i.ytimg.com/vi/klNg5kwogI8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/klNg5kwogI8/hqdefault.jpg'" alt="2026.12.13 주일예배 · 박용철 목사 영상 썸네일" loading="lazy" decoding="async" width="480" height="270">
-            <span class="yt-play" aria-hidden="true"></span>
-            <span class="yt-lead-cap"><b>주일예배 · 박용철 목사</b><small>2026.12.13 · 이번 주 예배영상</small></span>
-          </a>
+          <div class="yt-lead">
+            <video controls playsinline preload="metadata" poster="files/sunday-worship-2026-12-13-poster.jpg" width="1280" height="720" aria-label="2026.12.13 주일예배 · 박용철 목사 (음질 보정본)">
+              <source src="files/sunday-worship-2026-12-13.mp4" type="video/mp4">
+              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브에서 보기</a>
+            </video>
+          </div>
           <div class="yt-side">
             <div class="yt-side-label">지난 설교 영상</div>
             <li><a class="yt-item" href="https://www.youtube.com/watch?v=9Adzkg2ccDE" target="_blank" rel="noopener" onclick="return openVideo(event, '9Adzkg2ccDE', '2026.12.10 목요열린예배 · 임우현 목사')">
@@ -2735,8 +2741,9 @@ var SF_DEFAULT_VIEW = 'auto';
             </a></li>
           </div>
         </div>
+        <p class="yt-player-cap" style="margin-top: 10px;"><b>2026.12.13 주일예배 · 박용철 목사</b> · 소리의 끊김과 음량을 다듬은 보정본입니다. 유튜브 원본은 아래 ‘유튜브 원본 보기’로 이어 볼 수 있습니다.</p>
         <div class="yt-cta">
-          <a class="camp-btn solid" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+          <a class="camp-btn solid" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브 원본 보기 ↗</a>
           <a class="camp-btn solid" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg?sub_confirmation=1" target="_blank" rel="noopener">유튜브 채널 구독하기 ↗</a>
           <a class="camp-btn solid" href="https://youtube.com/channel/UCTrfcPxuRaUOHHp_WsihoFg/videos" target="_blank" rel="noopener">영상 전체 보기 ↗</a>
         </div>

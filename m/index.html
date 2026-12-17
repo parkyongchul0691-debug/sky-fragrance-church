@@ -2242,6 +2242,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           </div>
           <p class="yt-player-cap"><b>2026.12.13 주일예배 · 박용철 목사</b> · 설교 음성과 예배 PPT로 다시 만든 설교 영상</p>
           <div class="yt-h-actions">
+            <button class="yt-more" type="button" onclick="goThursday()">🎬 12.17 목요열린예배 말씀 영상 보기 <span aria-hidden="true">›</span></button>
             <a class="yt-channel" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브 원본 보기 ↗</a>
             <button class="yt-more" type="button" onclick="goTab('word')">영상 더 보기 <span aria-hidden="true">›</span></button>
           </div>
@@ -2285,7 +2286,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         <ul class="post-list">
           <li><button class="post-item" onclick="openPost('camp')"><span class="post-date">캠프</span><span class="post-txt">2027 믿음의 세대 겨울캠프 RE-STORE · 1/28~30 참가 신청</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('letter')"><span class="post-date">12월</span><span class="post-txt">12월 동역자 기도편지 · 성탄 인사 카드</span><span class="new-badge">N</span></button></li>
-          <li><button class="post-item" onclick="openPost('thursday')"><span class="post-date">12.10</span><span class="post-txt">목요열린예배 · 임우현 목사 · 순천어깨동무학교</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="goThursday()"><span class="post-date">12.17</span><span class="post-txt">목요열린예배 · 박용철 담당목사 · 하나님이 나를 버리신 걸까?</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
           <li><button class="post-item" onclick="openPost('news4')"><span class="post-date">12.25</span><span class="post-txt">성탄절 축하예배 및 12.31 송구영신예배 안내</span></button></li>
@@ -2486,11 +2487,11 @@ var SF_DEFAULT_VIEW = 'mobile';
           <h2 class="card-title">예배 &amp; 온라인 주보</h2>
           <button class="card-more" onclick="goTab('bulletin')">주보 전문 ›</button>
         </div>
-        <button class="sermon-lead" type="button" onclick="openPost('thursday')">
-          <img decoding="async" class="thu-thumb" src="../images/thumb/thursday-worship-2026-12-10.jpg" alt="목요열린예배 포스터 · 임우현 목사" loading="lazy">
+        <button class="sermon-lead" type="button" onclick="goThursday()">
+          <img decoding="async" class="thu-thumb" src="../files/thursday-worship-2026-12-17-poster.jpg" alt="목요열린예배 말씀 영상 포스터 · 박용철 담당목사" loading="lazy">
           <div>
-            <div class="sermon-lead-title">목요열린예배 · 임우현 목사</div>
-            <div class="sermon-lead-meta">12.10(목) 오후 7:30 · 순천어깨동무학교</div>
+            <div class="sermon-lead-title">목요열린예배 · 박용철 담당목사</div>
+            <div class="sermon-lead-meta">12.17(목) 오후 7:30 · 하나님이 나를 버리신 걸까?</div>
           </div>
         </button>
         <ul class="post-list" style="margin-bottom: 14px;">
@@ -2599,45 +2600,52 @@ var SF_DEFAULT_VIEW = 'mobile';
       </div>
     </div>
 
-    <!-- 목요열린예배 -->
+    <!-- 목요열린예배 · 2026.12.17 이번 주 말씀 영상 -->
     <div class="page-card" id="thursday-worship">
       <h2 class="page-title">목요열린예배 <span style="font-size: 14px; font-weight: 700; color: var(--ink-muted);">Thursday Open Worship</span></h2>
-      <p class="page-sub">2026. 12. 10(목) 오후 7:30 · 순천어깨동무학교(순천시 삼산로 102 송암빌딩 3층) · 말씀 임우현 목사 · 찬양 DRAWING WORSHIP</p>
-      <div class="event-strip plain">
+      <p class="page-sub">2026. 12. 17(목) 오후 7:30 · 순천어깨동무학교(순천시 삼산로 102 송암빌딩 3층) · 말씀 박용철 담당목사 · 이사야 54장 1절 ~ 17절</p>
+      <div class="yt-panel-head" style="margin-top: 6px;">
+        <h3><span aria-hidden="true">🎬</span>2026.12.17 목요열린예배 말씀 영상</h3>
+        <a class="yt-channel" href="../files/thursday-worship-2026-12-17.mp4" target="_blank" rel="noopener">영상만 크게 보기 ↗</a>
+      </div>
+      <div class="yt-lead" style="margin-top: 10px;">
+        <video controls playsinline preload="metadata" poster="../files/thursday-worship-2026-12-17-poster.jpg" width="1920" height="1080" aria-label="2026.12.17 목요열린예배 · 하나님이 나를 버리신 걸까? (이사야 54장 1절~17절) · 박용철 담당목사 — 설교 음성과 BGM으로 다시 만든 말씀 영상">
+          <source src="../files/thursday-worship-2026-12-17.mp4" type="video/mp4">
+          이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/thursday-worship-2026-12-17.mp4" target="_blank" rel="noopener">영상 파일 열기</a>
+        </video>
+      </div>
+      <p class="yt-player-cap"><b>하나님이 나를 버리신 걸까?</b> (이사야 54장 1절 ~ 17절) · 박용철 담당목사 · 11분 23초 · 설교 음성과 잔잔한 배경음악으로 다시 만든 말씀 영상입니다.</p>
+      <div class="event-strip plain" style="margin-top: 14px;">
         <div class="letter-media">
-          <button type="button" onclick="openLightbox('../images/thursday-worship-2026-12-10.jpg', 'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사')">
-            <img decoding="async" src="../images/thumb/thursday-worship-2026-12-10.jpg" alt="목요열린예배 포스터 · 임우현 목사" loading="lazy">
+          <button type="button" onclick="openLightbox('../files/thursday-worship-2026-12-17-poster.jpg', '2026.12.17 목요열린예배 · 하나님이 나를 버리신 걸까? (이사야 54:1-17) · 박용철 담당목사')">
+            <img decoding="async" src="../files/thursday-worship-2026-12-17-poster.jpg" alt="2026.12.17 목요열린예배 말씀 영상 포스터 · 박용철 담당목사" loading="lazy">
           </button>
         </div>
         <div class="letter-body">
-          <p class="letter-text">매주 목요일 오후 7시 30분, 다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. 이번 주는 임우현 목사(번개탄 TV · 징검다리 선교회 대표)가 말씀을 전하고, DRAWING WORSHIP 팀이 찬양을 인도합니다.</p>
+          <p class="letter-text">매주 목요일 오후 7시 30분, 다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다. 이번 주는 박용철 담당목사가 이사야 54장 1절부터 17절까지 「하나님이 나를 버리신 걸까?」라는 제목으로 말씀을 전했습니다.</p>
           <div class="prayer-grid" style="margin-top: 12px;">
             <div class="prayer-box">
               <h4>이번 주 예배 안내</h4>
               <ul>
-                <li><strong>일시</strong> 2026. 12. 10(목) 오후 7:30</li>
+                <li><strong>일시</strong> 2026. 12. 17(목) 오후 7:30</li>
                 <li><strong>장소</strong> 순천어깨동무학교 · 순천시 삼산로 102 송암빌딩 3층</li>
-                <li><strong>말씀</strong> 임우현 목사</li>
-                <li><strong>찬양</strong> DRAWING WORSHIP</li>
+                <li><strong>말씀</strong> 박용철 담당목사</li>
+                <li><strong>본문</strong> 이사야 54장 1절 ~ 17절</li>
               </ul>
             </div>
             <div class="prayer-box">
-              <h4>오시는 길</h4>
+              <h4>말씀 요약</h4>
               <ul>
-                <li>순천하늘향기교회와 같은 건물(송암빌딩 3층)입니다.</li>
-                <li>주차는 건물 주변 공영·민영 주차장을 이용해 주세요.</li>
+                <li>첫째 · 보이지 않아도 회복을 기대하며 장막터를 넓히게 하십니다 (1~5절)</li>
+                <li>둘째 · 잠시 가린 얼굴 너머 흔들리지 않는 화평의 언약을 지키십니다 (6~10절)</li>
+                <li>셋째 · 광풍에 요동하는 삶을 친히 보석으로 재건하시고 지키십니다 (11~17절)</li>
               </ul>
-              <div class="map-links" style="margin-top: 8px;">
-                <a class="map-chip m-call" href="tel:01066442326">목양실 전화</a>
-                <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">네이버 지도</a>
-                <a class="map-chip m-kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">카카오맵</a>
-              </div>
             </div>
           </div>
           <div class="letter-actions">
-            <button class="file-btn solid" type="button" onclick="openLightbox('../images/thursday-worship-2026-12-10.jpg', 'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사')">포스터 크게 보기</button>
+            <button class="file-btn solid" type="button" onclick="openLightbox('../files/thursday-worship-2026-12-17-poster.jpg', '2026.12.17 목요열린예배 · 하나님이 나를 버리신 걸까? (이사야 54:1-17) · 박용철 담당목사')">포스터 크게 보기</button>
             <button class="file-btn" type="button" onclick="openPost('thursday')">예배 소개 카드</button>
-            <button class="file-btn solid" type="button" onclick="goWordVideo()">▶ 이번 주 예배 영상 보기</button>
+            <button class="file-btn solid" type="button" onclick="goWordVideo()">생명의 말씀 · 예배 영상 ›</button>
           </div>
         </div>
       </div>
@@ -2741,6 +2749,17 @@ var SF_DEFAULT_VIEW = 'mobile';
             </a></li>
           </div>
         </div>
+        <div class="yt-panel-head" style="margin-top: 22px;">
+          <h3><span aria-hidden="true">🎬</span>이번 주 목요열린예배 · 2026.12.17</h3>
+          <button class="yt-more" type="button" onclick="goThursday()">목요열린예배 안내 <span aria-hidden="true">›</span></button>
+        </div>
+        <div class="yt-lead" style="margin-top: 10px;">
+          <video controls playsinline preload="metadata" poster="../files/thursday-worship-2026-12-17-poster.jpg" width="1920" height="1080" aria-label="2026.12.17 목요열린예배 · 하나님이 나를 버리신 걸까? (이사야 54장 1절~17절) · 박용철 담당목사 — 설교 음성과 BGM으로 다시 만든 말씀 영상">
+            <source src="../files/thursday-worship-2026-12-17.mp4" type="video/mp4">
+            이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/thursday-worship-2026-12-17.mp4" target="_blank" rel="noopener">영상 파일 열기</a>
+          </video>
+        </div>
+        <p class="yt-player-cap" style="margin-top: 8px;"><b>2026.12.17 목요열린예배 · 박용철 담당목사</b> · 「하나님이 나를 버리신 걸까?」 (이사야 54:1~17) · 설교 음성과 잔잔한 배경음악으로 다시 만든 말씀 영상입니다.</p>
         <p class="yt-player-cap" style="margin-top: 10px;"><b>2026.12.13 주일예배 · 박용철 목사</b> · 설교 음성과 예배 PPT 슬라이드로 다시 만든 설교 영상입니다. 유튜브 원본은 아래 ‘유튜브 원본 보기’로 이어 볼 수 있습니다.</p>
         <div class="yt-cta">
           <a class="camp-btn solid" href="https://www.youtube.com/watch?v=klNg5kwogI8" target="_blank" rel="noopener">유튜브 원본 보기 ↗</a>
@@ -3515,12 +3534,11 @@ const POSTS = {
       + '</div>'
   },
   thursday: {
-    title: "Gt 목요열린예배 — 2026. 12. 10(목) 오후 7:30 · 임우현 목사",
+    title: "목요열린예배 — 2026. 12. 17(목) 오후 7:30 · 박용철 담당목사 · 하나님이 나를 버리신 걸까?",
     html: '<div class="rc-camp">'
       + '<p class="rc-verse">매주 목요일 오후 7시 30분, 다음세대와 청년, 지역 사역자들이 함께 모여 찬양과 말씀, 기도로 하나님을 높이는 열린 예배입니다.</p>'
-      + '<p><strong>일시</strong> 2026. 12. 10(목) 오후 7:30<br><strong>장소</strong> 순천어깨동무학교 (순천시 삼산로 102 송암빌딩 3층)<br><strong>말씀</strong> 임우현 목사 (번개탄 TV · 징검다리 선교회 대표)<br><strong>찬양</strong> DRAWING WORSHIP</p>'
-      + '<div class="rc-actions"><button type="button" class="camp-btn solid" onclick="openLightbox(\'../images/thursday-worship-2026-12-10.jpg\', \'Gt 목요열린예배 · 2026. 12. 10(목) 오후 7:30 · 임우현 목사\')">포스터 크게 보기</button>'
-      + '<button type="button" class="camp-btn solid" onclick="closeModal();goThursday();">예배 안내 자세히 보기</button></div>'
+      + '<p><strong>일시</strong> 2026. 12. 17(목) 오후 7:30<br><strong>장소</strong> 순천어깨동무학교 (순천시 삼산로 102 송암빌딩 3층)<br><strong>말씀</strong> 박용철 담당목사<br><strong>본문</strong> 이사야 54장 1절 ~ 17절 · 「하나님이 나를 버리신 걸까?」</p>'
+      + '<div class="rc-actions"><button type="button" class="camp-btn solid" onclick="closeModal();goThursday();">🎬 말씀 영상 · 예배 안내 보기</button></div>'
       + '</div>'
   },
   news2: {

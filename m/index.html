@@ -717,6 +717,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     margin: 0 0 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
   }
   .page-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-muted); }
+  .page-sub a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .info-grid {
     display: grid; grid-template-columns: 1fr; gap: 12px;
   }
@@ -832,6 +833,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .footer-affil img { display: block; height: 30px; width: auto; }
   .footer-affil .affil-mark { height: 30px; width: auto; border-radius: 0; }
   .footer-affil b { font-weight: 400; color: #fff; }
+  .footer-affil a { color: #ffe3b0; text-decoration: underline; text-underline-offset: 2px; }
+  .footer-affil a:hover { color: #fff; }
 
   /* Modal */
   .modal-backdrop {
@@ -2136,6 +2139,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
       <button class="hero-pill" onclick="goVisit()">📍 오시는 길</button>
       <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
+      <a class="hero-pill" href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">⛪ 순천노회</a>
       <a class="hero-pill" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">📖 오늘의 매일성경(청매)</a>
     </div>
     <div class="hero-dots">
@@ -2568,7 +2572,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   <section id="view-about" class="view-section">
     <div class="page-card">
       <h2 class="page-title">순천하늘향기교회 소개</h2>
-      <p class="page-sub">대한예수교장로회(통합) 순천노회 소속 · 담임 박용철 목사</p>
+      <p class="page-sub">대한예수교장로회(통합) <a href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">순천노회</a> 소속 · 담임 박용철 목사</p>
       <div class="info-grid">
         <div class="info-box">
           <h4>교회 비전과 걸어온 길</h4>
@@ -3313,7 +3317,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   <div class="footer-inner">
     <div class="footer-affil">
       <img src="../images/pck-mark.png" alt="대한예수교장로회(통합) 총회 마크" width="20" height="30" class="affil-mark" loading="lazy">
-      <span><b>대한예수교장로회(통합) 순천노회</b> 소속 교회</span>
+      <span><b>대한예수교장로회(통합) 순천노회</b> 소속 교회 · <a href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">순천노회 홈페이지 ↗</a></span>
     </div>
     <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
     <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>

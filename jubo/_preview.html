@@ -15,12 +15,14 @@
 (function () {
   var q = new URLSearchParams(location.search);
   var f = document.getElementById('f');
-  if (q.get('p') === 'christmas') f.src = './christmas/';
+  var v = q.get('v') || String(Date.now());
+  var base = q.get('p') === 'christmas' ? './christmas/' : './';
+  f.src = base + '?v=' + encodeURIComponent(v);
   f.addEventListener('load', function () {
     try {
       var h = f.contentDocument.documentElement.scrollHeight;
       f.style.height = h + 'px';
-      document.title = 'ready h=' + h;
+      document.title = 'ready h=' + h + ' css=' + f.contentDocument.querySelector('link[rel=stylesheet]').href.slice(-22);
     } catch (e) { document.title = 'err ' + e; }
   });
 })();

@@ -233,11 +233,11 @@ details.video .video-links { padding: 10px 14px 12px; display: flex; flex-wrap: 
 /* ───── 예배 순서 ───── */
 .order { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--green); }
 .order li {
-  display: grid; grid-template-columns: 5.8em minmax(0, 1fr) auto; gap: 4px 8px; align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; align-items: center;
   padding: 11px 2px; border-bottom: 1px solid var(--line-soft);
   font-size: 15px; line-height: 1.5;
 }
-.order .n { font-weight: 800; color: var(--green-deep); }
+.order .n { font-weight: 800; color: var(--green-deep); white-space: nowrap; }
 .order .d { font-size: 14px; color: var(--ink); }
 .order .d b { font-size: 15.5px; color: var(--green-deep); }
 .order .d .dim { color: var(--muted); font-size: 13.5px; }
@@ -441,8 +441,8 @@ details.more .more-in { padding: 2px 14px 12px; }
 .scripture { margin-top: 10px; }
 .scripture p {
   font-family: var(--serif); font-size: 17.5px; line-height: 1.95; color: var(--ink);
-  padding-left: 1.5em; text-indent: -1.5em;
 }
+.scripture p.v { padding-left: 1.5em; text-indent: -1.5em; }
 .scripture p + p { margin-top: 6px; }
 .scripture sup { font-family: var(--sans); font-size: 12.5px; font-weight: 800; color: var(--gold-dark); margin-right: 5px; }
 

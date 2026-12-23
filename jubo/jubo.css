@@ -368,6 +368,7 @@ details.more .more-in { padding: 2px 14px 12px; }
 .christmas .response { font-size: 16.5px; }
 .christmas .callout p { font-size: 16px; }
 .christmas .reader { font-size: 15px; }
+.christmas .reader b { font-size: 17.5px; }
 .christmas .reads .rref { font-size: 15.5px; }
 .christmas .sub-note { font-size: 14.5px; }
 .christmas .foot { font-size: 13.5px; }
@@ -399,7 +400,7 @@ details.more .more-in { padding: 2px 14px 12px; }
 .reads .rname { font-size: 16.5px; font-weight: 800; color: var(--green-deep); }
 .reads .rref { font-size: 15px; font-weight: 700; color: var(--green-soft); }
 .reads .rwho { margin-top: 4px; font-size: 14.5px; color: var(--muted); display: flex; align-items: flex-end; gap: 6px; }
-.reads .rwho i { flex: 1 1 auto; display: block; height: 1.1em; border-bottom: 1px solid var(--line); }
+.reads .rwho b { font-style: normal; font-size: 16.5px; font-weight: 800; color: var(--green-deep); letter-spacing: -0.01em; line-height: 1.45; padding-bottom: 1px; border-bottom: 2px solid var(--gold-light); }
 
 .overview { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .overview a {
@@ -437,7 +438,7 @@ details.more .more-in { padding: 2px 14px 12px; }
 .step .guide { font-size: 16px; line-height: 1.85; }
 
 .reader { margin-top: 10px; display: flex; align-items: flex-end; gap: 8px; font-size: 14.5px; color: var(--muted); }
-.reader i { flex: 1 1 auto; display: block; height: 1.2em; border-bottom: 1px solid var(--line); }
+.reader b { font-style: normal; font-size: 17px; font-weight: 800; color: var(--green-deep); letter-spacing: -0.01em; line-height: 1.45; padding-bottom: 1px; border-bottom: 2px solid var(--gold-light); }
 .scripture { margin-top: 10px; }
 .scripture p {
   font-family: var(--serif); font-size: 17.5px; line-height: 1.95; color: var(--ink);

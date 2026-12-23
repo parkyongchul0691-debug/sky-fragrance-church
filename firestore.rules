@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// 순천하늘향기교회 홈페이지 — 재정 현황(/finance/) 보안 규칙
+// 프로젝트: sky-fragrance-church (Cloud Firestore, (default), asia-northeast3 / 서울)
+//
+// 원칙
+//  - 재정 숫자(finance_entries · finance_meta)는 "관리자가 승인한 계정"만 읽을 수 있다.
+//    승인된 계정 = admins/{uid} 문서가 있거나 finance_approved/{uid} 문서가 있는 로그인 사용자.
+//    로그인만 했고 승인받지 않은 계정(또는 비로그인)은 읽을 수 없다(화면 JS로 가리는 방식이 아님).
+//  - 쓰기는 admins/{uid} 문서가 있는 관리자만 할 수 있다.
+//  - 관리자 지정(admins/{uid})은 클라이언트에서 절대 쓸 수 없다.
+//    Firebase 콘솔 또는 Admin SDK(서버)에서만 만든다.
+//    ※ 초기 관리자 후보: 박용철 목사님 본인 계정 parkyongchul0691@gmail.com (Firebase Auth 계정 목록에서 확인).
+//      다만 이 규칙/코드에는 이메일을 하드코딩하지 않는다 — 실제 지정은 admins/{uid} 문서로만 판단한다.
+//  - 열람 승인 요청(finance_requests/{uid})은 본인 UID 문서 하나만 만들 수 있고(중복 시 덮어쓰기 불가),
+//    관리자만 승인/반려로 상태를 바꾼다.
+//  - 승인(finance_approved/{uid})은 관리자만 쓰고, 본인은 자기 문서만 읽을 수 있다.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isApproved() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        exists(/databases/$(database)/documents/finance_approved/$(request.auth.uid))
+      );
+    }
+
+    function isString(v) {
+      return v is string;
+    }
+
+    function validEntry(d) {
+      return d.keys().hasAll(['inst', 'period', 'kind', 'item', 'amount'])
+        && d.inst is string
+        && d.inst in ['church', 'school', 'faith']
+        && d.kind is string
+        && d.kind in ['이월', '수입', '지출']
+        && d.period is string && d.period.size() > 0 && d.period.size() <= 40
+        && d.item is string && d.item.size() > 0 && d.item.size() <= 200
+        && d.amount is number
+        && d.amount >= -1000000000000 && d.amount <= 1000000000000
+        && (!d.keys().hasAny(['date']) || (d.date is string && d.date.size() <= 20))
+        && (!d.keys().hasAny(['memo']) || (d.memo is string && d.memo.size() <= 500));
+    }
+
+    function validMeta(d) {
+      return d.keys().hasAll(['inst', 'period'])
+        && d.inst is string
+        && d.inst in ['church', 'school', 'faith']
+        && d.period is string && d.period.size() > 0 && d.period.size() <= 40
+        && (!d.keys().hasAny(['note']) || (d.note is string && d.note.size() <= 500));
+    }
+
+    // ── 관리자 명단 — 본인 문서만 읽기 가능, 쓰기는 콘솔/Admin SDK 전용 ──
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ── 열람 승인된 회원 — 본인 문서는 읽기, 목록·변경은 관리자만 ──
+    match /finance_approved/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin()
+        && (!request.resource.data.keys().hasAny(['email']) || request.resource.data.email is string)
+        && (!request.resource.data.keys().hasAny(['name']) || request.resource.data.name is string);
+    }
+
+    // ── 열람 승인 요청 — 본인 한 문서만 만들고, 반려된 경우만 다시 요청 가능 ──
+    match /finance_requests/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && (!request.resource.data.keys().hasAny(['email']) || request.resource.data.email is string)
+        && (!request.resource.data.keys().hasAny(['name']) || request.resource.data.name is string)
+        && (!request.resource.data.keys().hasAny(['message']) || (request.resource.data.message is string && request.resource.data.message.size() <= 300));
+
+      // 반려 → 다시 요청 (본인이 상태만 pending으로 되돌린다)
+      allow update: if isSignedIn()
+        && request.auth.uid == uid
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      // 관리자의 승인/반려 처리
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── 재정 내역 — 승인된 회원만 읽기, 관리자만 쓰기 ──
+    match /finance_entries/{entryId} {
+      allow read: if isApproved();
+      allow create, update: if isAdmin() && validEntry(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // ── 기간별 메모·정렬 정보 — 승인된 회원만 읽기, 관리자만 쓰기 ──
+    match /finance_meta/{metaId} {
+      allow read: if isApproved();
+      allow create, update: if isAdmin() && validMeta(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 그 밖의 모든 경로는 기본 거부
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

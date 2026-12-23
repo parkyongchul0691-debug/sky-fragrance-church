@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>재정 현황 (승인 회원 전용) · 순천하늘향기교회</title>
+<meta name="description" content="순천하늘향기교회 · 순천어깨동무학교 · 믿음의 세대의 재정 현황입니다. 관리자가 승인한 홈페이지 회원만 열람할 수 있습니다.">
+<meta name="theme-color" content="#2d5240">
+<link rel="canonical" href="https://schfch.kr/finance/">
+<link rel="icon" type="image/png" href="/images/pck-mark-icon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore-compat.js"></script>
+<style>
+  :root {
+    --bg: #f6f4ee;
+    --paper: #fbf9f4;
+    --surface: #ffffff;
+    --surface-soft: #faf8f3;
+    --ink: #1f2a24;
+    --ink-muted: #5d6861;
+    --ink-faint: #8a938d;
+    --line: #e4dfd3;
+    --brand: #2d5240;
+    --brand-deep: #1e3a2c;
+    --brand-soft: #e9f0ec;
+    --accent: #b87b3d;
+    --accent-soft: #f7efe5;
+    --danger: #a8432f;
+    --danger-soft: #f9ece7;
+    --shadow: 0 4px 18px rgba(31, 42, 36, 0.07);
+    --shadow-lg: 0 14px 40px rgba(31, 42, 36, 0.10);
+    --radius: 18px;
+    --maxw: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(90% 500px at 90% -120px, rgba(184, 123, 61, 0.10), rgba(184, 123, 61, 0) 60%),
+      radial-gradient(70% 420px at 0% 0%, rgba(45, 82, 64, 0.08), rgba(45, 82, 64, 0) 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+  input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ───── 상단 바 ───── */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 9px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .tbrand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .tbrand img { width: 30px; height: 42px; object-fit: contain; flex: 0 0 auto; }
+  .tbrand-txt { display: flex; flex-direction: column; line-height: 1.22; min-width: 0; }
+  .tbrand-txt b { font-size: 15.5px; letter-spacing: -0.02em; white-space: nowrap; }
+  .tbrand-txt span { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); white-space: nowrap; }
+  .top-act { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+  .who { font-size: 12.5px; font-weight: 700; color: var(--brand); background: var(--brand-soft); padding: 7px 12px; border-radius: 999px; white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+  .tbtn { font-size: 12.5px; font-weight: 800; padding: 8px 13px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line); color: var(--ink-muted); background: var(--surface); }
+  .tbtn:hover { border-color: var(--brand); color: var(--brand); }
+  .tbtn.home { color: var(--brand); background: var(--brand-soft); border-color: transparent; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 26px 20px 60px; }
+
+  /* ───── 히어로 ───── */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: 26px; padding: 30px 30px 28px;
+    background:
+      radial-gradient(80% 120% at 92% -10%, rgba(184, 123, 61, 0.16) 0%, rgba(184, 123, 61, 0) 58%),
+      linear-gradient(160deg, #234434 0%, #2d5240 55%, #1e3a2c 100%);
+    color: #f6f2e8;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: #e7c896; }
+  .hero h1 { margin: 8px 0 6px; font-size: 30px; letter-spacing: -0.03em; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 14px; color: #cfdccf; max-width: 640px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .hero-chip { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.18); color: #f1ede1; }
+
+  /* ───── 상태 카드 (로그인·승인 대기) ───── */
+  .gate-card {
+    max-width: 480px; margin: 34px auto 0; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 22px; padding: 30px 26px 26px;
+    box-shadow: var(--shadow); text-align: center;
+  }
+  .gate-ico { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--brand-soft); display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .gate-card h2 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; line-height: 1.35; }
+  .gate-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-muted); }
+  .gate-card .gate-email { font-weight: 800; color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 800;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .btn:hover { border-color: var(--brand); color: var(--brand); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .btn.primary:hover { background: var(--brand-deep); color: #fff; }
+  .btn.ghost { background: var(--surface-soft); color: var(--ink-muted); }
+  .btn.sm { width: auto; padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+  .btn.danger { color: var(--danger); border-color: #ecd2ca; background: var(--danger-soft); }
+  .btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn-google { background: #fff; }
+  .btn-kakao { background: #FEE500; border-color: #FEE500; color: #191919; }
+  .btn-naver { background: #03C75A; border-color: #03C75A; color: #fff; }
+  .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+  .or-line { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; color: var(--ink-faint); font-size: 11.5px; font-weight: 700; }
+  .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .gate-form { text-align: left; display: flex; flex-direction: column; gap: 8px; }
+  .gate-form label { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+  .gate-form input { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 14px; }
+  .gate-form input:focus { outline: none; border-color: var(--brand); background: #fff; }
+  .msg { font-size: 12.5px; font-weight: 700; color: var(--danger); min-height: 18px; }
+  .msg.ok { color: var(--brand); }
+  .hint { font-size: 12px; color: var(--ink-faint); line-height: 1.55; }
+  .hint a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+  .gate-foot { margin-top: 14px; }
+
+  .status-box { border-radius: 14px; padding: 13px 15px; background: var(--brand-soft); color: var(--brand-deep); font-size: 13px; font-weight: 700; margin: 0 0 14px; text-align: left; }
+  .status-box.wait { background: var(--accent-soft); color: #7a5220; }
+  .status-box.rejected { background: var(--danger-soft); color: var(--danger); }
+  .status-box small { display: block; font-weight: 600; font-size: 12px; opacity: .85; margin-top: 3px; }
+  .gate-actions { display: flex; flex-direction: column; gap: 8px; }
+  .gate-actions.row2 { flex-direction: row; }
+  .gate-actions.row2 .btn { flex: 1; }
+
+  /* ───── 재정 뷰어 ───── */
+  .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 10px; }
+  .sec-title h2 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+  .sec-title .sec-sub { font-size: 12px; color: var(--ink-faint); font-weight: 700; }
+
+  .inst-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 12px; }
+  .inst-tab {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--surface); font-size: 14.5px; font-weight: 800; color: var(--ink-muted);
+    box-shadow: 0 2px 8px rgba(31,42,36,.04);
+  }
+  .inst-tab .it-emoji { font-size: 16px; }
+  .inst-tab:hover { border-color: var(--brand); color: var(--brand); }
+  .inst-tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .inst-tab[aria-selected="true"] .it-sub { color: #cfe0d4; }
+  .inst-tab .it-txt { display: flex; flex-direction: column; line-height: 1.22; text-align: left; }
+  .inst-tab .it-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-faint); letter-spacing: 0.02em; }
+
+  .period-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 14px; }
+  .period-bar label { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+  .period-bar select { padding: 9px 34px 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%232d5240' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 12px center; appearance: none; -webkit-appearance: none; font-size: 14px; font-weight: 800; color: var(--ink); min-width: 170px; }
+  .period-note { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+  .period-updated { margin-left: auto; font-size: 11.5px; color: var(--ink-faint); }
+
+  .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sum-card { position: relative; border-radius: 18px; padding: 18px 18px 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .sum-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--line); }
+  .sum-card.carry::before { background: #8a938d; }
+  .sum-card.income::before { background: #3f7a60; }
+  .sum-card.expense::before { background: var(--accent); }
+  .sum-card.balance { background: linear-gradient(165deg, #234434, #2d5240); border-color: #234434; color: #f6f2e8; }
+  .sum-card.balance::before { background: #e7c896; }
+  .sum-k { display: block; font-size: 12px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+  .sum-card.balance .sum-k { color: #cfe0d4; }
+  .sum-v { display: block; margin: 6px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .sum-v.neg { color: var(--danger); }
+  .sum-card.balance .sum-v.neg { color: #ffb5a3; }
+  .sum-s { display: block; font-size: 11px; color: var(--ink-faint); font-weight: 600; }
+  .sum-card.balance .sum-s { color: #b7cbbd; }
+
+  .panel { margin-top: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 2px; }
+  .panel-head h3 { margin: 0; font-size: 15.5px; letter-spacing: -0.01em; }
+  .panel-sub { font-size: 12px; font-weight: 700; color: var(--ink-faint); }
+  .panel-body { padding: 0 18px 14px; }
+  details.panel > summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 15.5px; font-weight: 800; }
+  details.panel > summary::-webkit-details-marker { display: none; }
+  details.panel > summary::after { content: "▾"; color: var(--ink-faint); font-size: 14px; margin-left: 6px; transition: transform .15s; }
+  details.panel[open] > summary::after { transform: rotate(180deg); }
+  details.panel > summary .fold-cnt { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-faint); }
+  details.panel > .fold-body { padding: 0 18px 14px; }
+
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.ftable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.ftable th { text-align: left; font-size: 11.5px; font-weight: 800; color: var(--ink-faint); letter-spacing: 0.03em; padding: 10px 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.ftable th.num, table.ftable td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.ftable td { padding: 11px 10px; border-bottom: 1px solid #efeae0; vertical-align: top; }
+  table.ftable tbody tr:last-child td { border-bottom: 0; }
+  table.ftable td.c-date { white-space: nowrap; color: var(--ink-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  table.ftable td.c-item { font-weight: 800; }
+  table.ftable td.c-memo { color: var(--ink-muted); font-size: 12.5px; }
+  table.ftable td.num { font-weight: 800; }
+  .tbl-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 10px 4px; border-top: 2px solid var(--brand-deep); margin-top: 2px; font-size: 13.5px; font-weight: 800; color: var(--brand-deep); }
+  .tbl-total b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .empty { padding: 22px 10px; text-align: center; color: var(--ink-faint); font-size: 13px; }
+
+  .conf-note { margin-top: 16px; font-size: 12px; color: var(--ink-faint); text-align: center; }
+
+  /* ───── 관리자 도구 ───── */
+  .admin { margin-top: 34px; }
+  .admin-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .admin-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em; color: #fff; background: var(--accent); padding: 6px 11px; border-radius: 999px; }
+  .admin-head h2 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+  .admin-head p { width: 100%; margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+  .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .atab { padding: 10px 15px; border-radius: 11px; font-size: 13.5px; font-weight: 800; border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); }
+  .atab[aria-selected="true"] { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+  .atab .cnt { display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 4px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 900; text-align: center; }
+  .atab .cnt.zero { background: var(--line); color: var(--ink-muted); }
+  .apanel { display: flex; flex-direction: column; gap: 12px; }
+  .adm-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .adm-card h4 { margin: 0 0 4px; font-size: 14.5px; letter-spacing: -0.01em; }
+  .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .adm-grid .adm-card { display: flex; flex-direction: column; }
+
+  .req-card { border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; background: var(--surface-soft); }
+  .req-card + .req-card { margin-top: 10px; }
+  .req-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .req-name { font-size: 14.5px; font-weight: 800; }
+  .req-badge { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
+  .req-badge.pending { background: var(--accent-soft); color: #8a5a1e; }
+  .req-badge.approved { background: var(--brand-soft); color: var(--brand); }
+  .req-badge.rejected { background: var(--danger-soft); color: var(--danger); }
+  .req-meta { font-size: 12px; color: var(--ink-muted); line-height: 1.7; }
+  .req-meta code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; word-break: break-all; }
+  .req-msg { margin: 6px 0 0; font-size: 12.5px; color: var(--ink); background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; }
+  .req-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+
+  .fform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .fform label, .memo-row label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+  .fform label.wide, .fform .wide { grid-column: 1 / -1; }
+  .fform input, .fform select, .memo-row input, .add-form input, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-soft); font-size: 14px; font-weight: 600;
+  }
+  .fform input:focus, .fform select:focus, .memo-row input:focus, .add-form input:focus, textarea:focus { outline: none; border-color: var(--brand); background: #fff; }
+  textarea { resize: vertical; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  .fbtns { display: flex; gap: 8px; margin-top: 12px; }
+  .fbtns .btn { width: auto; padding: 10px 16px; }
+  .fmsg { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--danger); min-height: 18px; white-space: pre-line; }
+  .fmsg.ok { color: var(--brand); }
+  .memo-row { display: flex; gap: 8px; margin-top: 8px; }
+  .memo-row input { flex: 1; }
+  .memo-row .btn { width: auto; padding: 10px 16px; white-space: nowrap; }
+  .add-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .add-form input { flex: 1 1 170px; }
+  .add-form .btn { width: auto; padding: 10px 16px; white-space: nowrap; }
+
+  table.atbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.atbl th { text-align: left; font-size: 11px; font-weight: 800; color: var(--ink-faint); padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.atbl td { padding: 8px 6px; border-bottom: 1px solid #efeae0; vertical-align: middle; }
+  table.atbl td.num, table.atbl th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.atbl td.acts { white-space: nowrap; text-align: right; }
+  table.atbl td.acts button { font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); background: #fff; margin-left: 4px; }
+  table.atbl td.acts button.edit:hover { border-color: var(--brand); color: var(--brand); }
+  table.atbl td.acts button.del:hover { border-color: var(--danger); color: var(--danger); }
+  table.atbl tr.editing td { background: var(--accent-soft); }
+  .kind-tag { display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); }
+  .kind-tag.지출 { background: var(--accent-soft); color: #8a5a1e; }
+  .kind-tag.이월 { background: #eef0ec; color: #5d6861; }
+
+  /* ───── 푸터 · 토스트 ───── */
+  footer.site-foot { border-top: 1px solid var(--line); margin-top: 40px; padding: 20px; text-align: center; font-size: 12px; color: var(--ink-faint); }
+  #toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #1e3a2c; color: #fff; font-size: 13px; font-weight: 700; padding: 12px 18px; border-radius: 999px; box-shadow: var(--shadow-lg); transition: opacity .2s, transform .2s; max-width: 88vw; text-align: center; z-index: 80; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 860px) {
+    .sum-grid { grid-template-columns: repeat(2, 1fr); }
+    .adm-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 18px 14px 48px; }
+    .hero { padding: 24px 20px 22px; border-radius: 22px; }
+    .hero h1 { font-size: 24px; }
+    .topbar-inner { padding: 8px 14px; }
+    .tbtn.home { display: none; }
+    .tbrand-txt span { font-size: 9.5px; }
+    .inst-tab { flex: 1 1 100%; justify-content: flex-start; padding: 11px 14px; }
+    .period-bar { padding: 11px 12px; }
+    .period-bar select { flex: 1; min-width: 0; }
+    .period-updated { margin-left: 0; width: 100%; }
+    .sum-card { padding: 15px 14px 13px; }
+    .sum-v { font-size: 19px; }
+    .fform { grid-template-columns: 1fr; }
+    table.ftable { min-width: 480px; }
+    table.atbl { min-width: 560px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="tbrand" href="https://schfch.kr/" aria-label="순천하늘향기교회 홈페이지">
+      <img src="/images/pck-mark.png" alt="" width="30" height="42">
+      <span class="tbrand-txt">
+        <b>순천하늘향기교회</b>
+        <span>🔒 재정 현황 · 승인 회원 전용</span>
+      </span>
+    </a>
+    <div class="top-act">
+      <span class="who" id="who" hidden></span>
+      <button class="tbtn" id="btn-logout" type="button" onclick="doLogout()" hidden>로그아웃</button>
+      <a class="tbtn home" href="https://schfch.kr/">홈페이지</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="hero-kicker">🔒 승인 회원 전용 · 비공개</span>
+    <h1>재정 현황</h1>
+    <p>순천하늘향기교회 · 순천어깨동무학교 · 믿음의 세대의 기간별 재정을 한 화면에서 봅니다. 관리자가 승인한 홈페이지 회원만 열람할 수 있으며, 재정 수치는 승인된 계정에만 서버에서 내려갑니다.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">⛪ 순천하늘향기교회</span>
+      <span class="hero-chip">🏫 순천어깨동무학교</span>
+      <span class="hero-chip">✝️ 믿음의 세대</span>
+    </div>
+  </section>
+
+  <!-- 불러오는 중 -->
+  <section id="gate-loading" class="gate-card" hidden>
+    <div class="gate-ico">⏳</div>
+    <h2>확인 중입니다</h2>
+    <p>로그인 정보와 열람 권한을 확인하고 있습니다.</p>
+  </section>
+
+  <!-- 비로그인 -->
+  <section id="gate-login" class="gate-card" hidden>
+    <div class="gate-ico">🔒</div>
+    <h2>재정 현황은 승인된 회원만 열람할 수 있습니다</h2>
+    <p>순천하늘향기교회 홈페이지 회원으로 로그인해 주세요. 로그인 후 <b>관리자가 승인한 계정</b>이면 바로 재정 현황이 열립니다.</p>
+    <div class="btn-stack">
+      <button class="btn btn-google" type="button" onclick="loginGoogle()">Google로 계속하기</button>
+      <a class="btn btn-kakao" href="/auth/?p=kakao&amp;to=pc" rel="nofollow">카카오로 로그인</a>
+      <a class="btn btn-naver" href="/auth/?p=naver&amp;to=pc" rel="nofollow">네이버로 로그인</a>
+    </div>
+    <p class="hint" style="margin-top:8px">카카오·네이버 로그인은 홈페이지로 돌아간 뒤, 다시 <b>🔒 재정 현황</b> 메뉴를 눌러 주세요.</p>
+    <div class="or-line"><span>또는 이메일로</span></div>
+    <form class="gate-form" onsubmit="return loginEmail(event)">
+      <label for="fin-email">이메일</label>
+      <input id="fin-email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com" required>
+      <label for="fin-pw">비밀번호</label>
+      <input id="fin-pw" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+      <div class="msg" id="fin-login-msg" role="status" aria-live="polite"></div>
+      <button class="btn primary" type="submit">이메일로 로그인</button>
+    </form>
+    <div class="gate-foot hint">
+      계정이 없으시면 <a href="https://schfch.kr/">홈페이지</a>에서 회원가입한 뒤 로그인해 주세요.<br>
+      비밀번호를 잊으셨다면 홈페이지 로그인 창의 ‘비밀번호를 잊으셨나요?’에서 재설정할 수 있습니다.
+    </div>
+  </section>
+
+  <!-- 로그인했으나 미승인 -->
+  <section id="gate-pending" class="gate-card" hidden>
+    <div class="gate-ico">🔐</div>
+    <h2>재정 현황은 관리자 승인 회원만 열람할 수 있습니다.</h2>
+    <p>지금 로그인한 계정: <span class="gate-email" id="pend-who"></span></p>
+    <div id="pend-status" class="status-box wait">아직 열람 승인이 없습니다. 아래 버튼을 눌러 승인을 요청해 주세요.</div>
+    <div class="gate-form" id="pend-msg-wrap">
+      <label for="pend-msg">관리자에게 남길 말 <span class="hint">(선택)</span></label>
+      <input id="pend-msg" maxlength="200" placeholder="예: 박용철 목사 · 회계 담당">
+    </div>
+    <div class="gate-actions">
+      <button class="btn primary" id="btn-request" type="button" onclick="requestAccess()">열람 승인 요청</button>
+    </div>
+    <div class="gate-actions row2" style="margin-top:8px">
+      <button class="btn ghost" type="button" onclick="doLogout()">로그아웃</button>
+      <a class="btn ghost" href="https://schfch.kr/">홈페이지</a>
+    </div>
+    <p class="hint gate-foot">승인되면 이 화면이 자동으로 열립니다. 다른 방법(카카오·네이버·이메일)으로 가입하셨다면 그 계정은 별도의 승인이 필요합니다.</p>
+  </section>
+
+  <!-- 승인된 회원: 재정 현황 -->
+  <section id="view-finance" hidden>
+    <div class="inst-tabs" id="inst-tabs" role="tablist" aria-label="기관 선택"></div>
+
+    <div class="period-bar">
+      <label for="period-select">기간</label>
+      <select id="period-select" onchange="onPeriodChange(this.value)"></select>
+      <span class="period-note" id="period-note"></span>
+      <span class="period-updated" id="period-updated"></span>
+    </div>
+
+    <div class="sum-grid" aria-label="재정 요약">
+      <div class="sum-card carry"><span class="sum-k">지난 이월</span><b class="sum-v" id="sum-carry">0원</b><span class="sum-s">이월 항목 합계</span></div>
+      <div class="sum-card income"><span class="sum-k">수입</span><b class="sum-v" id="sum-income">0원</b><span class="sum-s" id="sum-income-c">0건</span></div>
+      <div class="sum-card expense"><span class="sum-k">지출</span><b class="sum-v" id="sum-expense">0원</b><span class="sum-s" id="sum-expense-c">0건</span></div>
+      <div class="sum-card balance"><span class="sum-k">잔액</span><b class="sum-v" id="sum-balance">0원</b><span class="sum-s">지난 이월 + 수입 − 지출</span></div>
+    </div>
+
+    <section class="panel" aria-label="지출 항목">
+      <div class="panel-head"><h3>지출 항목</h3><span class="panel-sub" id="exp-sub"></span></div>
+      <div class="panel-body">
+        <div id="exp-table"></div>
+      </div>
+    </section>
+
+    <details class="panel" id="inc-fold">
+      <summary><span>수입 내역</span><span class="fold-cnt" id="inc-cnt"></span></summary>
+      <div class="fold-body"><div id="inc-table"></div></div>
+    </details>
+
+    <details class="panel" id="carry-fold">
+      <summary><span>이월 내역</span><span class="fold-cnt" id="carry-cnt"></span></summary>
+      <div class="fold-body"><div id="carry-table"></div></div>
+    </details>
+
+    <p class="conf-note">이 화면의 재정 정보는 승인된 회원만 볼 수 있습니다. 화면 캡처·링크 공유에 주의해 주세요.</p>
+  </section>
+
+  <!-- 관리자 전용 -->
+  <section class="admin" id="admin-panel" hidden aria-label="관리자 도구">
+    <div class="admin-head">
+      <span class="admin-badge">🛠 관리자</span>
+      <h2>관리자 도구</h2>
+      <p>열람 승인 요청 처리 · 승인 회원 관리 · 재정 데이터 입력. 여기서 저장한 내용은 Firestore에만 저장되며 공개 페이지에는 나오지 않습니다.</p>
+    </div>
+    <div class="admin-tabs" role="tablist">
+      <button class="atab" type="button" data-atab="requests" onclick="setAdminTab('requests')" aria-selected="true">열람 승인 요청 <span class="cnt zero" id="cnt-requests">0</span></button>
+      <button class="atab" type="button" data-atab="members" onclick="setAdminTab('members')" aria-selected="false">승인된 회원 <span class="cnt zero" id="cnt-members">0</span></button>
+      <button class="atab" type="button" data-atab="entries" onclick="setAdminTab('entries')" aria-selected="false">재정 데이터 입력</button>
+    </div>
+
+    <div class="apanel" id="apanel-requests">
+      <div class="adm-card">
+        <h4>대기 중인 열람 승인 요청</h4>
+        <p class="hint">승인하면 그 회원이 /finance/ 를 바로 볼 수 있습니다. 반려해도 그 회원이 다시 요청할 수 있습니다.</p>
+        <div id="adm-requests" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div class="apanel" id="apanel-members" hidden>
+      <div class="adm-card">
+        <h4>승인된 회원</h4>
+        <p class="hint">승인을 해제하면 그 계정은 재정 현황을 볼 수 없습니다.</p>
+        <div id="adm-members" style="margin-top:10px"></div>
+      </div>
+      <div class="adm-card">
+        <h4>이메일 · UID로 직접 추가</h4>
+        <p class="hint">승인 요청을 누른 회원의 <b>이메일</b>을 넣으면 그 요청의 계정(UID)이 승인됩니다. 요청 기록이 없는 이메일은 승인할 수 없으니, 그 회원이 먼저 ‘열람 승인 요청’을 누르게 해 주세요. <b>UID</b>를 알고 있으면 UID로도 추가할 수 있습니다.</p>
+        <form class="add-form" onsubmit="return addMember(event)">
+          <input id="adm-add-id" placeholder="이메일 또는 UID" autocomplete="off">
+          <input id="adm-add-name" placeholder="이름 (선택)" autocomplete="off">
+          <button class="btn primary" type="submit">직접 추가</button>
+        </form>
+        <div class="fmsg" id="adm-add-msg"></div>
+      </div>
+    </div>
+
+    <div class="apanel" id="apanel-entries" hidden>
+      <div class="adm-grid">
+        <div class="adm-card">
+          <h4 id="af-title">재정 항목 추가</h4>
+          <p class="hint">기관과 기간을 먼저 고른 뒤 항목을 입력하세요. 금액은 원 단위 숫자만 씁니다.</p>
+          <div class="fform">
+            <label>기관<select id="af-inst" onchange="onFormInstChange()"></select></label>
+            <label>기간<input id="af-period" list="af-periods" placeholder="예: 2026-12 4주" oninput="onFormPeriodChange()"></label>
+            <datalist id="af-periods"></datalist>
+            <label>날짜<input id="af-date" type="date"></label>
+            <label>구분<select id="af-kind"><option value="">선택</option><option value="이월">이월</option><option value="수입">수입</option><option value="지출">지출</option></select></label>
+            <label>항목<input id="af-item" maxlength="120" placeholder="예: 주일헌금 · 식비 · 임대료"></label>
+            <label>금액 (원)<input id="af-amount" inputmode="numeric" placeholder="예: 120000"></label>
+            <label class="wide">비고<input id="af-memo" maxlength="200" placeholder="선택"></label>
+          </div>
+          <div class="fbtns">
+            <button class="btn primary" id="af-save" type="button" onclick="saveEntry()">추가</button>
+            <button class="btn ghost" id="af-cancel" type="button" onclick="cancelEdit()" hidden>수정 취소</button>
+          </div>
+          <div class="fmsg" id="af-msg"></div>
+        </div>
+        <div class="adm-card">
+          <h4>선택한 기관 · 기간의 내역</h4>
+          <div class="hint" id="af-list-hint"></div>
+          <div class="tbl-wrap" id="af-list" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="adm-card">
+        <h4>기간 메모</h4>
+        <p class="hint">선택한 기관·기간의 화면 위쪽에 표시됩니다. (예: “12월 4주차 · 12/21~12/27”)</p>
+        <div class="memo-row">
+          <input id="af-meta-note" maxlength="200" placeholder="기간 메모">
+          <button class="btn" type="button" onclick="saveMeta()">메모 저장</button>
+        </div>
+        <div class="fmsg" id="af-meta-msg"></div>
+      </div>
+
+      <div class="adm-card">
+        <h4>CSV · 표 붙여넣기로 한꺼번에 반영</h4>
+        <p class="hint">구글 시트의 <b>기간 · 날짜 · 구분 · 항목 · 금액 · 비고</b> 6열을 그대로 복사해 붙여넣으세요(쉼표·탭 모두 가능). 첫 줄 제목은 건너뜁니다. <b>기간 칸이 비면</b> 위에 입력한 기간을 사용하고, 위에서 고른 <b>기관</b>에 추가됩니다. 구분은 이월 / 수입 / 지출 중 하나여야 합니다.</p>
+        <textarea id="af-csv" rows="7" placeholder="기간,날짜,구분,항목,금액,비고&#10;2026-12 4주,2026-12-07,수입,주일헌금,1520000,&#10;2026-12 4주,2026-12-07,지출,식비,12000,주일 점심"></textarea>
+        <div class="fbtns"><button class="btn primary" type="button" onclick="importCsv()">표 붙여넣기 반영</button></div>
+        <div class="fmsg" id="af-csv-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="conf-note">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+</main>
+
+<footer class="site-foot">
+  순천하늘향기교회 · 재정 현황은 승인된 회원만 열람할 수 있습니다. · 문의 070-4843-7505
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== 설정 ===== */
+var SF_FB_CONFIG = {
+  apiKey: "AIzaSyB9BpZSKVRu1MM_HezraxyemIAxZHwIxWQ",
+  authDomain: "sky-fragrance-church.firebaseapp.com",
+  projectId: "sky-fragrance-church",
+  storageBucket: "sky-fragrance-church.firebasestorage.app",
+  messagingSenderId: "411442227808",
+  appId: "1:411442227808:web:fead417e2d634b11b67105"
+};
+
+var INSTS = [
+  { code: 'church', name: '순천하늘향기교회', short: '하늘향기교회', emoji: '⛪', sub: '교회 재정' },
+  { code: 'school', name: '순천어깨동무학교', short: '어깨동무학교', emoji: '🏫', sub: '대안교육 공동체' },
+  { code: 'faith',  name: '믿음의 세대',   short: '믿음의 세대', emoji: '✝️', sub: '다음세대 선교회' }
+];
+var KINDS = ['이월', '수입', '지출'];
+
+/* ===== 상태 ===== */
+var auth = null, db = null;
+var state = {
+  user: null, isAdmin: false, approved: false,
+  request: null,
+  entries: [], metas: {},
+  inst: 'church', period: '__all__',
+  adminTab: 'requests', reqs: [], members: [],
+  editingId: null,
+  unsubs: []
+};
+
+/* ===== 유틸 ===== */
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+function won(n) {
+  n = Number(n) || 0;
+  var sign = n < 0 ? '-' : '';
+  return sign + Math.abs(n).toLocaleString('ko-KR') + '원';
+}
+function tsMs(v) {
+  if (!v) return 0;
+  if (typeof v.toDate === 'function') { try { return v.toDate().getTime(); } catch (e) {} }
+  if (v.seconds) return v.seconds * 1000;
+  var t = new Date(v).getTime();
+  return isNaN(t) ? 0 : t;
+}
+function fmtDay(v, withTime) {
+  var ms = tsMs(v); if (!ms) return '-';
+  var d = new Date(ms);
+  var p = function (x) { return x < 10 ? '0' + x : '' + x; };
+  var s = d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  if (withTime) s += ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  return s;
+}
+function instOf(code) { for (var i = 0; i < INSTS.length; i++) if (INSTS[i].code === code) return INSTS[i]; return INSTS[0]; }
+function instName(code) { return instOf(code).name; }
+function nowTs() { return firebase.firestore.FieldValue.serverTimestamp(); }
+function toast(text) {
+  var t = $('toast'); if (!t) return;
+  t.textContent = text || '';
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { t.classList.remove('show'); }, 3600);
+}
+function loginErrText(err) {
+  var c = (err && err.code) || '';
+  var map = {
+    'auth/invalid-email': '이메일 형식이 올바르지 않습니다.',
+    'auth/missing-email': '이메일을 입력해 주세요.',
+    'auth/wrong-password': '비밀번호가 올바르지 않습니다.',
+    'auth/invalid-credential': '이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/invalid-login-credentials': '이메일 또는 비밀번호가 올바르지 않습니다.',
+    'auth/user-not-found': '등록된 계정이 없습니다. 홈페이지에서 회원가입을 해 주세요.',
+    'auth/user-disabled': '이용이 중지된 계정입니다. 교회 사무실로 문의해 주세요.',
+    'auth/too-many-requests': '시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+    'auth/network-request-failed': '네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+    'auth/popup-closed-by-user': '로그인 창이 닫혀 로그인이 취소되었습니다.',
+    'auth/popup-blocked': '팝업이 차단되어 다른 방식으로 시도합니다.',
+    'auth/unauthorized-domain': '이 주소는 로그인 허용 도메인에 등록되어 있지 않습니다.',
+    'auth/operation-not-allowed': '이 로그인 방법이 사용 설정되지 않았습니다.',
+    'auth/account-exists-with-different-credential': '같은 이메일이 다른 방법으로 이미 가입되어 있습니다. 기존 방법으로 로그인해 주세요.',
+    'auth/internal-error': '일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'
+  };
+  if (Object.prototype.hasOwnProperty.call(map, c)) return map[c];
+  return '오류가 발생했습니다' + (c ? ' (' + c + ')' : '') + '. 잠시 후 다시 시도해 주세요.';
+}
+
+/* ===== 화면 전환 ===== */
+function showOnly(id) {
+  ['gate-loading', 'gate-login', 'gate-pending', 'view-finance'].forEach(function (x) {
+    var el = $(x); if (el) el.hidden = (x !== id);
+  });
+}
+function showFatal(msg) {
+  showOnly('gate-loading');
+  var el = $('gate-loading');
+  el.innerHTML = '<div class="gate-ico">⚠️</div><h2>잠시 문제가 생겼습니다</h2><p>' + esc(msg) + '</p>';
+}
+
+/* ===== 인증 ===== */
+function init() {
+  if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+    showFatal('로그인 서버를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고쳐 주세요.');
+    return;
+  }
+  try {
+    if (!firebase.apps.length) firebase.initializeApp(SF_FB_CONFIG);
+    auth = firebase.auth();
+    db = firebase.firestore();
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
+    auth.onAuthStateChanged(function (user) { onAuth(user); });
+    auth.getRedirectResult().then(function (res) {
+      if (res && res.user) toast((res.user.displayName || '성도') + '님, 환영합니다.');
+    }).catch(function () {});
+
+    // 카카오·네이버 콜백이 이 주소로 넘어오는 경우(직접 customToken) 대비
+    var m = /[?&]customToken=([^&]+)/.exec(location.search);
+    if (m) {
+      var tok = decodeURIComponent(m[1]);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      auth.signInWithCustomToken(tok).catch(function (err) { toast(loginErrText(err)); });
+    }
+  } catch (e) {
+    showFatal('로그인 서버를 시작하지 못했습니다. 새로 고쳐 주세요.');
+  }
+}
+
+function loginGoogle() {
+  var msg = $('fin-login-msg'); if (msg) { msg.textContent = ''; msg.className = 'msg'; }
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  auth.signInWithPopup(provider).catch(function (err) {
+    var c = err && err.code;
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/cancelled-popup-request') {
+      auth.signInWithRedirect(provider).catch(function (e2) { if (msg) msg.textContent = loginErrText(e2); });
+      return;
+    }
+    if (c === 'auth/popup-closed-by-user') return;
+    if (msg) msg.textContent = loginErrText(err);
+  });
+}
+
+function loginEmail(e) {
+  if (e) e.preventDefault();
+  var email = ($('fin-email').value || '').trim();
+  var pw = $('fin-pw').value || '';
+  var msg = $('fin-login-msg');
+  if (!email) { msg.textContent = '이메일을 입력해 주세요.'; return false; }
+  if (!pw) { msg.textContent = '비밀번호를 입력해 주세요.'; return false; }
+  msg.textContent = ''; msg.className = 'msg';
+  auth.signInWithEmailAndPassword(email, pw).then(function (cred) {
+    try { $('fin-pw').value = ''; } catch (x) {}
+    toast((cred.user.displayName || '성도') + '님, 환영합니다.');
+  }).catch(function (err) {
+    msg.textContent = loginErrText(err);
+  });
+  return false;
+}
+
+function doLogout() {
+  if (!auth) return;
+  stopWatch();
+  auth.signOut().then(function () {
+    state.user = null; state.isAdmin = false; state.approved = false; state.request = null;
+    state.entries = []; state.metas = {}; state.reqs = []; state.members = [];
+    updateTopbar();
+    toast('로그아웃되었습니다.');
+  }).catch(function (err) { toast(loginErrText(err)); });
+}
+
+function stopWatch() {
+  state.unsubs.forEach(function (fn) { try { fn(); } catch (e) {} });
+  state.unsubs = [];
+}
+
+function onAuth(user) {
+  state.user = user || null;
+  updateTopbar();
+  if (!user) { stopWatch(); showOnly('gate-login'); return; }
+  showOnly('gate-loading');
+  resolveRole();
+}
+
+function updateTopbar() {
+  var u = state.user;
+  var who = $('who'), out = $('btn-logout');
+  if (u) {
+    who.hidden = false; out.hidden = false;
+    who.textContent = (u.displayName || (u.email || '').split('@')[0] || '회원') + (state.isAdmin ? ' · 관리자' : ' · 승인 회원');
+  } else {
+    who.hidden = true; out.hidden = true;
+  }
+}
+
+function resolveRole() {
+  var u = state.user;
+  if (!u) { showOnly('gate-login'); return Promise.resolve(); }
+  return Promise.all([
+    db.collection('admins').doc(u.uid).get(),
+    db.collection('finance_approved').doc(u.uid).get(),
+    db.collection('finance_requests').doc(u.uid).get()
+  ]).then(function (snaps) {
+    state.isAdmin = snaps[0].exists;
+    state.approved = state.isAdmin || snaps[1].exists;
+    state.request = snaps[2].exists ? snaps[2].data() : null;
+    updateTopbar();
+    if (!state.approved) {
+      renderPending();
+      showOnly('gate-pending');
+      watchPending();
+      return null;
+    }
+    stopWatch();
+    $('admin-panel').hidden = !state.isAdmin;
+    showOnly('view-finance');
+    return loadFinance().then(function () {
+      if (state.isAdmin) return loadAdminData();
+      return null;
+    });
+  }).catch(function (err) {
+    showFatal('권한 정보를 확인하지 못했습니다. (' + ((err && err.code) || (err && err.message) || 'error') + ')');
+  });
+}
+
+/* ===== 승인 대기 ===== */
+function watchPending() {
+  stopWatch();
+  var u = state.user; if (!u) return;
+  state.unsubs.push(db.collection('finance_approved').doc(u.uid).onSnapshot(function (s) {
+    if (s.exists) { resolveRole(); }
+  }, function () {}));
+  state.unsubs.push(db.collection('finance_requests').doc(u.uid).onSnapshot(function (s) {
+    state.request = s.exists ? s.data() : null;
+    if (!s.exists) { var el = $('pend-status'); if (el) el.className = 'status-box wait'; }
+    renderPending();
+  }, function () {}));
+}
+
+function renderPending() {
+  var u = state.user; if (!u) return;
+  var name = u.displayName || (u.email || '').split('@')[0] || '회원';
+  var email = u.email || (u.providerData && u.providerData[0] && u.providerData[0].providerId !== 'password' ? '간편 로그인 계정' : '—');
+  $('pend-who').textContent = name + ' (' + email + ')';
+  var box = $('pend-status'), btn = $('btn-request'), wrap = $('pend-msg-wrap');
+  var r = state.request;
+  if (r && r.status === 'pending') {
+    box.className = 'status-box';
+    box.innerHTML = '✅ 승인 요청을 보냈습니다. 관리자가 승인하면 이 화면이 자동으로 열립니다.<small>요청 시각 · ' + esc(fmtDay(r.createdAt, true)) + '</small>';
+    btn.hidden = true; wrap.hidden = true;
+  } else if (r && r.status === 'rejected') {
+    box.className = 'status-box rejected';
+    box.innerHTML = '반려되었습니다. 필요하시면 다시 요청해 주세요.<small>처리 시각 · ' + esc(fmtDay(r.updatedAt, true)) + '</small>';
+    btn.hidden = false; btn.textContent = '다시 승인 요청'; wrap.hidden = false;
+  } else if (r && r.status === 'approved') {
+    box.className = 'status-box';
+    box.innerHTML = '승인 상태입니다. 화면을 새로 고쳐 주세요.';
+    btn.hidden = true; wrap.hidden = true;
+  } else {
+    box.className = 'status-box wait';
+    box.innerHTML = '아직 열람 승인이 없습니다. 아래 버튼을 눌러 승인을 요청해 주세요.';
+    btn.hidden = false; btn.textContent = '열람 승인 요청'; wrap.hidden = false;
+  }
+}
+
+function requestAccess() {
+  var u = state.user; if (!u) return;
+  var btn = $('btn-request'); btn.disabled = true;
+  var ref = db.collection('finance_requests').doc(u.uid);
+  var message = (($('pend-msg') && $('pend-msg').value) || '').trim().slice(0, 200);
+  ref.get().then(function (snap) {
+    if (!snap.exists) {
+      return ref.set({
+        uid: u.uid, email: u.email || '', name: u.displayName || '',
+        message: message, status: 'pending',
+        createdAt: nowTs(), updatedAt: nowTs()
+      });
+    }
+    var cur = snap.data();
+    if (cur.status === 'pending') {
+      toast('이미 승인 요청을 보냈습니다. 관리자가 확인하면 열립니다.');
+      return null;
+    }
+    if (cur.status === 'approved') return null;
+    return ref.update({ status: 'pending', message: message, updatedAt: nowTs() });
+  }).then(function () {
+    toast('열람 승인 요청을 보냈습니다.');
+  }).catch(function (err) {
+    toast('요청을 보내지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  }).then(function () {
+    btn.disabled = false;
+  });
+}
+
+/* ===== 재정 데이터 읽기 ===== */
+function loadFinance() {
+  return Promise.all([
+    db.collection('finance_entries').get(),
+    db.collection('finance_meta').get()
+  ]).then(function (res) {
+    state.entries = res[0].docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+    state.metas = {};
+    res[1].docs.forEach(function (d) { state.metas[d.id] = d.data(); });
+  }).catch(function (err) {
+    state.entries = []; state.metas = {};
+    toast('재정 데이터를 불러오지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  }).then(function () {
+    renderInstTabs();
+    refreshPeriodOptions(true);
+    renderFinance();
+  });
+}
+
+function entriesOf(inst, period) {
+  return state.entries.filter(function (e) {
+    return e.inst === inst && (period === '__all__' || e.period === period);
+  });
+}
+function periodsFor(inst) {
+  var seen = {};
+  state.entries.forEach(function (e) { if (e.inst === inst && e.period) seen[e.period] = 1; });
+  Object.keys(state.metas).forEach(function (k) {
+    var m = state.metas[k];
+    if (m && m.inst === inst && m.period) seen[m.period] = 1;
+  });
+  return Object.keys(seen).sort(function (a, b) { return b.localeCompare(a, 'ko', { numeric: true }); });
+}
+function sortEntries(list) {
+  return list.slice().sort(function (a, b) {
+    var da = a.date || '', dbb = b.date || '';
+    if (da !== dbb) return da < dbb ? -1 : 1;
+    var oa = Number(a.order) || 0, ob = Number(b.order) || 0;
+    if (oa !== ob) return oa - ob;
+    return tsMs(a.createdAt) - tsMs(b.createdAt);
+  });
+}
+function summarize(list) {
+  var s = { carry: 0, income: 0, expense: 0, nIncome: 0, nExpense: 0 };
+  list.forEach(function (e) {
+    var a = Number(e.amount) || 0;
+    if (e.kind === '이월') s.carry += a;
+    else if (e.kind === '수입') { s.income += a; s.nIncome++; }
+    else if (e.kind === '지출') { s.expense += a; s.nExpense++; }
+  });
+  s.balance = s.carry + s.income - s.expense;
+  return s;
+}
+
+function renderInstTabs() {
+  var h = '';
+  INSTS.forEach(function (it) {
+    var sel = it.code === state.inst;
+    h += '<button class="inst-tab" type="button" role="tab" aria-selected="' + (sel ? 'true' : 'false') + '" onclick="setInst(\'' + it.code + '\')">'
+      + '<span class="it-emoji" aria-hidden="true">' + it.emoji + '</span>'
+      + '<span class="it-txt"><span>' + esc(it.name) + '</span><span class="it-sub">' + esc(it.sub) + '</span></span>'
+      + '</button>';
+  });
+  $('inst-tabs').innerHTML = h;
+}
+function setInst(code) {
+  if (state.inst === code) return;
+  state.inst = code;
+  renderInstTabs();
+  refreshPeriodOptions(true);
+  renderFinance();
+  syncAdminForm(false);
+}
+
+function refreshPeriodOptions(reset) {
+  var ps = periodsFor(state.inst);
+  var sel = $('period-select');
+  var cur = state.period;
+  var hasCur = cur === '__all__' || ps.indexOf(cur) >= 0;
+  if (reset || !hasCur) cur = ps.length ? ps[0] : '__all__';
+  state.period = cur;
+  var h = '<option value="__all__">전체 기간</option>';
+  ps.forEach(function (p) {
+    var n = state.entries.filter(function (e) { return e.inst === state.inst && e.period === p; }).length;
+    h += '<option value="' + esc(p) + '">' + esc(p) + (n ? ' (' + n + '건)' : '') + '</option>';
+  });
+  sel.innerHTML = h;
+  sel.value = cur;
+}
+function onPeriodChange(v) {
+  state.period = v;
+  renderFinance();
+}
+
+function tableHtml(list) {
+  if (!list.length) return '<div class="empty">내역이 없습니다.</div>';
+  var h = '<div class="tbl-wrap"><table class="ftable"><thead><tr>'
+    + '<th scope="col">날짜</th><th scope="col">항목</th><th scope="col">비고</th><th scope="col" class="num">금액</th>'
+    + '</tr></thead><tbody>';
+  list.forEach(function (e) {
+    var date = e.date || '';
+    if (state.period === '__all__' && e.period) date = date ? (e.period + ' · ' + date) : e.period;
+    h += '<tr>'
+      + '<td class="c-date">' + esc(date || '-') + '</td>'
+      + '<td class="c-item">' + esc(e.item || '') + '</td>'
+      + '<td class="c-memo">' + esc(e.memo || '') + '</td>'
+      + '<td class="num">' + esc(won(e.amount)) + '</td>'
+      + '</tr>';
+  });
+  h += '</tbody></table></div>';
+  return h;
+}
+function totalHtml(list) {
+  if (!list.length) return '';
+  var sum = 0;
+  list.forEach(function (e) { sum += Number(e.amount) || 0; });
+  return '<div class="tbl-total"><span>합계 (' + list.length + '건)</span><b>' + esc(won(sum)) + '</b></div>';
+}
+
+function renderFinance() {
+  var inst = instOf(state.inst);
+  var list = sortEntries(entriesOf(state.inst, state.period));
+  var s = summarize(list);
+
+  // 요약 카드
+  var c = $('sum-carry'); c.textContent = won(s.carry); c.classList.toggle('neg', s.carry < 0);
+  var inc = $('sum-income'); inc.textContent = won(s.income); inc.classList.toggle('neg', s.income < 0);
+  var exp = $('sum-expense'); exp.textContent = won(s.expense); exp.classList.toggle('neg', s.expense < 0);
+  var bal = $('sum-balance'); bal.textContent = won(s.balance); bal.classList.toggle('neg', s.balance < 0);
+  $('sum-income-c').textContent = s.nIncome + '건';
+  $('sum-expense-c').textContent = s.nExpense + '건';
+
+  // 지출 · 수입 · 이월
+  var exps = list.filter(function (e) { return e.kind === '지출'; });
+  var incs = list.filter(function (e) { return e.kind === '수입'; });
+  var cars = list.filter(function (e) { return e.kind === '이월'; });
+
+  var label = state.period === '__all__' ? '전체 기간' : state.period;
+  $('exp-sub').textContent = label + ' · ' + exps.length + '건';
+  $('exp-table').innerHTML = tableHtml(exps) + totalHtml(exps);
+  $('inc-cnt').textContent = incs.length + '건' + (incs.length ? ' · ' + won(sumOf(incs)) : '');
+  $('inc-table').innerHTML = tableHtml(incs) + totalHtml(incs);
+  $('carry-cnt').textContent = cars.length + '건' + (cars.length ? ' · ' + won(sumOf(cars)) : '');
+  $('carry-table').innerHTML = tableHtml(cars) + totalHtml(cars);
+
+  // 기간 메모 · 최근 갱신
+  var meta = state.period !== '__all__' ? state.metas[state.inst + '__' + state.period] : null;
+  $('period-note').textContent = (meta && meta.note) ? meta.note : '';
+  var latest = 0;
+  list.forEach(function (e) { var t = tsMs(e.updatedAt) || tsMs(e.createdAt); if (t > latest) latest = t; });
+  $('period-updated').textContent = latest ? ('최근 입력 ' + fmtDay(latest, true)) : '';
+}
+function sumOf(list) {
+  var s = 0; list.forEach(function (e) { s += Number(e.amount) || 0; }); return s;
+}
+
+/* ===== 관리자 ===== */
+function setAdminTab(tab) {
+  state.adminTab = tab;
+  ['requests', 'members', 'entries'].forEach(function (t) {
+    $('apanel-' + t).hidden = (t !== tab);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.atab'), function (b) {
+    b.setAttribute('aria-selected', b.getAttribute('data-atab') === tab ? 'true' : 'false');
+  });
+  if (tab === 'entries') syncAdminForm(true);
+  if (tab === 'members') renderMembers();
+  if (tab === 'requests') renderRequests();
+}
+
+function loadAdminData() {
+  return Promise.all([
+    db.collection('finance_requests').get(),
+    db.collection('finance_approved').get()
+  ]).then(function (res) {
+    state.reqs = res[0].docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+    state.members = res[1].docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+  }).catch(function (err) {
+    toast('관리자 목록을 불러오지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  }).then(function () {
+    renderRequests();
+    renderMembers();
+    syncAdminForm(false);
+  });
+}
+
+function renderRequests() {
+  var el = $('adm-requests');
+  var pending = state.reqs.filter(function (r) { return r.status === 'pending'; });
+  var cnt = $('cnt-requests');
+  cnt.textContent = pending.length;
+  cnt.classList.toggle('zero', pending.length === 0);
+  var list = state.reqs.slice().sort(function (a, b) {
+    var pa = a.status === 'pending' ? 0 : 1, pb = b.status === 'pending' ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return tsMs(b.createdAt) - tsMs(a.createdAt);
+  });
+  if (!list.length) { el.innerHTML = '<div class="empty">아직 열람 승인 요청이 없습니다.</div>'; return; }
+  var h = '';
+  list.forEach(function (r) {
+    var st = r.status || 'pending';
+    var badge = st === 'pending' ? '대기 중' : (st === 'approved' ? '승인됨' : '반려됨');
+    var email = r.email ? esc(r.email) : '<span class="hint">이메일 없음 (카카오·네이버 등 간편 로그인 계정)</span>';
+    h += '<div class="req-card">'
+      + '<div class="req-top"><span class="req-name">' + esc(r.name || '이름 없음') + '</span><span class="req-badge ' + st + '">' + badge + '</span></div>'
+      + '<div class="req-meta">이메일 · ' + email + '<br>UID · <code>' + esc(r.id) + '</code><br>요청 · ' + esc(fmtDay(r.createdAt, true)) + (r.updatedAt ? ' · 처리 ' + esc(fmtDay(r.updatedAt, true)) : '') + '</div>'
+      + (r.message ? '<p class="req-msg">' + esc(r.message) + '</p>' : '');
+    if (st === 'pending') {
+      h += '<div class="req-acts"><button class="btn sm danger" type="button" onclick="rejectRequest(\'' + esc(r.id) + '\')">반려</button>'
+        + '<button class="btn sm primary" type="button" onclick="approveRequest(\'' + esc(r.id) + '\')">승인</button></div>';
+    } else if (st === 'rejected') {
+      h += '<div class="req-acts"><button class="btn sm danger" type="button" onclick="deleteRequest(\'' + esc(r.id) + '\')">요청 삭제</button>'
+        + '<button class="btn sm primary" type="button" onclick="approveRequest(\'' + esc(r.id) + '\')">승인</button></div>';
+    } else {
+      h += '<div class="req-acts"><button class="btn sm" type="button" onclick="unapproveMember(\'' + esc(r.id) + '\')">승인 해제</button></div>';
+    }
+    h += '</div>';
+  });
+  el.innerHTML = h;
+}
+
+function reqById(uid) {
+  for (var i = 0; i < state.reqs.length; i++) if (state.reqs[i].id === uid) return state.reqs[i];
+  return null;
+}
+
+function approveRequest(uid) {
+  var r = reqById(uid); if (!r) return;
+  var name = r.name || '';
+  var batch = db.batch();
+  batch.set(db.collection('finance_approved').doc(uid), {
+    uid: uid, email: r.email || '', name: name, source: 'request',
+    approvedAt: nowTs(), approvedBy: state.user.uid
+  });
+  batch.update(db.collection('finance_requests').doc(uid), {
+    status: 'approved', updatedAt: nowTs(), handledBy: state.user.uid
+  });
+  batch.commit().then(function () {
+    toast((name || '회원') + ' 님을 승인했습니다.');
+    return loadAdminData();
+  }).catch(function (err) {
+    toast('승인하지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  });
+}
+
+function rejectRequest(uid) {
+  if (!confirm('이 회원의 열람 요청을 반려할까요?')) return;
+  db.collection('finance_requests').doc(uid).update({
+    status: 'rejected', updatedAt: nowTs(), handledBy: state.user.uid
+  }).then(function () {
+    toast('반려했습니다.');
+    return loadAdminData();
+  }).catch(function (err) {
+    toast('처리하지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  });
+}
+
+function deleteRequest(uid) {
+  if (!confirm('이 요청 기록을 삭제할까요? (회원은 다시 요청할 수 있습니다)')) return;
+  db.collection('finance_requests').doc(uid).delete().then(function () {
+    toast('요청 기록을 삭제했습니다.');
+    return loadAdminData();
+  }).catch(function (err) {
+    toast('삭제하지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  });
+}
+
+function renderMembers() {
+  var el = $('adm-members');
+  var cnt = $('cnt-members');
+  cnt.textContent = state.members.length;
+  cnt.classList.toggle('zero', state.members.length === 0);
+  if (!state.members.length) { el.innerHTML = '<div class="empty">아직 승인된 회원이 없습니다.</div>'; return; }
+  var list = state.members.slice().sort(function (a, b) { return tsMs(b.approvedAt) - tsMs(a.approvedAt); });
+  var h = '<div class="tbl-wrap"><table class="atbl"><thead><tr><th>이름</th><th>이메일</th><th>UID</th><th>승인일</th><th></th></tr></thead><tbody>';
+  list.forEach(function (m) {
+    h += '<tr><td>' + esc(m.name || '-') + '</td><td>' + esc(m.email || '-') + '</td><td><code style="font-size:11px;word-break:break-all">' + esc(m.id) + '</code></td>'
+      + '<td>' + esc(fmtDay(m.approvedAt)) + '</td>'
+      + '<td class="acts"><button class="del" type="button" onclick="unapproveMember(\'' + esc(m.id) + '\')">승인 해제</button></td></tr>';
+  });
+  h += '</tbody></table></div>';
+  el.innerHTML = h;
+}
+
+function unapproveMember(uid) {
+  var m = null;
+  state.members.forEach(function (x) { if (x.id === uid) m = x; });
+  if (!confirm(((m && (m.name || m.email)) || uid) + ' 님의 열람 승인을 해제할까요? 이 계정은 재정 현황을 볼 수 없게 됩니다.')) return;
+  var batch = db.batch();
+  batch.delete(db.collection('finance_approved').doc(uid));
+  if (reqById(uid)) batch.delete(db.collection('finance_requests').doc(uid));
+  batch.commit().then(function () {
+    toast('승인을 해제했습니다.');
+    return loadAdminData();
+  }).catch(function (err) {
+    toast('해제하지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  });
+}
+
+function addMember(e) {
+  if (e) e.preventDefault();
+  var msg = $('adm-add-msg');
+  msg.className = 'fmsg'; msg.textContent = '';
+  var v = ($('adm-add-id').value || '').trim();
+  var nm = ($('adm-add-name').value || '').trim();
+  if (!v) { msg.textContent = '이메일 또는 UID를 입력해 주세요.'; return false; }
+  var uid = '', email = '', name = nm;
+  if (v.indexOf('@') > 0) {
+    var low = v.toLowerCase(), found = null;
+    state.reqs.forEach(function (r) { if ((r.email || '').toLowerCase() === low) found = r; });
+    if (!found) {
+      msg.textContent = '이 이메일로 승인 요청한 기록이 없습니다.\n해당 회원이 /finance/ 에서 "열람 승인 요청"을 누르면 이 목록에 나타나 승인할 수 있습니다.';
+      return false;
+    }
+    uid = found.id; email = found.email || v; if (!name) name = found.name || '';
+  } else {
+    uid = v;
+    if (!/^[A-Za-z0-9:_\-]{6,128}$/.test(uid)) { msg.textContent = 'UID 형식이 올바르지 않습니다. (영문·숫자·:·_·- 6자 이상)'; return false; }
+  }
+  db.collection('finance_approved').doc(uid).set({
+    uid: uid, email: email, name: name, source: 'manual',
+    approvedAt: nowTs(), approvedBy: state.user.uid
+  }).then(function () {
+    var found = reqById(uid);
+    if (found && found.status !== 'approved') {
+      return db.collection('finance_requests').doc(uid).update({ status: 'approved', updatedAt: nowTs(), handledBy: state.user.uid });
+    }
+    return null;
+  }).then(function () {
+    msg.className = 'fmsg ok'; msg.textContent = (name || uid) + ' 님을 승인했습니다.';
+    $('adm-add-id').value = ''; $('adm-add-name').value = '';
+    return loadAdminData();
+  }).catch(function (err) {
+    msg.textContent = '추가하지 못했습니다. (' + ((err && err.code) || 'error') + ')';
+  });
+  return false;
+}
+
+/* ── 재정 데이터 입력 폼 ── */
+function syncAdminForm(forceFromViewer) {
+  var fInst = $('af-inst');
+  if (!fInst || !fInst.options.length) {
+    var o = '';
+    INSTS.forEach(function (it) { o += '<option value="' + it.code + '">' + esc(it.name) + '</option>'; });
+    fInst.innerHTML = o;
+  }
+  if (forceFromViewer) {
+    fInst.value = state.inst;
+    $('af-period').value = state.period === '__all__' ? (periodsFor(state.inst)[0] || '') : state.period;
+    cancelEdit(true);
+  }
+  renderAdminEntries();
+}
+
+function formInst() { return $('af-inst').value || state.inst; }
+function formPeriod() { return ($('af-period').value || '').trim(); }
+
+function onFormInstChange() { cancelEdit(true); renderAdminEntries(); }
+function onFormPeriodChange() { renderAdminEntries(); }
+
+function renderDatalist() {
+  var ps = periodsFor(formInst());
+  var dl = $('af-periods');
+  if (!dl) return;
+  dl.innerHTML = ps.map(function (p) { return '<option value="' + esc(p) + '"></option>'; }).join('');
+}
+
+function renderAdminEntries() {
+  renderDatalist();
+  var inst = formInst(), period = formPeriod();
+  var hint = $('af-list-hint'), el = $('af-list');
+  if (!period) {
+    hint.textContent = '기간을 입력하면 그 기관·기간의 내역이 여기에 나옵니다.';
+    el.innerHTML = '';
+    return;
+  }
+  var list = sortEntries(state.entries.filter(function (e) { return e.inst === inst && e.period === period; }));
+  hint.innerHTML = '<b>' + esc(instName(inst)) + '</b> · <b>' + esc(period) + '</b> · ' + list.length + '건';
+  if (!list.length) { el.innerHTML = '<div class="empty">이 기간에 등록된 내역이 없습니다. 왼쪽에서 첫 항목을 추가해 보세요.</div>'; return; }
+  var h = '<table class="atbl"><thead><tr><th>날짜</th><th>구분</th><th>항목</th><th class="num">금액</th><th>비고</th><th></th></tr></thead><tbody>';
+  list.forEach(function (e) {
+    h += '<tr class="' + (state.editingId === e.id ? 'editing' : '') + '">'
+      + '<td>' + esc(e.date || '-') + '</td>'
+      + '<td><span class="kind-tag ' + esc(e.kind) + '">' + esc(e.kind) + '</span></td>'
+      + '<td>' + esc(e.item || '') + '</td>'
+      + '<td class="num">' + esc(won(e.amount)) + '</td>'
+      + '<td>' + esc(e.memo || '') + '</td>'
+      + '<td class="acts"><button class="edit" type="button" onclick="startEdit(\'' + esc(e.id) + '\')">수정</button><button class="del" type="button" onclick="deleteEntry(\'' + esc(e.id) + '\')">삭제</button></td>'
+      + '</tr>';
+  });
+  h += '</tbody></table>';
+  el.innerHTML = h;
+  // 기간 메모 값
+  var meta = state.metas[inst + '__' + period];
+  if (document.activeElement !== $('af-meta-note')) $('af-meta-note').value = (meta && meta.note) ? meta.note : '';
+}
+
+function entryById(id) {
+  for (var i = 0; i < state.entries.length; i++) if (state.entries[i].id === id) return state.entries[i];
+  return null;
+}
+
+function startEdit(id) {
+  var e = entryById(id); if (!e) return;
+  state.editingId = id;
+  $('af-inst').value = e.inst;
+  $('af-period').value = e.period || '';
+  $('af-date').value = e.date || '';
+  $('af-kind').value = e.kind || '';
+  $('af-item').value = e.item || '';
+  $('af-amount').value = e.amount != null ? String(e.amount) : '';
+  $('af-memo').value = e.memo || '';
+  $('af-title').textContent = '재정 항목 수정';
+  $('af-save').textContent = '수정 저장';
+  $('af-cancel').hidden = false;
+  $('af-msg').textContent = '';
+  renderAdminEntries();
+  var form = $('af-item'); if (form) form.focus();
+}
+
+function cancelEdit(silent) {
+  state.editingId = null;
+  $('af-title').textContent = '재정 항목 추가';
+  $('af-save').textContent = '추가';
+  $('af-cancel').hidden = true;
+  $('af-date').value = ''; $('af-kind').value = ''; $('af-item').value = '';
+  $('af-amount').value = ''; $('af-memo').value = '';
+  $('af-msg').textContent = ''; $('af-msg').className = 'fmsg';
+  if (!silent) renderAdminEntries();
+}
+
+function parseAmount(s) {
+  var t = String(s == null ? '' : s).replace(/[,₩\s원]/g, '');
+  if (t === '') return NaN;
+  if (/^\(.*\)$/.test(t)) t = '-' + t.slice(1, -1);
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+  return Math.round(Number(t));
+}
+
+function saveEntry() {
+  var msg = $('af-msg');
+  msg.className = 'fmsg'; msg.textContent = '';
+  var inst = formInst(), period = formPeriod();
+  var date = $('af-date').value || '';
+  var kind = $('af-kind').value || '';
+  var item = ($('af-item').value || '').trim();
+  var amount = parseAmount($('af-amount').value);
+  var memo = ($('af-memo').value || '').trim();
+  if (!period) { msg.textContent = '기간을 입력해 주세요. (예: 2026-12 4주)'; return; }
+  if (KINDS.indexOf(kind) < 0) { msg.textContent = '구분을 이월 · 수입 · 지출 중에서 골라 주세요.'; return; }
+  if (!item) { msg.textContent = '항목을 입력해 주세요.'; return; }
+  if (isNaN(amount)) { msg.textContent = '금액은 숫자로 입력해 주세요. (예: 120000)'; return; }
+  var base = { inst: inst, period: period, date: date, kind: kind, item: item, amount: amount, memo: memo, updatedAt: nowTs() };
+  var p;
+  if (state.editingId) {
+    p = db.collection('finance_entries').doc(state.editingId).update(base);
+  } else {
+    base.createdAt = nowTs(); base.createdBy = state.user.uid;
+    p = db.collection('finance_entries').add(base);
+  }
+  $('af-save').disabled = true;
+  p.then(function () {
+    msg.className = 'fmsg ok'; msg.textContent = state.editingId ? '수정했습니다.' : '추가했습니다.';
+    state.editingId = null;
+    $('af-title').textContent = '재정 항목 추가';
+    $('af-save').textContent = '추가';
+    $('af-cancel').hidden = true;
+    $('af-date').value = ''; $('af-kind').value = ''; $('af-item').value = ''; $('af-amount').value = ''; $('af-memo').value = '';
+    return loadFinance().then(function () {
+      // 뷰어 기간이 비어 있으면 방금 넣은 기간을 보여 준다
+      if (state.period === '__all__' || state.period !== period) { state.period = period; refreshPeriodOptions(false); renderFinance(); }
+      return loadAdminData();
+    });
+  }).catch(function (err) {
+    msg.textContent = '저장하지 못했습니다. (' + ((err && err.code) || 'error') + ')';
+  }).then(function () { $('af-save').disabled = false; });
+}
+
+function deleteEntry(id) {
+  var e = entryById(id); if (!e) return;
+  if (!confirm('「' + (e.item || '항목') + '」 ' + won(e.amount) + ' 을 삭제할까요?')) return;
+  db.collection('finance_entries').doc(id).delete().then(function () {
+    toast('삭제했습니다.');
+    if (state.editingId === id) cancelEdit(true);
+    return loadFinance().then(function () { return loadAdminData(); });
+  }).catch(function (err) {
+    toast('삭제하지 못했습니다. (' + ((err && err.code) || 'error') + ')');
+  });
+}
+
+function saveMeta() {
+  var msg = $('af-meta-msg');
+  msg.className = 'fmsg'; msg.textContent = '';
+  var inst = formInst(), period = formPeriod();
+  var note = ($('af-meta-note').value || '').trim();
+  if (!period) { msg.textContent = '기간을 먼저 입력해 주세요.'; return; }
+  var id = inst + '__' + period;
+  db.collection('finance_meta').doc(id).set({ inst: inst, period: period, note: note, updatedAt: nowTs() }, { merge: true }).then(function () {
+    msg.className = 'fmsg ok'; msg.textContent = '기간 메모를 저장했습니다.';
+    return loadFinance().then(function () { renderAdminEntries(); });
+  }).catch(function (err) {
+    msg.textContent = '저장하지 못했습니다. (' + ((err && err.code) || 'error') + ')';
+  });
+}
+
+/* ── CSV / 표 붙여넣기 ── */
+function splitCsvLine(line, delim) {
+  var out = [], cell = '', inQ = false;
+  for (var i = 0; i < line.length; i++) {
+    var ch = line[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') { cell += '"'; i++; } else inQ = false;
+      } else cell += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === delim) { out.push(cell); cell = ''; }
+      else cell += ch;
+    }
+  }
+  out.push(cell);
+  return out;
+}
+
+function parseCsvText(text, defaultPeriod) {
+  var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  var rows = [], errors = [];
+  for (var i = 0; i < lines.length; i++) {
+    var line = lines[i];
+    if (!line || !line.trim()) continue;
+    var delim = line.indexOf('\t') >= 0 ? '\t' : ',';
+    var c = splitCsvLine(line, delim).map(function (x) { return String(x).trim(); });
+    if (c.every(function (x) { return x === ''; })) continue;
+    // 제목 줄 건너뛰기
+    if ((c[0] && c[0].indexOf('기간') >= 0) || (c[2] && c[2].indexOf('구분') >= 0 && c[4] && c[4].indexOf('금액') >= 0)) continue;
+    var lineNo = i + 1;
+    if (c.length < 5) { errors.push(lineNo + '번째 줄: 열이 부족합니다 (' + c.length + '칸). 기간,날짜,구분,항목,금액,비고 순서로 넣어 주세요.'); continue; }
+    var period = (c[0] || defaultPeriod || '').trim();
+    var date = (c[1] || '').trim();
+    var kind = (c[2] || '').trim();
+    var item = (c[3] || '').trim();
+    var amount = parseAmount(c[4]);
+    var memo = (c[5] || '').trim();
+    var bad = [];
+    if (!period) bad.push('기간 없음');
+    if (KINDS.indexOf(kind) < 0) bad.push('구분은 이월/수입/지출 (' + (kind || '비어 있음') + ')');
+    if (!item) bad.push('항목 없음');
+    if (isNaN(amount)) bad.push('금액이 숫자가 아님 (' + (c[4] || '비어 있음') + ')');
+    if (bad.length) { errors.push(lineNo + '번째 줄: ' + bad.join(', ')); continue; }
+    rows.push({ period: period, date: date, kind: kind, item: item, amount: amount, memo: memo });
+  }
+  return { rows: rows, errors: errors };
+}
+
+function importCsv() {
+  var msg = $('af-csv-msg');
+  msg.className = 'fmsg'; msg.textContent = '';
+  var text = $('af-csv').value || '';
+  if (!text.trim()) { msg.textContent = '붙여넣은 내용이 없습니다.'; return; }
+  var inst = formInst();
+  var parsed = parseCsvText(text, formPeriod());
+  if (parsed.errors.length) {
+    msg.textContent = '반영하지 않았습니다. 아래 줄을 고친 뒤 다시 시도해 주세요.\n' + parsed.errors.slice(0, 8).join('\n') + (parsed.errors.length > 8 ? '\n… 외 ' + (parsed.errors.length - 8) + '건' : '');
+    return;
+  }
+  if (!parsed.rows.length) { msg.textContent = '해석된 행이 없습니다. 구분(이월/수입/지출)과 금액을 확인해 주세요.'; return; }
+  var first = parsed.rows[0].period, last = parsed.rows[parsed.rows.length - 1].period;
+  var per = first === last ? first : (first + ' ~ ' + last);
+  if (!confirm(parsed.rows.length + '건을 「' + instName(inst) + '」 · ' + per + ' 에 추가합니다. 진행할까요?')) return;
+  var chunks = [];
+  for (var i = 0; i < parsed.rows.length; i += 400) chunks.push(parsed.rows.slice(i, i + 400));
+  var done = 0;
+  var chain = Promise.resolve();
+  chunks.forEach(function (chunk) {
+    chain = chain.then(function () {
+      var batch = db.batch();
+      chunk.forEach(function (r, idx) {
+        var ref = db.collection('finance_entries').doc();
+        batch.set(ref, {
+          inst: inst, period: r.period, date: r.date, kind: r.kind, item: r.item,
+          amount: r.amount, memo: r.memo, order: done + idx,
+          createdAt: nowTs(), updatedAt: nowTs(), createdBy: state.user.uid
+        });
+      });
+      return batch.commit().then(function () { done += chunk.length; });
+    });
+  });
+  chain.then(function () {
+    msg.className = 'fmsg ok'; msg.textContent = done + '건을 반영했습니다.';
+    $('af-csv').value = '';
+    var target = parsed.rows[0].period;
+    return loadFinance().then(function () {
+      if (periodsFor(state.inst).indexOf(target) >= 0) { state.period = target; refreshPeriodOptions(false); renderFinance(); }
+      return loadAdminData();
+    });
+  }).catch(function (err) {
+    msg.textContent = '반영하다 문제가 생겼습니다. (' + ((err && err.code) || 'error') + ') 지금까지 ' + done + '건 저장됨 — 목록을 확인해 주세요.';
+    loadFinance().then(function () { return loadAdminData(); });
+  });
+}
+
+/* ===== 시작 ===== */
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>

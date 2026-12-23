@@ -615,6 +615,9 @@ function showOnly(id) {
   ['gate-loading', 'gate-login', 'gate-pending', 'view-finance'].forEach(function (x) {
     var el = $(x); if (el) el.hidden = (x !== id);
   });
+  // 관리자 도구는 승인된 관리자가 재정 화면을 볼 때만 보인다
+  var ap = $('admin-panel');
+  if (ap && id !== 'view-finance') ap.hidden = true;
 }
 function showFatal(msg) {
   showOnly('gate-loading');

@@ -11,7 +11,7 @@ Cloud Firestore 보안 규칙이 승인된 계정에만 문서를 내려 준다.
 | 보안 규칙 | `documents/sky-fragrance-site/firestore.rules` (`firebase.json`에 연결) |
 | Firebase 프로젝트 | `sky-fragrance-church` (Spark 무료, Auth는 기존 구성 그대로) |
 | Firestore | `(default)` · `asia-northeast3`(서울) · Standard · 프로덕션 모드 |
-| 규칙 배포(2026-12-23) | ruleset `ec06b1dc-734a-450d-aa6a-e1a99cf265c4` → release `cloud.firestore` |
+| 규칙 배포(2026-12-23) | release `cloud.firestore` → ruleset `692378ee-d1e5-4030-be8f-c42b4d4cbdf1` (`scripts/deploy_finance_rules.py`) |
 | 재정 정리용 구글 시트(비공개) | `순천하늘향기교회_3기관_재정현황` — https://docs.google.com/spreadsheets/d/1Pdu9bbVvKkKehUiDlFNrxoFLevIf15acaC-1HJFlhq4/edit |
 
 ## 1. Firestore 데이터 구조

@@ -151,7 +151,23 @@ var SF_DEFAULT_VIEW = 'mobile';
     border-bottom: 1px solid var(--line);
   }
   @media (prefers-color-scheme: dark) {
-    .site-header { background: var(--header-glass); }
+    /* 다크 모드에서도 헤더만은 밝은 배경 유지 — 먹빛 캘리그라피 교회명이 밝은 바탕 위에서 또렷하게 */
+    .site-header {
+      --surface: #ffffff;
+      --surface-soft: #f3efe4;
+      --surface-glass: rgba(255, 255, 255, 0.90);
+      --header-glass: rgba(250, 247, 240, 0.96);
+      --ink: #17222c;
+      --ink-muted: #44524a;
+      --ink-faint: #6b7770;
+      --line: #e2ddd2;
+      --brand: #1f5a44;
+      --brand-deep: #15402f;
+      --brand-soft: #e4eee7;
+      --accent: #b48a2c;
+      background: var(--header-glass);
+      border-bottom-color: #e2ddd2;
+    }
   }
   .header-inner {
     max-width: 1120px; margin: 0 auto;
@@ -169,7 +185,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   .brand-mark img { display: block; height: 46px; width: auto; }
   /* 브랜드 로고: 교회 캘리그라피 원본(사람을 세우는 공동체 / 순천하늘향기교회)을 픽셀 그대로 추출한 PNG.
-     밝은 헤더에는 먹빛(dark), 다크 모드에서는 <picture>가 아이보리(light) 버전으로 바꿔 끼운다. */
+     헤더는 다크 모드에서도 밝은 바탕이라 딥 잉크 네이비 먹빛 버전 한 장으로 쓴다. */
   .brand-logo { display: block; flex-shrink: 0; height: 58px; }
   .brand-logo img { display: block; height: 58px; width: auto; max-width: 100%; object-fit: contain; }
   @media (max-width: 560px) {
@@ -2048,10 +2064,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <span class="brand-mark" aria-hidden="true">
         <img src="../images/pck-mark.png" alt="" width="30" height="46">
       </span>
-      <picture class="brand-logo">
-        <source media="(prefers-color-scheme: dark)" srcset="../images/church-calli-logo-light.png?v=20261224">
-        <img src="../images/church-calli-logo-dark.png?v=20261224" alt="사람을 세우는 공동체 순천하늘향기교회" width="1274" height="499" decoding="async">
-      </picture>
+      <span class="brand-logo"><img src="../images/church-calli-logo-dark.png?v=20261224b" alt="사람을 세우는 공동체 순천하늘향기교회" width="1304" height="453" decoding="async"></span>
     </button>
 
     <nav class="nav-desktop" aria-label="주 메뉴">

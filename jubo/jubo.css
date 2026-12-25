@@ -212,7 +212,7 @@ details.video > summary::after, details.more > summary::after {
   content: "＋"; margin-left: auto; font-size: 15px; color: var(--gold-dark); font-weight: 800;
 }
 details.video[open] > summary::after, details.more[open] > summary::after { content: "－"; }
-details.video video { display: block; width: 100%; background: #000; }
+details.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
 details.video .video-links { padding: 10px 14px 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 
 .btn {

@@ -2402,15 +2402,18 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('col5')"><span class="post-date">연혁</span><span class="post-txt">2016년 1월 순천 용당동에서 시작된 하늘향기의 발걸음</span></button></li>
         </ul>
         <div class="card-fill">
-          <div class="cf-head"><span class="cf-tag">필독</span>이 달의 필독서 · 대림절 묵상집</div>
-          <p class="cf-sub">대림절을 하루 한 장씩 묵상하며 다시 오실 주님을 기다립니다.</p>
+          <div class="cf-head"><span class="cf-tag">필독</span>이 달의 필독서 · 인생을 만나다</div>
+          <p class="cf-sub">《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》 · 조재욱 지음 · 두란노<br>인생의 부조리·무기력·텅 빈 마음·고통·불안·방황·분노 속에 찾아오시는 예수님을 만납니다.</p>
           <ul class="cf-list">
-            <li>나를 지키기 위한 거리 두기</li>
-            <li>주사바늘보다 무서운 것</li>
-            <li>도로 위의 정신, 가정 안의 행복선</li>
-            <li>3천 명의 아이들을 품은 어머니</li>
+            <li>1장 부조리한 인생에서 예수를 만나다</li>
+            <li>2장 무기력한 인생에서 예수를 만나다</li>
+            <li>3장 텅 빈 인생에서 예수를 만나다</li>
+            <li>4장 고통스러운 인생에서 예수를 만나다</li>
+            <li>5장 불안한 인생에서 예수를 만나다</li>
+            <li>6장 길 잃은 인생에서 예수를 만나다</li>
+            <li>7장 분노 가득한 인생에서 예수를 만나다</li>
           </ul>
-          <button class="cf-btn ghost" type="button" onclick="openPost('letter')">기도편지에서 칼럼 읽기</button>
+          <button class="cf-btn ghost" type="button" onclick="goLetter()">이 달의 필독서 자세히 보기</button>
         </div>
         <button class="card-foot" type="button" onclick="goTab('about')">하늘향기 칼럼 전체 보기 <span aria-hidden="true">›</span></button>
       </article>
@@ -3297,10 +3300,16 @@ var SF_DEFAULT_VIEW = 'mobile';
 
       <h3 class="camp-sec-title">이 달의 필독서 · 칼럼</h3>
       <div class="prayer-box">
-        <h4>이 달의 필독서 — 대림절 묵상집</h4>
+        <h4>이 달의 필독서 — 인생을 만나다 (조재욱 · 두란노)</h4>
         <ul>
-          <li>“대림절은 내가 바라는 메시야를 기다리는 절기가 아니라, 하나님이 보내시는 메시야를 있는 그대로 맞이하는 시간입니다.”</li>
-          <li>‘한 문장’을 품고 하루를 시작하며 복음의 핵심을 온종일 마음에 되새겨 봅니다.</li>
+          <li><strong>《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》</strong> · 조재욱 지음 · 두란노 (2024.12.11 초판)<br>“많은 사람이 예수님에 대해서 알고 있지만 예수님을 모릅니다.” — 알면서도 정작 모르는 예수님을, 인생의 일곱 가지 순간에 찾아오시는 예수님으로 만나게 합니다.</li>
+          <li><strong>1장 부조리한 인생에서 예수를 만나다</strong> (p.21) — 사마리아 여인 · 요한복음 4:7~26. 시지프의 바위처럼 되풀이되는 삶, 무거운 물동이 같은 인생 한가운데로 찾아오셔서 “생수”를 주시는 예수님</li>
+          <li><strong>2장 무기력한 인생에서 예수를 만나다</strong> (p.55) — 베데스다 연못의 38년 병자 · 요한복음 5:1~20. “네가 낫고 싶으냐?” 잘못된 소망의 자리에서 일어나라고 말씀하시는 예수님</li>
+          <li><strong>3장 텅 빈 인생에서 예수를 만나다</strong> (p.91) — 베드로 · 누가복음 5:1~11. 밤새 수고하고도 아무것도 잡지 못한 손에 “깊은 데로 나가 그물을 내려라” 하시는 예수님</li>
+          <li><strong>4장 고통스러운 인생에서 예수를 만나다</strong> (p.129) — 회당장 야이로와 12년 혈루증 여인 · 마가복음 5:21~43. 고통 가운데로 기꺼이 내려오셔서 “두려워하지 말고 믿기만 하여라” 하시는 예수님</li>
+          <li><strong>5장 불안한 인생에서 예수를 만나다</strong> (p.169) — 니고데모 · 요한복음 3:1~15. “다시 태어나는 것 말고 답이 없다” — 십자가 앞에서 흔들리지 않는 정체성을 주시는 예수님</li>
+          <li><strong>6장 길 잃은 인생에서 예수를 만나다</strong> (p.209) — 광야의 무리 · 마가복음 6:30~44. 목자 없는 양 같은 우리에게 참된 목자로 오셔서 가르치고 먹이시며 “내가 생명의 빵이다” 하시는 예수님</li>
+          <li><strong>7장 분노 가득한 인생에서 예수를 만나다</strong> (p.243) — 바울(사울) · 사도행전 9:1~29. 다마스쿠스에서 자기중심적 신념이 사랑과 섬김의 신념으로 바뀌는 회복</li>
         </ul>
       </div>
       <div class="prayer-box" style="margin-top: 10px;">
@@ -3602,7 +3611,7 @@ const POSTS = {
     html: '<div class="rc-camp">'
       + '<p class="rc-verse">할렐루야! 어느덧 한 해의 마지막 달, 12월입니다. 한 해 동안 보이지 않는 곳에서도 쉬지 않고 일하시며 모든 계절을 신실하게 이끄신 하나님의 은혜와 성탄의 기쁨, 평강이 동역자 여러분의 가정과 삶의 터전 위에 가득하기를 기도합니다.</p>'
       + '<p><strong>12월 기도제목</strong><br>· 순천어깨동무학교 — 교육청 등록기관 정비, 2027년 우수프로그램 등록과 신입생 모집<br>· 믿음의 세대 — 제16차 겨울 청소년 캠프 RE-STORE 준비와 임원·스텝들의 홍보 사역<br>· 순천하늘향기교회 — 가족교회로 다음세대를 섬기며 선교를 후원하는 공동체<br>· 함께 — 순천노회 교육훈련부 사역, 동역 사역자들과 가정</p>'
-      + '<p><strong>이 달의 필독서</strong> 대림절 묵상집 · <strong>칼럼</strong> 나를 지키기 위한 거리 두기 / 주사바늘 보다 무서운 것 / 도로 위의 정신, 가정 안의 행복선 / 3천 명의 아이들을 품은 어머니</p>'
+      + '<p><strong>이 달의 필독서</strong> 인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들 (조재욱 · 두란노) · <strong>칼럼</strong> 나를 지키기 위한 거리 두기 / 주사바늘 보다 무서운 것 / 도로 위의 정신, 가정 안의 행복선 / 3천 명의 아이들을 품은 어머니</p>'
       + '<div class="rc-actions"><a class="camp-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
       + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
       + '</div>'

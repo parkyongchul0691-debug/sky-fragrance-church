@@ -1620,6 +1620,28 @@ var SF_DEFAULT_VIEW = 'auto';
   .cf-quote { margin: 7px 0 0; padding: 7px 9px; border-radius: 8px; background: var(--surface); border-left: 3px solid var(--accent); font-size: 10.8px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
   .cf-quote span { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; color: var(--brand); }
 
+  /* 이 달의 필독서 표지 (2026-12) */
+  .cf-book { display: flex; gap: 11px; align-items: flex-start; margin-top: 6px; }
+  .cf-book-cover { flex: none; width: 92px; height: auto; aspect-ratio: 440 / 721; display: block;
+                   border-radius: 3px 7px 7px 3px; background: #16120d;
+                   box-shadow: 0 3px 8px rgba(18, 26, 21, .25), 0 0 0 1px rgba(18, 26, 21, .08); }
+  .cf-book .cf-sub { flex: 1; min-width: 0; margin: 0; }
+  .book-detail { display: flex; gap: 15px; align-items: flex-start; }
+  .book-detail-cover { flex: none; width: 104px; height: auto; aspect-ratio: 440 / 721; display: block;
+                       border-radius: 4px 8px 8px 4px; background: #16120d;
+                       box-shadow: 0 3px 10px rgba(18, 26, 21, .25), 0 0 0 1px rgba(18, 26, 21, .08); }
+  .book-detail-body { flex: 1; min-width: 0; }
+  /* 좁은 화면에서는 표지를 제목 왼쪽에 띄워 목록 줄이 좁아지지 않게 한다 */
+  @media (max-width: 560px) {
+    .book-detail { display: block; }
+    .book-detail::after { content: ""; display: block; clear: both; }
+    .book-detail-cover { float: left; width: 66px; margin: 2px 12px 6px 0; }
+  }
+  html[data-view="mobile"] .cf-book-cover { width: 88px; }
+  html[data-view="mobile"] .book-detail { display: block; }
+  html[data-view="mobile"] .book-detail::after { content: ""; display: block; clear: both; }
+  html[data-view="mobile"] .book-detail-cover { float: left; width: 66px; margin: 2px 12px 6px 0; }
+
   /* ===== 선교 동역자 기도편지 (2026-12-11) ===== */
   .ml-fill { padding: 9px 10px 8px; }
   .ml-count { margin-left: 2px; padding: 0 5px; border-radius: 999px; background: var(--accent-soft); color: var(--brand-deep); font-size: 9px; font-weight: 800; }
@@ -2403,7 +2425,10 @@ var SF_DEFAULT_VIEW = 'auto';
         </ul>
         <div class="card-fill">
           <div class="cf-head"><span class="cf-tag">필독</span>이 달의 필독서 · 인생을 만나다</div>
-          <p class="cf-sub">《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》<br>조재욱 지음 · 두란노<br>인생의 부조리·무기력·텅 빈 마음·고통·불안·방황·분노 속에 찾아오시는 예수님을 만납니다.</p>
+          <div class="cf-book">
+            <img class="cf-book-cover" src="images/monthly-book-2026-12.jpg" alt="《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》 표지 — 조재욱 지음 · 두란노" width="440" height="721" loading="lazy" decoding="async">
+            <p class="cf-sub">《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》<br>조재욱 지음 · 두란노<br>인생의 부조리·무기력·텅 빈 마음·고통·불안·방황·분노 속에 찾아오시는 예수님을 만납니다.</p>
+          </div>
           <ul class="cf-list">
             <li>1장 부조리한 인생에서 예수를 만나다</li>
             <li>2장 무기력한 인생에서 예수를 만나다</li>
@@ -3299,7 +3324,9 @@ var SF_DEFAULT_VIEW = 'auto';
       </div>
 
       <h3 class="camp-sec-title">이 달의 필독서 · 칼럼</h3>
-      <div class="prayer-box">
+      <div class="prayer-box book-detail">
+        <img class="book-detail-cover" src="images/monthly-book-2026-12.jpg" alt="《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》 표지 — 조재욱 지음 · 두란노" width="440" height="721" loading="lazy" decoding="async">
+        <div class="book-detail-body">
         <h4>이 달의 필독서 — 인생을 만나다 (조재욱 · 두란노)</h4>
         <ul>
           <li><strong>《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》</strong> · 조재욱 지음 · 두란노 (2024.12.11 초판)<br>“많은 사람이 예수님에 대해서 알고 있지만 예수님을 모릅니다.” — 알면서도 정작 모르는 예수님을, 인생의 일곱 가지 순간에 찾아오시는 예수님으로 만나게 합니다.</li>
@@ -3311,6 +3338,7 @@ var SF_DEFAULT_VIEW = 'auto';
           <li><strong>6장 길 잃은 인생에서 예수를 만나다</strong> (p.209) — 광야의 무리 · 마가복음 6:30~44. 목자 없는 양 같은 우리에게 참된 목자로 오셔서 가르치고 먹이시며 “내가 생명의 빵이다” 하시는 예수님</li>
           <li><strong>7장 분노 가득한 인생에서 예수를 만나다</strong> (p.243) — 바울(사울) · 사도행전 9:1~29. 다마스쿠스에서 자기중심적 신념이 사랑과 섬김의 신념으로 바뀌는 회복</li>
         </ul>
+        </div>
       </div>
       <div class="prayer-box" style="margin-top: 10px;">
         <h4>12월 칼럼 · 오늘의 명언</h4>

@@ -2043,6 +2043,12 @@ var SF_DEFAULT_VIEW = 'auto';
   .bh-cover { position: relative; aspect-ratio: 3 / 4.15; border-radius: 2px 7px 7px 2px; padding: 9px 7px 8px 12px; color: #f4ecd9; background: linear-gradient(155deg, #2a4b3b 0%, #1b3a2d 52%, #102520 100%); box-shadow: 0 6px 14px rgba(20, 35, 28, 0.22); display: flex; flex-direction: column; overflow: hidden; }
   .bh-cover i { font-style: normal; font-size: 6.5px; letter-spacing: 0.18em; color: rgba(244, 236, 217, 0.58); }
   .bh-cover span { margin-top: auto; font-family: "Nanum Myeongjo", "Hahmlet", Georgia, serif; font-size: 11px; line-height: 1.35; word-break: keep-all; }
+
+  /* 실제 표지 이미지 (books.json 의 cover 필드) */
+  .bk-cover-img { display: block; width: 100%; height: auto; border-radius: 3px 8px 8px 3px; background: #fff;
+                  box-shadow: 0 10px 22px rgba(20, 35, 28, 0.26), 0 0 0 1px rgba(20, 35, 28, 0.10); }
+  .bh-cover-img { display: block; width: 100%; height: auto; border-radius: 2px 6px 6px 2px; background: #fff;
+                  box-shadow: 0 6px 14px rgba(20, 35, 28, 0.22), 0 0 0 1px rgba(20, 35, 28, 0.10); }
   .bh-kicker { display: block; font-size: 11px; font-weight: 800; color: var(--accent); }
   .bh-title { display: block; margin-top: 1px; font-family: "Nanum Myeongjo", "Hahmlet", Georgia, serif; font-size: 17px; line-height: 1.3; }
   .bh-sub { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: var(--ink-muted); }
@@ -4679,6 +4685,7 @@ window.addEventListener('load', function () {
 (function () {
   var SFB = window.SF_BOOKS || null;
   var SRC = 'data/books.json';
+  var ASSET_BASE = ''; /* 표지 이미지 등 사이트 자산 경로 접두 (m/ 페이지는 '../') */
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -4686,7 +4693,20 @@ window.addEventListener('load', function () {
   }
   function num(n) { return n < 10 ? '0' + n : String(n); }
 
+  function coverSrc(b) {
+    if (!b.cover) return '';
+    var name = String(b.cover).split('/').pop();
+    /* 미니앱: 내장 이미지 맵(IMG)에 같은 이름이 있으면 그 data URL 을 쓴다 */
+    if (typeof IMG !== 'undefined' && IMG && IMG[name]) return IMG[name];
+    return (typeof ASSET_BASE === 'string' ? ASSET_BASE : '') + b.cover;
+  }
+
   function cover(b, full) {
+    var src = coverSrc(b);
+    if (src) {
+      var cls = full ? 'bk-cover-img' : 'bh-cover-img';
+      return '<img class="' + cls + '" src="' + esc(src) + '" alt="《' + esc(b.title) + '》 책 표지" loading="lazy" decoding="async">';
+    }
     if (!full) {
       return '<div class="bh-cover" aria-hidden="true"><i>BOOK ' + num(b.no) + '</i><span>' + esc(b.title) + '</span></div>';
     }

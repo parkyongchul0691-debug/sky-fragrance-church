@@ -77,9 +77,9 @@ var SF_DEFAULT_VIEW = 'mobile';
     --shadow: 0 4px 18px rgba(31, 42, 36, 0.06);
     --radius: 16px;
 
-    /* ===== 성탄절 배경 (2026.12 성탄 시즌) ===== */
-    --page-bg-img: url("../images/christmas-bg.jpg?v=2");
-    --page-bg-img-narrow: url("../images/christmas-bg-mobile.jpg?v=2");
+    /* ===== 송구영신·새해 배경 (2026→2027) ===== */
+    --page-bg-img: url("../images/newyear-2027-bg.jpg?v=20261226");
+    --page-bg-img-narrow: url("../images/newyear-2027-bg-mobile.jpg?v=20261226");
     --page-veil: radial-gradient(130% 100% at 50% 46%, rgba(255, 252, 245, 0) 38%, rgba(26, 22, 10, 0.16) 100%), linear-gradient(180deg, rgba(246, 244, 238, 0.10) 0%, rgba(246, 244, 238, 0.00) 24%, rgba(246, 244, 238, 0.06) 64%, rgba(246, 244, 238, 0.22) 100%);
     --page-veil-narrow: radial-gradient(120% 90% at 50% 44%, rgba(255, 252, 245, 0) 34%, rgba(26, 22, 10, 0.12) 100%), linear-gradient(180deg, rgba(246, 244, 238, 0.06) 0%, rgba(246, 244, 238, 0.00) 22%, rgba(246, 244, 238, 0.04) 62%, rgba(246, 244, 238, 0.18) 100%);
     --surface-glass: rgba(255, 255, 255, 0.88);
@@ -103,7 +103,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       --hero-overlay: rgba(12, 18, 15, 0.65);
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 
-      /* 성탄절 배경 · 다크 모드 */
+      /* 송구영신·새해 배경 · 다크 모드 */
       --page-veil: radial-gradient(130% 100% at 50% 46%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.30) 100%), linear-gradient(180deg, rgba(14, 19, 16, 0.44) 0%, rgba(14, 19, 16, 0.30) 30%, rgba(14, 19, 16, 0.50) 70%, rgba(14, 19, 16, 0.66) 100%);
       --page-veil-narrow: radial-gradient(120% 90% at 50% 44%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.26) 100%), linear-gradient(180deg, rgba(14, 19, 16, 0.34) 0%, rgba(14, 19, 16, 0.22) 30%, rgba(14, 19, 16, 0.40) 70%, rgba(14, 19, 16, 0.56) 100%);
       --surface-glass: rgba(30, 37, 33, 0.88);
@@ -119,7 +119,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  /* ===== 성탄절 배경 (2026.12) : body 뒤에 고정 레이어로 깔아 스크롤해도 제자리 ===== */
+  /* ===== 송구영신·새해 배경 (2026→2027) : body 뒤에 고정 레이어로 깔아 스크롤해도 제자리 ===== */
   body { background-color: transparent; }
   body::before {
     content: "";
@@ -131,7 +131,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     background-size: cover, cover;
     pointer-events: none;
   }
-  /* 좁은 화면: 세로형 성탄 배경 */
+  /* 좁은 화면: 세로형 송구영신·새해 배경 */
   @media (max-width: 640px) {
     body::before { background-image: var(--page-veil-narrow), var(--page-bg-img-narrow); }
   }
@@ -294,7 +294,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     overflow: hidden;
   }
 
-  /* 좁은 화면·모바일 버전: 히어로에서도 성탄 사진이 은은하게 비치도록 */
+  /* 좁은 화면·모바일 버전: 히어로에서도 송구영신·새해 배경 사진이 은은하게 비치도록 */
   @media (max-width: 640px) {
     .hero {
       background:
@@ -311,7 +311,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       linear-gradient(135deg, rgba(14, 30, 21, 0.64) 0%, rgba(24, 46, 32, 0.54) 54%, rgba(52, 46, 26, 0.62) 100%),
       var(--page-bg-img) center 26% / cover no-repeat;
   }
-  /* 성탄 배경과 부드럽게 이어지는 히어로 하단 */
+  /* 송구영신·새해 배경과 부드럽게 이어지는 히어로 하단 */
   .hero::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
     background: linear-gradient(90deg, rgba(255, 226, 168, 0) 0%, rgba(255, 226, 168, 0.55) 50%, rgba(255, 226, 168, 0) 100%);
@@ -367,7 +367,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     background: rgba(255,255,255,0.4); transition: width .2s, background .2s;
   }
   .hero-dot.active { width: 22px; background: #fff; }
-  /* 성탄 사진이 진하게 비치는 만큼 흰 글씨에 옅은 그림자를 더한다 */
+  /* 배경 사진이 진하게 비치는 만큼 흰 글씨에 옅은 그림자를 더한다 */
   .hero-title, .hero-desc { text-shadow: 0 1px 14px rgba(6, 14, 10, 0.55); }
 
   /* Main Container */
@@ -2181,7 +2181,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <div class="qg-facts">
         <span class="qg-fact">🕘 주일 오전 10:40 · 목요열린예배 오후 7:30</span>
         <button class="qg-fact ghost" type="button" onclick="copyAddress(this)">📍 전남 순천시 삼산로 102 송암빌딩 3층 <b>복사</b></button>
-        <a class="qg-fact ghost" href="tel:07048437505">☎ 070-4843-7505</a>
+        <a class="qg-fact ghost" href="tel:01066442326">☎ 010-6644-2326</a>
       </div>
       <div class="qg-links">
         <button class="qg-link hot" type="button" onclick="goTab('bulletin')"><span class="ico" aria-hidden="true">📖</span>이번 주 주보</button>
@@ -2250,7 +2250,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('sermon3')"><span class="post-date">12.13</span><span class="post-txt">낮아짐 속에 숨겨진 하나님의 영광 · 대림절 셋째 주일</span></button></li>
           <li><button class="post-item" onclick="openPost('sermon4')"><span class="post-date">11.29</span><span class="post-txt">내려놓고 올라타라! · 대림절 첫째 주일</span></button></li>
         </ul>
-        <!-- 이번 주 예배 영상 (설교 오디오·PPT MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
+        <!-- 이번 주 예배 영상 (설교 요약 인포그래픽·BGM MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
         <div class="yt-sec">
           <div class="yt-sec-head">
             <span class="yt-brand"><span aria-hidden="true">🎬</span>이번 주 예배 영상</span>
@@ -2258,15 +2258,15 @@ var SF_DEFAULT_VIEW = 'mobile';
           </div>
           <!-- 다음 주에는 아래 동영상 파일·포스터 파일과 제목·날짜만 바꾸면 됩니다 -->
           <div class="yt-lead">
-            <video controls playsinline preload="metadata" poster="../files/sunday-worship-2026-12-27-poster.jpg?v=20261227" width="1920" height="1080" aria-label="2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21) — 예배용 15장 PPT와 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상">
-              <source src="../files/sunday-worship-2026-12-27.mp4" type="video/mp4">
-              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/sunday-worship-2026-12-27.mp4" target="_blank" rel="noopener">영상 파일 열기</a>
+            <video controls playsinline preload="metadata" poster="../files/sunday-worship-2026-12-27-poster.jpg?v=20261227" width="1920" height="1080" aria-label="2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21) — 설교 요약 인포그래픽과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상">
+              <source src="../files/sunday-worship-2026-12-27.mp4?v=20261226b" type="video/mp4">
+              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/sunday-worship-2026-12-27.mp4?v=20261226b" target="_blank" rel="noopener">영상 파일 열기</a>
             </video>
           </div>
-          <p class="yt-player-cap"><b>2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가?</b> · 이사야 57:14-21 · 박용철 목사 — 예배 PPT 15장과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상</p>
+          <p class="yt-player-cap"><b>2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가?</b> · 이사야 57:14-21 · 박용철 목사 — 설교 요약 인포그래픽과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상</p>
           <div class="yt-h-actions">
             <button class="yt-more" type="button" onclick="goWordVideo()">🎬 생명의 말씀 · 예배 영상 더 보기 <span aria-hidden="true">›</span></button>
-            <a class="yt-channel" href="../files/sunday-worship-2026-12-27.mp4" target="_blank" rel="noopener">영상만 크게 보기 ↗</a>
+            <a class="yt-channel" href="../files/sunday-worship-2026-12-27.mp4?v=20261226b" target="_blank" rel="noopener">영상만 크게 보기 ↗</a>
             <a class="yt-channel" href="../files/sermon-summary-2026-12-27.jpg" target="_blank" rel="noopener">📊 3대지 요약 인포그래픽 ↗</a>
             <a class="yt-channel" href="../jubo/" target="_blank" rel="noopener">📖 이번 주 웹 주보 ↗</a>
           </div>
@@ -2494,7 +2494,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <p class="cf-sub">건강한 가정을 세우고 다음세대를 일으키는 선교적 공동체로 여러분을 초대합니다.</p>
           <div class="cf-rows">
             <span>📍 전남 순천시 삼산로 102 송암빌딩 3층</span>
-            <span>☎ 070-4843-7505 · 010-6644-2326</span>
+            <span>☎ 010-6644-2326</span>
             <span>🕘 주일 10:40 · 목요 19:30 · 새벽 05:30</span>
           </div>
           <p class="cf-quote">“한 손에는 복음, 한 손에는 실력을 가진 다음세대를 세우는 일에 여러분을 초대합니다.”<span>박용철 담임목사</span></p>
@@ -2578,7 +2578,7 @@ var SF_DEFAULT_VIEW = 'mobile';
 
     <!-- 하단 연락처 & 지도 -->
     <div class="contact-bar">
-      <div>전남 순천시 삼산로 102 송암빌딩 3층 (용당동) &nbsp;|&nbsp; ☎ 070-4843-7505 · 010-6644-2326 &nbsp;|&nbsp; ✉ byc1969@hanmail.net</div>
+      <div>전남 순천시 삼산로 102 송암빌딩 3층 (용당동) &nbsp;|&nbsp; ☎ 010-6644-2326 &nbsp;|&nbsp; ✉ byc1969@hanmail.net</div>
       <div class="map-links">
         <a class="map-chip m-call" href="tel:01066442326">목양실 전화</a>
         <a class="map-chip m-naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank">네이버 지도</a>
@@ -2738,7 +2738,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         </div>
         <div id="bk-week-body"><p class="bk-empty">책 소개를 불러오는 중…</p></div>
       </div>
-      <!-- 이번 주 예배 영상 (설교 오디오·PPT MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
+      <!-- 이번 주 예배 영상 (설교 요약 인포그래픽·BGM MP4) · 다음 주에는 아래 파일명과 제목·날짜만 바꾸면 됩니다 -->
       <div class="page-card" id="word-video" style="margin-top: 14px;">
         <div class="yt-panel-head">
           <h3><span aria-hidden="true">🎬</span>이번 주 예배 영상</h3>
@@ -2748,9 +2748,9 @@ var SF_DEFAULT_VIEW = 'mobile';
         <!-- 다음 주에는 아래 동영상 파일·포스터 파일과 제목·날짜만 바꾸면 됩니다 -->
         <div class="yt-feature">
           <div class="yt-lead">
-            <video controls playsinline preload="metadata" poster="../files/sunday-worship-2026-12-27-poster.jpg?v=20261227" width="1920" height="1080" aria-label="2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21) — 예배용 15장 PPT와 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상">
-              <source src="../files/sunday-worship-2026-12-27.mp4" type="video/mp4">
-              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/sunday-worship-2026-12-27.mp4" target="_blank" rel="noopener">영상 파일 열기</a>
+            <video controls playsinline preload="metadata" poster="../files/sunday-worship-2026-12-27-poster.jpg?v=20261227" width="1920" height="1080" aria-label="2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21) — 설교 요약 인포그래픽과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상">
+              <source src="../files/sunday-worship-2026-12-27.mp4?v=20261226b" type="video/mp4">
+              이 브라우저에서는 영상 재생이 지원되지 않습니다. <a href="../files/sunday-worship-2026-12-27.mp4?v=20261226b" target="_blank" rel="noopener">영상 파일 열기</a>
             </video>
           </div>
           <div class="yt-side">
@@ -2785,7 +2785,7 @@ var SF_DEFAULT_VIEW = 'mobile';
             </a></li>
           </div>
         </div>
-        <p class="yt-player-cap" style="margin-top: 8px;"><b>2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가?</b> · 이사야 57:14-21 · 박용철 목사 — 예배 PPT 15장과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상입니다.</p>
+        <p class="yt-player-cap" style="margin-top: 8px;"><b>2026.12.27 송년주일 · 하나님은 어떤 마음에 거하시는가?</b> · 이사야 57:14-21 · 박용철 목사 — 설교 요약 인포그래픽과 설교 음성·배경음악(15분 08초)으로 만든 주일 설교 영상입니다.</p>
         <div class="sum-card">
           <button class="sum-card-thumb" type="button" onclick="openLightbox('../files/sermon-summary-2026-12-27.jpg', '3대지 설교 요약 인포그래픽 · 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21 · 2026.12.27 송년주일 · 박용철 목사)')" aria-label="3대지 설교 요약 인포그래픽 크게 보기">
             <img src="../files/sermon-summary-2026-12-27.jpg?v=20261227" alt="3대지 설교 요약 인포그래픽 — 하나님은 어떤 마음에 거하시는가? (이사야 57:14-21)" loading="lazy" decoding="async" width="1080" height="1920">
@@ -3320,7 +3320,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   <section id="view-visit" class="view-section">
     <div class="page-card" id="visit-loc">
       <h2 class="page-title">오시는 길 · 새가족 &amp; 기도요청</h2>
-      <p class="page-sub">전라남도 순천시 삼산로 102 송암빌딩 3층 (용당동) · 070-4843-7505 / 010-6644-2326</p>
+      <p class="page-sub">전라남도 순천시 삼산로 102 송암빌딩 3층 (용당동) · 010-6644-2326</p>
       <div class="loc-box">
         <div class="loc-row">
           <span class="loc-label">📍 주소</span>
@@ -3331,7 +3331,6 @@ var SF_DEFAULT_VIEW = 'mobile';
           <a class="loc-btn naver" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">네이버 지도</a>
           <a class="loc-btn kakao" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%82%BC%EC%82%B0%EB%A1%9C%20102" target="_blank" rel="noopener">카카오맵</a>
           <a class="loc-btn" href="https://www.google.com/maps/search/?api=1&query=%EC%A0%84%EB%82%A8+%EC%88%9C%EC%B2%9C%EC%8B%9C+%EC%82%BC%EC%82%B0%EB%A1%9C+102" target="_blank" rel="noopener">구글 지도</a>
-          <a class="loc-btn tel" href="tel:07048437505">☎ 070-4843-7505</a>
           <a class="loc-btn tel" href="tel:01066442326">📱 010-6644-2326</a>
         </div>
         <p class="loc-note">🕘 주일 낮 예배 오전 10:40 · 목요열린예배 오후 7:30 · 새벽기도 매일 05:30<br>🚗 주차는 건물 주변 공영·민영 주차장을 이용해 주세요 · 송암빌딩 3층</p>
@@ -3377,7 +3376,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <span><b>대한예수교장로회(통합) 순천노회</b> 소속 교회 · <a href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">순천노회 홈페이지 ↗</a></span>
     </div>
     <div>대한예수교장로회(통합) 순천하늘향기교회 · 담임 박용철 목사 · 57935 전남 순천시 삼산로 102 송암빌딩 3층</div>
-    <div>☎ 070-4843-7505 · 010-6644-2326 · ✉ byc1969@hanmail.net</div>
+    <div>☎ 010-6644-2326 · ✉ byc1969@hanmail.net</div>
     <div>
       <a href="https://gofaith.co.kr" target="_blank" rel="noopener">믿음의 세대 홈페이지</a>
       · <a href="https://www.instagram.com/generation.of.faith/" target="_blank" rel="noopener">인스타그램 @generation.of.faith</a>

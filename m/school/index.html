@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="순천어깨동무학교">
 <meta property="og:title" content="순천어깨동무학교 | 학교가 아니라 사람을 세우기 위해 시작되었습니다">
 <meta property="og:description" content="2019년 3월 2일 개교 · 전남광주통합특별시교육청 등록 대안교육기관 제3호 · 미 학력인증기관 · 초·중·고 통합 6년 · 통학형 전일제.">
-<meta property="og:image" content="https://schfch.kr/images/logo-odm.png">
+<meta property="og:image" content="https://schfch.kr/images/banner-shoulder-school-20261227.jpg">
 <meta property="og:url" content="https://schfch.kr/m/school/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2d5240">
@@ -115,12 +115,13 @@
     background:
       radial-gradient(90% 120% at 88% -20%, rgba(184, 123, 61, 0.14) 0%, rgba(184, 123, 61, 0) 58%),
       radial-gradient(80% 110% at 0% 110%, rgba(45, 82, 64, 0.10) 0%, rgba(45, 82, 64, 0) 62%),
-      linear-gradient(168deg, #f4f0e5 0%, #fcfaf5 55%, #f1eee2 100%);
+      linear-gradient(180deg, #ffffff 0%, #fdfcf7 30%, #f4f0e5 60%, #f1eee2 100%);
     border: 1px solid #e7e1d3;
     box-shadow: var(--shadow);
   }
-  .hero-in { position: relative; z-index: 2; padding: 40px 34px 18px; text-align: center; }
-  .hero-wordmark { height: 66px; width: auto; margin: 0 auto; }
+  .hero-banner { margin: 0; background: #fff; }
+  .hero-banner img { display: block; width: 100%; height: auto; }
+  .hero-in { position: relative; z-index: 2; padding: 26px 34px 18px; text-align: center; }
   .hero-ribbon {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 18px;
     font-size: 11.5px; font-weight: 900; letter-spacing: 0.02em;
@@ -129,8 +130,8 @@
   }
   .hero-ribbon .dot { width: 6px; height: 6px; border-radius: 50%; background: #9ee0b6; }
   .hero h1 {
-    margin: 20px auto 0; max-width: 21em;
-    font-size: 40px; line-height: 1.32; letter-spacing: -0.035em;
+    margin: 18px auto 0; max-width: 21em;
+    font-size: clamp(28px, 3.6vw, 36px); line-height: 1.32; letter-spacing: -0.035em;
     color: var(--brand-deep); font-weight: 900;
   }
   .hero h1 em { font-style: normal; color: var(--accent); }
@@ -403,9 +404,8 @@
   /* ── 모바일 보기(/m/) 전용 조정 ── */
   html[data-view="mobile"] { scroll-padding-top: 104px; }
   html[data-view="mobile"] .hero { margin: 12px auto 0; border-radius: 20px; }
-  html[data-view="mobile"] .hero-in { padding: 26px 18px 20px; }
-  html[data-view="mobile"] .hero-wordmark { height: 46px; }
-  html[data-view="mobile"] .hero h1 { font-size: 28px; }
+  html[data-view="mobile"] .hero-in { padding: 18px 18px 20px; }
+  html[data-view="mobile"] .hero h1 { font-size: 26px; }
   html[data-view="mobile"] .hero .sub { font-size: 13.5px; }
   html[data-view="mobile"] .hero-ribbon { font-size: 9.5px; letter-spacing: 0; padding: 6px 10px; border-radius: 12px; line-height: 1.4; }
   html[data-view="mobile"] .hero-trees { opacity: 0.95; }
@@ -467,8 +467,10 @@
 </nav>
 
 <header class="hero">
+  <figure class="hero-banner">
+    <img src="../../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 640px) 100vw, 1040px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" fetchpriority="high" decoding="async">
+  </figure>
   <div class="hero-in">
-    <img class="hero-wordmark" src="../../images/odm-logo-wix.png" alt="순천어깨동무학교" width="240" height="73">
     <span class="hero-ribbon"><span class="dot" aria-hidden="true"></span>전남광주통합특별시교육청 등록 대안교육기관 제3호 · 미 학력인증기관</span>
     <h1>학교가 아니라<br><em>사람</em>을 세우기 위해<br>시작되었습니다</h1>
     <p class="sub">

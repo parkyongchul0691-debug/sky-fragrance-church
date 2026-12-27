@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="순천하늘향기교회">
 <meta property="og:title" content="순천하늘향기교회 · 대한예수교장로회(통합) 순천노회">
 <meta property="og:description" content="사람을 세우는 공동체, 순천하늘향기교회. 건강한 가정을 세우고 다음세대를 일으키는 선교적 교회입니다.">
-<meta property="og:image" content="https://schfch.kr/images/church-logo-banner.png">
+<meta property="og:image" content="https://schfch.kr/images/hero-sky-fragrance-20261227.jpg">
 <meta property="og:url" content="https://schfch.kr/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -282,93 +282,73 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   html[data-view="mobile"] .affil-card { min-width: 0; }
 
-  /* Hero */
+  /* ===== Hero — 새 캘리그라피 배너 (2026-12-27) =====
+     이미지 안에 큰 붓글씨(순천하늘향기교회 · 사람을 세우는 공동체)와 손 그림이 있어
+     위에 글자를 겹치지 않는다. 배너 사진 + 그 아래 캡션·버튼 카드 구조. */
   .hero {
     position: relative;
-    background:
-      radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
-      radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.26), transparent 52%),
-      linear-gradient(135deg, rgba(13, 28, 20, 0.78) 0%, rgba(23, 45, 31, 0.66) 54%, rgba(52, 45, 24, 0.72) 100%),
-      var(--page-bg-img) center 42% / cover no-repeat;
-    color: #fff;
-    overflow: hidden;
+    padding: 12px 12px 0;
   }
-
-  /* 좁은 화면·모바일 버전: 히어로에서도 송구영신·새해 배경 사진이 은은하게 비치도록 */
-  @media (max-width: 640px) {
-    .hero {
-      background:
-        radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
-        radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.24), transparent 52%),
-        linear-gradient(135deg, rgba(17, 34, 25, 0.84) 0%, rgba(28, 50, 36, 0.80) 54%, rgba(56, 51, 31, 0.82) 100%),
-        var(--page-bg-img) center 22% / cover no-repeat;
-    }
-  }
-  html[data-view="mobile"] .hero {
-    background:
-      radial-gradient(circle at 82% 14%, rgba(255, 214, 148, 0.30), transparent 50%),
-      radial-gradient(circle at 12% 88%, rgba(106, 168, 132, 0.24), transparent 52%),
-      linear-gradient(135deg, rgba(14, 30, 21, 0.64) 0%, rgba(24, 46, 32, 0.54) 54%, rgba(52, 46, 26, 0.62) 100%),
-      var(--page-bg-img) center 26% / cover no-repeat;
-  }
-  /* 송구영신·새해 배경과 부드럽게 이어지는 히어로 하단 */
-  .hero::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-    background: linear-gradient(90deg, rgba(255, 226, 168, 0) 0%, rgba(255, 226, 168, 0.55) 50%, rgba(255, 226, 168, 0) 100%);
-    z-index: 3; pointer-events: none;
-  }
-  .hero-inner {
+  .hero-art {
     max-width: 1120px; margin: 0 auto;
-    padding: 40px 20px 44px;
-    text-align: center;
-    position: relative; z-index: 2;
+    border-radius: 18px; overflow: hidden;
+    background: #cfc9e6;
+    box-shadow: 0 16px 36px rgba(30, 22, 56, 0.30);
+    line-height: 0;
   }
-  @media (min-width: 820px) {
-    .hero-inner { padding: 56px 24px 60px; }
+  .hero-art img { display: block; width: 100%; height: auto; }
+  .hero-caption {
+    max-width: 1120px; margin: 8px auto 0;
+    padding: 10px 12px 8px;
+    text-align: center;
+    background: var(--surface-glass);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
   }
   .hero-badge {
     display: inline-block;
-    padding: 5px 12px; border-radius: 999px;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.24);
-    font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
-    margin-bottom: 14px;
+    padding: 2px 9px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+    margin-bottom: 4px;
   }
   .hero-title {
-    margin: 0 0 10px;
+    margin: 0 0 3px;
     font-family: Hahmlet, Pretendard, serif;
-    font-size: clamp(22px, 4.4vw, 34px);
-    font-weight: 700; letter-spacing: -0.02em; line-height: 1.35;
+    font-size: clamp(17px, 2.2vw, 21px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+    color: var(--ink);
   }
   .hero-desc {
-    margin: 0 auto 22px; max-width: 560px;
-    font-size: 14px; color: rgba(255,255,255,0.88);
+    margin: 0 auto 8px; max-width: 660px;
+    font-size: 12px; color: var(--ink-muted);
   }
   .hero-pills {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
   }
   .hero-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 9px 16px; border-radius: 999px;
-    font-size: 13px; font-weight: 600;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.26);
-    color: #fff;
-    transition: background .15s;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    transition: border-color .15s, color .15s, background .15s;
   }
+  .hero-pill:hover { border-color: var(--brand); color: var(--brand); }
   .hero-pill.primary {
-    background: #fff; color: #1e3a2c; border-color: #fff;
+    background: var(--brand); color: #fff; border-color: var(--brand);
   }
+  .hero-pill.primary:hover { background: var(--brand-deep); color: #fff; }
   .hero-dots {
-    display: flex; justify-content: center; gap: 7px; margin-top: 22px;
+    display: flex; justify-content: center; gap: 5px; margin-top: 7px;
   }
   .hero-dot {
-    width: 8px; height: 8px; border-radius: 999px;
-    background: rgba(255,255,255,0.4); transition: width .2s, background .2s;
+    width: 6px; height: 6px; border-radius: 999px;
+    background: var(--line); transition: width .2s, background .2s;
   }
-  .hero-dot.active { width: 22px; background: #fff; }
-  /* 배경 사진이 진하게 비치는 만큼 흰 글씨에 옅은 그림자를 더한다 */
-  .hero-title, .hero-desc { text-shadow: 0 1px 14px rgba(6, 14, 10, 0.55); }
+  .hero-dot.active { width: 15px; background: var(--brand); }
 
   /* Main Container */
   .container {
@@ -791,6 +771,41 @@ var SF_DEFAULT_VIEW = 'mobile';
   .school-meta a { font-weight: 800; color: var(--brand); }
   .school-meta a:hover { text-decoration: underline; }
 
+  /* ===== 순천어깨동무학교 새 캘리그라피 배너 (2026-12-27) ===== */
+  .odm-banner {
+    --brand: #2d5240; --brand-deep: #1e3a2c; --accent: #b87b3d; --accent-soft: #f7efe5;
+    --ink: #1f2a24; --ink-muted: #5d6861;
+
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    margin: 0 0 14px; background: #fff; color: #1f2a24;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .odm-banner-art { display: flex; align-items: center; background: #fff; }
+  .odm-banner-art img { display: block; width: 100%; height: auto; }
+  .odm-banner-body { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; }
+  .odm-banner-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
+  .odm-banner-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #1f2a24; line-height: 1.3; }
+  .odm-banner-sub { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
+  .odm-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .odm-banner .school-btn { padding: 8px 13px; font-size: 12px; }
+  .odm-banner .school-btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+  .odm-banner .school-btn.ghost:hover { background: var(--brand-soft); }
+  @media (max-width: 760px) {
+    .odm-banner { grid-template-columns: minmax(0, 1fr); }
+    .odm-banner-body { padding: 12px 14px 14px; }
+    .odm-banner-title { font-size: 17px; }
+  }
+  html[data-view="mobile"] .odm-banner { grid-template-columns: minmax(0, 1fr); }
+  html[data-view="mobile"] .odm-banner-body { padding: 12px 14px 14px; }
+  html[data-view="mobile"] .odm-banner-title { font-size: 16px; }
+  html[data-view="mobile"] .odm-banner-sub { font-size: 11.5px; }
+  html[data-view="mobile"] .odm-banner .school-btn { padding: 7px 11px; font-size: 11.5px; }
+
+  /* 다음세대 탭 school-card 상단 커버 */
+  .school-cover { display: block; background: #fff; border-bottom: 1px solid var(--line); }
+  .school-cover img { display: block; width: 100%; height: auto; }
+
   .bulletin-table {
     width: 100%; border-collapse: collapse; font-size: 13.5px;
   }
@@ -951,9 +966,11 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="mobile"] .header-cta { padding: 7px 11px; font-size: 12px; }
   html[data-view="mobile"] .nav-desktop { display: none !important; }
   html[data-view="mobile"] .nav-mobile { display: flex !important; }
-  html[data-view="mobile"] .hero-inner { padding: 30px 16px 34px; }
-  html[data-view="mobile"] .hero-title { font-size: 23px; }
-  html[data-view="mobile"] .hero-desc { font-size: 13px; }
+  html[data-view="mobile"] .hero { padding: 8px 8px 0; }
+  html[data-view="mobile"] .hero-art { border-radius: 14px; }
+  html[data-view="mobile"] .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
+  html[data-view="mobile"] .hero-title { font-size: 16px; }
+  html[data-view="mobile"] .hero-desc { font-size: 11.5px; }
   html[data-view="mobile"] .container { padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
   html[data-view="mobile"] .bento-grid { grid-template-columns: 1fr !important; gap: 12px; }
   html[data-view="mobile"] .worship-strip { grid-template-columns: 1fr !important; padding: 14px; }
@@ -973,8 +990,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="pc"] .worship-strip, html.force-pc .worship-strip { grid-template-columns: 1.4fr 1fr !important; align-items: center; }
   html[data-view="pc"] .worship-times, html.force-pc .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   html[data-view="pc"] .info-grid, html.force-pc .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  html[data-view="pc"] .hero-inner, html.force-pc .hero-inner { padding: 56px 24px 60px; }
-  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(22px, 3vw, 34px); }
+  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(17px, 2vw, 21px); }
   html[data-view="pc"] body, html.force-pc body { max-width: none; }
   html[data-view="pc"] .mobile-quickbar, html.force-pc .mobile-quickbar { display: none !important; }
 
@@ -1469,18 +1485,14 @@ var SF_DEFAULT_VIEW = 'mobile';
   .nav-mobile { padding: 5px 12px 7px; }
   .header-cta { padding: 6px 11px; font-size: 12px; }
 
-  .hero-inner { padding: 16px 16px 18px; }
-  html[data-view="mobile"] .hero-inner,
-  html[data-view="pc"] .hero-inner,
-  html.force-pc .hero-inner { padding: 16px 16px 18px; }
-  .hero-badge { padding: 3px 9px; margin-bottom: 7px; font-size: 10.5px; }
-  .hero-title { font-size: clamp(18px, 3.2vw, 25px); margin: 0 0 5px; line-height: 1.3; }
-  .hero-desc { font-size: 12.5px; margin: 0 auto 9px; max-width: 660px; }
-  .hero-pills { gap: 5px; }
-  .hero-pill { padding: 5px 11px; font-size: 11.5px; gap: 4px; }
-  .hero-dots { margin-top: 8px; gap: 5px; }
-  .hero-dot { width: 6px; height: 6px; }
-  .hero-dot.active { width: 16px; }
+  /* 새 캘리그라피 배너 히어로(2026-12-27): 실제 휴대폰 폭(자동 보기)에서는 좌우 여백을 줄여 크게 */
+  @media (max-width: 640px) {
+    .hero { padding: 8px 8px 0; }
+    .hero-art { border-radius: 14px; }
+    .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
+    .hero-title { font-size: 16px; }
+    .hero-desc { font-size: 11.5px; }
+  }
 
   .container { padding: 9px 12px calc(20px + env(safe-area-inset-bottom)); }
   html[data-view="mobile"] .container { padding: 9px 10px calc(76px + env(safe-area-inset-bottom)); }
@@ -2176,8 +2188,11 @@ var SF_DEFAULT_VIEW = 'mobile';
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-inner">
+<section class="hero" aria-label="순천하늘향기교회 메인 배너">
+  <figure class="hero-art">
+    <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 640px) 100vw, 430px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
+  </figure>
+  <div class="hero-caption">
     <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
     <h1 class="hero-title" id="hero-title">사람을 세우는 공동체, 순천하늘향기교회</h1>
     <p class="hero-desc" id="hero-desc">건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다.</p>
@@ -2260,6 +2275,23 @@ var SF_DEFAULT_VIEW = 'mobile';
       </div>
     </article>
     </div>
+
+    <!-- 순천어깨동무학교 새 캘리그라피 배너 (2026-12-27) -->
+    <article class="odm-banner" id="odm-banner" aria-label="순천어깨동무학교">
+      <a class="odm-banner-art" href="https://schfch.kr/school/">
+        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 100vw, 400px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
+      </a>
+      <div class="odm-banner-body">
+        <span class="odm-banner-kicker">대안교육 공동체 · 지정기부금 단체</span>
+        <h2 class="odm-banner-title">순천어깨동무학교</h2>
+        <p class="odm-banner-sub">2019년 개교 · 전남광주통합특별시교육청 등록 대안교육기관 제3호 · 초·중·고 6년 통합 · 통학형 전일제</p>
+        <div class="odm-banner-actions">
+          <a class="school-btn" href="https://schfch.kr/school/">학교 홈페이지 <span aria-hidden="true">↗</span></a>
+          <a class="school-btn ghost" href="https://schfch.kr/admission/">2027 입학·상담</a>
+          <a class="school-btn donate" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 후원 신청</a>
+        </div>
+      </div>
+    </article>
 
     <div class="bento-grid">
       <!-- 1. 생명의 말씀들 -->
@@ -3021,6 +3053,9 @@ var SF_DEFAULT_VIEW = 'mobile';
 
     <!-- 순천어깨동무학교 · 공식 홈페이지 연계 -->
     <article class="page-card school-card" id="school-odm">
+      <a class="school-cover" href="https://schfch.kr/school/" aria-label="순천어깨동무학교 공식 홈페이지">
+        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
+      </a>
       <div class="school-head">
         <img class="school-logo" src="../images/logo-odm-mark.png" alt="순천어깨동무학교 로고" width="46" height="46" loading="lazy" decoding="async">
         <div class="school-head-txt">

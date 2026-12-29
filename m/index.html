@@ -290,7 +290,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     padding: 12px 12px 0;
   }
   .hero-art {
-    width: 100%; max-width: 820px; margin: 0 auto;
+    width: 100%; max-width: 620px; margin: 0 auto;
     border-radius: 18px; overflow: hidden;
     background: #cfc9e6;
     box-shadow: 0 16px 36px rgba(30, 22, 56, 0.30);
@@ -298,7 +298,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   .hero-art img { display: block; width: 100%; height: auto; }
   .hero-caption {
-    max-width: 820px; margin: 8px auto 0;
+    max-width: 620px; margin: 8px auto 0;
     padding: 10px 12px 8px;
     text-align: center;
     background: var(--surface-glass);
@@ -776,13 +776,13 @@ var SF_DEFAULT_VIEW = 'mobile';
     --brand: #2d5240; --brand-deep: #1e3a2c; --accent: #b87b3d; --accent-soft: #f7efe5;
     --ink: #1f2a24; --ink-muted: #5d6861;
 
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     margin: 0 0 14px; background: #fff; color: #1f2a24;
     border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; box-shadow: var(--shadow);
   }
-  .odm-banner-art { display: flex; align-items: center; background: #fff; }
-  .odm-banner-art img { display: block; width: 100%; height: auto; }
+  .odm-banner-art { display: flex; align-items: center; justify-content: center; background: #fff; }
+  .odm-banner-art img { display: block; width: 100%; max-width: 420px; height: auto; }
   .odm-banner-body { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; }
   .odm-banner-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
   .odm-banner-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #1f2a24; line-height: 1.3; }
@@ -806,7 +806,7 @@ var SF_DEFAULT_VIEW = 'mobile';
 
   /* 다음세대 탭 school-card 상단 커버 */
   .school-cover { display: block; background: #fff; border-bottom: 1px solid var(--line); }
-  .school-cover img { display: block; width: 100%; max-width: 880px; height: auto; margin: 0 auto; }
+  .school-cover img { display: block; width: 100%; max-width: 660px; height: auto; margin: 0 auto; }
 
   .bulletin-table {
     width: 100%; border-collapse: collapse; font-size: 13.5px;
@@ -969,8 +969,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="mobile"] .nav-desktop { display: none !important; }
   html[data-view="mobile"] .nav-mobile { display: flex !important; }
   html[data-view="mobile"] .hero { padding: 10px 8px 0; }
-  html[data-view="mobile"] .hero-art { width: 76%; max-width: 320px; margin: 0 auto; border-radius: 14px; }
-  html[data-view="mobile"] .school-cover img { width: 88%; }
+  html[data-view="mobile"] .hero-art { width: 60%; max-width: 260px; margin: 0 auto; border-radius: 14px; }
+  html[data-view="mobile"] .school-cover img { width: 66%; }
   html[data-view="mobile"] .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
   html[data-view="mobile"] .hero-title { font-size: 16px; }
   html[data-view="mobile"] .hero-desc { font-size: 11.5px; }
@@ -1491,11 +1491,11 @@ var SF_DEFAULT_VIEW = 'mobile';
   /* 새 캘리그라피 배너 히어로(2026-12-27): 실제 휴대폰 폭(자동 보기)에서는 좌우 여백을 줄여 크게 */
   @media (max-width: 640px) {
     .hero { padding: 10px 8px 0; }
-    .hero-art { width: 76%; max-width: 320px; margin: 0 auto; border-radius: 14px; }
+    .hero-art { width: 60%; max-width: 260px; margin: 0 auto; border-radius: 14px; }
     .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
     .hero-title { font-size: 16px; }
     .hero-desc { font-size: 11.5px; }
-    .school-cover img { width: 88%; }
+    .school-cover img { width: 66%; }
   }
 
   .container { padding: 9px 12px calc(20px + env(safe-area-inset-bottom)); }
@@ -2194,7 +2194,7 @@ var SF_DEFAULT_VIEW = 'mobile';
 
 <section class="hero" aria-label="순천하늘향기교회 메인 배너">
   <figure class="hero-art">
-    <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 640px) 100vw, 430px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
+    <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 640px) 60vw, 260px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
   </figure>
   <div class="hero-caption">
     <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
@@ -2283,7 +2283,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 순천어깨동무학교 새 캘리그라피 배너 (2026-12-27) -->
     <article class="odm-banner" id="odm-banner" aria-label="순천어깨동무학교">
       <a class="odm-banner-art" href="https://schfch.kr/school/">
-        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 100vw, 400px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
+        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 384px, 420px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
       </a>
       <div class="odm-banner-body">
         <span class="odm-banner-kicker">대안교육 공동체 · 지정기부금 단체</span>

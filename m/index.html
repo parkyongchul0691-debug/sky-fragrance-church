@@ -282,55 +282,65 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   html[data-view="mobile"] .affil-card { min-width: 0; }
 
-  /* ===== Hero — 새 캘리그라피 배너 (2026-12-27) =====
-     이미지 안에 큰 붓글씨(순천하늘향기교회 · 사람을 세우는 공동체)와 손 그림이 있어
-     위에 글자를 겹치지 않는다. 배너 사진 + 그 아래 캡션·버튼 카드 구조. */
+  /* ===== Hero — 어깨동무학교 배너와 같은 가로 2단 흰색 카드 (2026-12-29) =====
+     왼쪽: 캘리그라피 배너(2:1 그대로·모서리 둥글게), 오른쪽: 배지·제목·소개·
+     pill 버튼·캐러셀 점(왼쪽 정렬). 좁은 화면·모바일 보기에서는 한 카드 안에서
+     위(이미지)/아래(글·버튼)로 쌓인다. 캐러셀 동작(setSlide)은 그대로 둔다. */
   .hero {
     position: relative;
-    padding: 12px 12px 0;
+    max-width: 1120px; margin: 0 auto;
+    padding: 12px 16px 0;
+  }
+  .hero-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    background: var(--surface-glass);
+    -webkit-backdrop-filter: blur(10px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.05);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
   }
   .hero-art {
-    width: 100%; max-width: 620px; margin: 0 auto;
-    border-radius: 18px; overflow: hidden;
-    background: #cfc9e6;
-    box-shadow: 0 16px 36px rgba(30, 22, 56, 0.30);
+    margin: 0; padding: 16px 0 16px 16px; min-width: 0;
     line-height: 0;
   }
-  .hero-art img { display: block; width: 100%; height: auto; }
+  .hero-art img {
+    display: block; width: 100%; height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(30, 22, 56, 0.20);
+  }
   .hero-caption {
-    max-width: 620px; margin: 8px auto 0;
-    padding: 10px 12px 8px;
-    text-align: center;
-    background: var(--surface-glass);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
+    min-width: 0;
+    padding: 18px 24px 16px;
+    display: flex; flex-direction: column; align-items: flex-start;
+    text-align: left;
   }
   .hero-badge {
     display: inline-block;
     padding: 2px 9px; border-radius: 999px;
     background: var(--brand-soft); color: var(--brand);
-    font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
-    margin-bottom: 4px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
+    margin-bottom: 6px;
   }
   .hero-title {
-    margin: 0 0 3px;
+    margin: 0 0 4px;
     font-family: Hahmlet, Pretendard, serif;
-    font-size: clamp(17px, 2.2vw, 21px);
+    font-size: clamp(18px, 2.1vw, 23px);
     font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
     color: var(--ink);
   }
   .hero-desc {
-    margin: 0 auto 8px; max-width: 660px;
-    font-size: 12px; color: var(--ink-muted);
+    margin: 0 0 10px;
+    font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all;
   }
   .hero-pills {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+    display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px;
   }
   .hero-pill {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 5px 10px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700;
     background: var(--surface);
     border: 1px solid var(--line);
     color: var(--ink);
@@ -342,13 +352,21 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   .hero-pill.primary:hover { background: var(--brand-deep); color: #fff; }
   .hero-dots {
-    display: flex; justify-content: center; gap: 5px; margin-top: 7px;
+    display: flex; justify-content: flex-start; gap: 5px; margin-top: 10px;
   }
   .hero-dot {
     width: 6px; height: 6px; border-radius: 999px;
     background: var(--line); transition: width .2s, background .2s;
   }
   .hero-dot.active { width: 15px; background: var(--brand); }
+  @media (max-width: 760px) {
+    .hero { padding: 10px 12px 0; }
+    .hero-card { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { padding: 12px 12px 0; }
+    .hero-caption { padding: 12px 14px 13px; }
+    .hero-title { font-size: 17px; }
+    .hero-desc { font-size: 12px; }
+  }
 
   /* Main Container */
   .container {
@@ -968,12 +986,15 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="mobile"] .header-cta { padding: 7px 11px; font-size: 12px; }
   html[data-view="mobile"] .nav-desktop { display: none !important; }
   html[data-view="mobile"] .nav-mobile { display: flex !important; }
-  html[data-view="mobile"] .hero { padding: 10px 8px 0; }
-  html[data-view="mobile"] .hero-art { width: 60%; max-width: 260px; margin: 0 auto; border-radius: 14px; }
+  html[data-view="mobile"] .hero { padding: 10px 10px 0; }
+  html[data-view="mobile"] .hero-card { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  html[data-view="mobile"] .hero-art { padding: 12px 12px 0; }
   html[data-view="mobile"] .school-cover img { width: 66%; }
-  html[data-view="mobile"] .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
-  html[data-view="mobile"] .hero-title { font-size: 16px; }
-  html[data-view="mobile"] .hero-desc { font-size: 11.5px; }
+  html[data-view="mobile"] .hero-caption { padding: 12px 14px 13px; }
+  html[data-view="mobile"] .hero-title { font-size: 17px; }
+  html[data-view="mobile"] .hero-desc { font-size: 12px; }
+  html[data-view="mobile"] .hero-pill { padding: 6px 11px; font-size: 12px; }
+  html[data-view="mobile"] .hero-dots { margin-top: 9px; }
   html[data-view="mobile"] .container { padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
   html[data-view="mobile"] .bento-grid { grid-template-columns: 1fr !important; gap: 12px; }
   html[data-view="mobile"] .worship-strip { grid-template-columns: 1fr !important; padding: 14px; }
@@ -993,7 +1014,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="pc"] .worship-strip, html.force-pc .worship-strip { grid-template-columns: 1.4fr 1fr !important; align-items: center; }
   html[data-view="pc"] .worship-times, html.force-pc .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   html[data-view="pc"] .info-grid, html.force-pc .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(17px, 2vw, 21px); }
+  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(18px, 2.1vw, 23px); }
   html[data-view="pc"] body, html.force-pc body { max-width: none; }
   html[data-view="pc"] .mobile-quickbar, html.force-pc .mobile-quickbar { display: none !important; }
 
@@ -1488,13 +1509,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   .nav-mobile { padding: 5px 12px 7px; }
   .header-cta { padding: 6px 11px; font-size: 12px; }
 
-  /* 새 캘리그라피 배너 히어로(2026-12-27): 실제 휴대폰 폭(자동 보기)에서는 좌우 여백을 줄여 크게 */
+  /* 좁은 화면 히어로(세로 카드) 규칙은 위 Hero 블록의 @media (max-width: 760px)에 있다 */
   @media (max-width: 640px) {
-    .hero { padding: 10px 8px 0; }
-    .hero-art { width: 60%; max-width: 260px; margin: 0 auto; border-radius: 14px; }
-    .hero-caption { margin-top: 7px; padding: 9px 10px 7px; border-radius: 12px; }
-    .hero-title { font-size: 16px; }
-    .hero-desc { font-size: 11.5px; }
     .school-cover img { width: 66%; }
   }
 
@@ -2193,28 +2209,30 @@ var SF_DEFAULT_VIEW = 'mobile';
 </header>
 
 <section class="hero" aria-label="순천하늘향기교회 메인 배너">
-  <figure class="hero-art">
-    <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 640px) 60vw, 260px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
-  </figure>
-  <div class="hero-caption">
-    <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
-    <h1 class="hero-title" id="hero-title">사람을 세우는 공동체, 순천하늘향기교회</h1>
-    <p class="hero-desc" id="hero-desc">건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다.</p>
-    <div class="hero-pills">
-      <button class="hero-pill primary" onclick="goCamp()">🏕️ 2027 겨울캠프</button>
-      <a class="hero-pill" href="https://schfch.kr/admission/">🏫 2027 신·편입 모집</a>
-      <button class="hero-pill" onclick="goTab('bulletin')">이번 주 주보 보기</button>
-      <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
-      <button class="hero-pill" onclick="goVisit()">📍 오시는 길</button>
-      <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
-      <a class="hero-pill" href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">⛪ 순천노회</a>
-      <a class="hero-pill" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">📖 오늘의 매일성경(청매)</a>
-    </div>
-    <div class="hero-dots">
-      <button class="hero-dot active" aria-label="슬라이드 1" onclick="setSlide(0)"></button>
-      <button class="hero-dot" aria-label="슬라이드 2" onclick="setSlide(1)"></button>
-      <button class="hero-dot" aria-label="슬라이드 3" onclick="setSlide(2)"></button>
-      <button class="hero-dot" aria-label="슬라이드 4 · 2027 겨울캠프" onclick="setSlide(3)"></button>
+  <div class="hero-card">
+    <figure class="hero-art">
+      <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 92vw, 460px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="hero-caption">
+      <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
+      <h1 class="hero-title" id="hero-title">사람을 세우는 공동체, 순천하늘향기교회</h1>
+      <p class="hero-desc" id="hero-desc">건강한 가정을 세우고 다음세대를 일으켜 한 손에는 복음, 한 손에는 실력을 가지고 사명을 감당하는 선교적 교회입니다.</p>
+      <div class="hero-pills">
+        <button class="hero-pill primary" onclick="goCamp()">🏕️ 2027 겨울캠프</button>
+        <a class="hero-pill" href="https://schfch.kr/admission/">🏫 2027 신·편입 모집</a>
+        <button class="hero-pill" onclick="goTab('bulletin')">이번 주 주보 보기</button>
+        <button class="hero-pill" onclick="goTab('about')">예배 시간 안내</button>
+        <button class="hero-pill" onclick="goVisit()">📍 오시는 길</button>
+        <button class="hero-pill" onclick="goTab('nextgen')">다음세대 사역</button>
+        <a class="hero-pill" href="https://scpck.net/new/" target="_blank" rel="noopener noreferrer">⛪ 순천노회</a>
+        <a class="hero-pill" href="https://sum.su.or.kr:8888/bible/today" target="_blank" rel="noopener">📖 오늘의 매일성경(청매)</a>
+      </div>
+      <div class="hero-dots">
+        <button class="hero-dot active" aria-label="슬라이드 1" onclick="setSlide(0)"></button>
+        <button class="hero-dot" aria-label="슬라이드 2" onclick="setSlide(1)"></button>
+        <button class="hero-dot" aria-label="슬라이드 3" onclick="setSlide(2)"></button>
+        <button class="hero-dot" aria-label="슬라이드 4 · 2027 겨울캠프" onclick="setSlide(3)"></button>
+      </div>
     </div>
   </div>
 </section>

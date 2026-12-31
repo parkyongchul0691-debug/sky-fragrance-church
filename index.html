@@ -1572,6 +1572,8 @@ var SF_DEFAULT_VIEW = 'auto';
   .lightbox.lp .lb-nav { display: block; }
   .lightbox.lp .lightbox-cap b { display: block; font-size: 14px; color: #fff; margin-bottom: 2px; }
   @media (max-width: 480px) { .pl-gallery { gap: 8px; } .pl-page span { font-size: 11px; padding: 6px 5px; } }
+  .hanoi-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 760px) { .hanoi-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   /* ===== 컴팩트 레이아웃 — 첫 화면 밀도 개선 (2026-12-08) ===== */
   .util-bar { padding: 3px 14px 0; }
@@ -2486,6 +2488,7 @@ var SF_DEFAULT_VIEW = 'auto';
         <ul class="post-list">
           <li><button class="post-item" onclick="openPost('camp')"><span class="post-date">캠프</span><span class="post-txt">2027 믿음의 세대 겨울캠프 RE-STORE · 1/28~30 참가 신청</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('letter202701')"><span class="post-date">1월</span><span class="post-txt">2027년 1월 동역자 기도편지 · 1월 인사말</span><span class="new-badge">N</span></button></li>
+          <li><button class="post-item" onclick="openPost('hanoi202612')"><span class="post-date">선교</span><span class="post-txt">2026년 12월 하노이 쌀집이야기 · 선교 동역자 기도편지</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="goThursday()"><span class="post-date">12.17</span><span class="post-txt">목요열린예배 · 박용철 담당목사 · 하나님이 나를 버리신 걸까?</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
@@ -2511,6 +2514,16 @@ var SF_DEFAULT_VIEW = 'auto';
           <div class="cf-head"><span class="cf-tag">선교</span>선교 동역자 기도편지<span class="ml-count">4</span></div>
           <ul class="ml-list">
             <li>
+              <a class="ml-item" href="files/mission/hanoi-2026-12.pdf" target="_blank" rel="noopener">
+                <span class="ml-cc" aria-hidden="true">VN</span>
+                <span class="ml-body">
+                  <span class="ml-top">하노이 쌀집 <small>하노이 · 12월</small></span>
+                  <span class="ml-sum">HIS 성탄 사역 · 여성사역자 세미나 · GCS 봉사단</span>
+                </span>
+                <span class="ml-go">PDF</span>
+              </a>
+            </li>
+            <li>
               <a class="ml-item" href="files/mission/vancouver-park-2026-10.pdf" target="_blank" rel="noopener">
                 <span class="ml-cc" aria-hidden="true">CA</span>
                 <span class="ml-body">
@@ -2531,16 +2544,6 @@ var SF_DEFAULT_VIEW = 'auto';
               </a>
             </li>
             <li>
-              <a class="ml-item" href="files/mission/hanoi-2026-09.pdf" target="_blank" rel="noopener">
-                <span class="ml-cc" aria-hidden="true">VN</span>
-                <span class="ml-body">
-                  <span class="ml-top">하노이 쌀집 <small>하노이 · 9월</small></span>
-                  <span class="ml-sum">HIS 14기 입학 · Worship School 16년째</span>
-                </span>
-                <span class="ml-go">PDF</span>
-              </a>
-            </li>
-            <li>
               <button class="ml-item" type="button" onclick="openMissionPhotos()">
                 <span class="ml-cc" aria-hidden="true">KH</span>
                 <span class="ml-body">
@@ -2551,6 +2554,7 @@ var SF_DEFAULT_VIEW = 'auto';
               </button>
             </li>
           </ul>
+          <button class="cf-btn ghost ml-more" type="button" onclick="openHanoiPage(0)">🖼 12월 하노이 쌀집이야기 11쪽 보기</button>
           <button class="cf-btn ghost ml-more" type="button" onclick="goMission()">선교 탭에서 기도제목까지 보기 <span aria-hidden="true">›</span></button>
         </div>
         <button class="card-foot" type="button" onclick="goTab('visit')">🙏 기도요청 · 새가족 안내 <span aria-hidden="true">›</span></button>
@@ -3208,6 +3212,31 @@ var SF_DEFAULT_VIEW = 'auto';
       <div class="ml-grid">
         <div class="ml-card">
           <div class="ml-card-head">
+            <span class="ml-cc" aria-hidden="true">VN</span>
+            <div>
+              <b>하노이 쌀집 사역팀</b>
+              <span class="ml-meta">베트남 하노이 · 2026년 12월</span>
+            </div>
+          </div>
+          <p class="ml-card-sum">2026년 마지막 12월, HIS(하노이국제신학교) 재학생들은 각자의 고향 교회로 돌아가 성탄 장식과 성탄 초청예배로 섬겼고, 성경 1,000구절 암송 운동으로 말씀 안에 뿌리내리는 영성 훈련을 이어 갔습니다. 11월 24~25일 항자교회에서 베트남 7개 교단 여성사역자 140명이 모여 김덕수 목사님을 모시고 ‘이마고 대화법’ 세미나를 열었고, GCS 청년중기봉사단(특수교육) 2기는 활동을 마치고 성과공유회를 가졌습니다. 나누고가게 바자회 수익금으로 호치민 COHO 장애아동센터에 교육용 컴퓨터 4대가 지원됐으며, 곳곳의 교회에서 성탄예배와 침례·전도·심방 물품 나눔이 이어졌습니다.</p>
+          <div class="ml-prayer">
+            <b>함께 기도해 주세요</b>
+            <ul>
+              <li>등록하지 않은 곳에서는 예배·성경을 가르칠 수 없고 숙박도 할 수 없는 단속 가운데 있으니, 학생들이 맘껏 공부하고 훈련받을 수 있도록 안전을 지켜 주시도록</li>
+              <li>후원기관과 후원교회·후원자들을 위해, 학교 운영 재정에 어려움이 없도록</li>
+              <li>이 땅 위정자들과 교회 지도자·성도들을 위해</li>
+              <li>HIS 졸업생들을 통해 개척된 24개 교회마다 새로운 사람들이 몰려오고, 성도들이 하나님의 능력과 은혜를 경험하며 성숙해 가도록</li>
+              <li>변화된 종교정책과 관계 기관의 압박 속에서도 성도들이 신앙을 떠나지 않고 굳건히 주님을 의지하며, 여성사역자들이 지치지 않고 사랑과 헌신으로 가정과 교회를 섬기도록</li>
+            </ul>
+          </div>
+          <a class="file-btn solid ml-open" href="files/mission/hanoi-2026-12.pdf" target="_blank" rel="noopener">📄 편지 원문 열기 (PDF)</a>
+          <a class="file-btn ml-open2" href="files/mission/hanoi-2026-12.pdf" download="2026-12-하노이-쌀집이야기.pdf">⬇ PDF 내려받기</a>
+          <button class="file-btn ml-open2" type="button" onclick="openHanoiPage(0)">🖼 11쪽 이미지로 크게 보기</button>
+          <a class="file-btn ml-open2" href="files/mission/hanoi-2026-09.pdf" target="_blank" rel="noopener">🗂 2026년 9월 지난 편지 보기</a>
+        </div>
+
+        <div class="ml-card">
+          <div class="ml-card-head">
             <span class="ml-cc" aria-hidden="true">CA</span>
             <div>
               <b>박주현·문미정 선교사</b>
@@ -3250,25 +3279,6 @@ var SF_DEFAULT_VIEW = 'auto';
           <a class="file-btn solid ml-open" href="files/mission/philippines-kim-2026-report.pdf" target="_blank" rel="noopener">📄 사역보고 원문 열기 (PDF)</a>
         </div>
 
-        <div class="ml-card">
-          <div class="ml-card-head">
-            <span class="ml-cc" aria-hidden="true">VN</span>
-            <div>
-              <b>하노이 쌀집 사역팀</b>
-              <span class="ml-meta">베트남 하노이 · 2026년 9월</span>
-            </div>
-          </div>
-          <p class="ml-card-sum">HIS(하노이국제인학교) 14기 입학식으로 6명의 신입생을 맞이했고 3학년 5명이 목회 실습 중이며, HIS 졸업생들을 통해 개척된 24개 교회를 위해 기도하고 있습니다. 라오스·중국 접경 M지역에서 여름성경캠프를 열었고, 16년째 이어온 Worship School(하이퐁)과 다낭 7개국 연합캠프, 캄보디아 파송, 세움봉사단·청년중기봉사단 사역도 함께 감당했습니다.</p>
-          <div class="ml-prayer">
-            <b>함께 기도해 주세요</b>
-            <ul>
-              <li>등록하지 않은 곳에서도 예배와 성경을 가르칠 수 있도록, 학생들이 맘껏 배우고 훈련받도록</li>
-              <li>후원기관과 후원교회·후원자들을 위해, 학교 운영 재정에 어려움이 없도록</li>
-              <li>이 땅 위정자들과 교회 지도자·성도들을 위해</li>
-            </ul>
-          </div>
-          <a class="file-btn solid ml-open" href="files/mission/hanoi-2026-09.pdf" target="_blank" rel="noopener">📄 편지 원문 열기 (PDF)</a>
-        </div>
 
         <div class="ml-card">
           <div class="ml-card-head">
@@ -3291,6 +3301,54 @@ var SF_DEFAULT_VIEW = 'auto';
           <a class="file-btn solid ml-open" href="files/mission/cambodia-kim-2026-10-1.jpg" target="_blank" rel="noopener">🖼 편지 원문 사진 1 열기</a>
           <a class="file-btn ml-open2" href="files/mission/cambodia-kim-2026-10-2.jpg" target="_blank" rel="noopener">🖼 사진 2 열기 (기도제목)</a>
         </div>
+      </div>
+      <h3 class="camp-sec-title">2026년 12월 하노이 쌀집이야기 · 11쪽 미리보기</h3>
+      <p class="page-sub" style="margin: -6px 0 0;">이미지를 누르면 크게 보며 좌우 버튼(또는 키보드 ← →)으로 1~11쪽을 넘겨 볼 수 있습니다.</p>
+      <div class="pl-gallery hanoi-gallery">
+        <button class="pl-page" type="button" onclick="openHanoiPage(0)" aria-label="2026년 12월 하노이 쌀집이야기 1쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p1.jpg" alt="2026년 12월 하노이 쌀집이야기 1쪽 — 표지와 12월 인사" loading="lazy">
+          <span>1쪽 · 표지와 12월 인사</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(1)" aria-label="2026년 12월 하노이 쌀집이야기 2쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p2.jpg" alt="2026년 12월 하노이 쌀집이야기 2쪽 — HIS(하노이국제신학교) — 열정으로 성장하는 재학생들" loading="lazy">
+          <span>2쪽 · HIS — 열정으로 성장하는 재학생들</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(2)" aria-label="2026년 12월 하노이 쌀집이야기 3쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p3.jpg" alt="2026년 12월 하노이 쌀집이야기 3쪽 — 성탄 장식 · 성탄예배와 새로운 가정" loading="lazy">
+          <span>3쪽 · 성탄 장식 · 성탄예배와 새로운 가정</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(3)" aria-label="2026년 12월 하노이 쌀집이야기 4쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p4.jpg" alt="2026년 12월 하노이 쌀집이야기 4쪽 — VISION HOUSE — 지체들 소식 · Vinh 목사님 1주기 추도예배" loading="lazy">
+          <span>4쪽 · VISION HOUSE — 지체들 소식</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(4)" aria-label="2026년 12월 하노이 쌀집이야기 5쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p5.jpg" alt="2026년 12월 하노이 쌀집이야기 5쪽 — 2026 여성사역자 세미나 — 이마고 대화법" loading="lazy">
+          <span>5쪽 · 2026 여성사역자 세미나 — 이마고 대화법</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(5)" aria-label="2026년 12월 하노이 쌀집이야기 6쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p6.jpg" alt="2026년 12월 하노이 쌀집이야기 6쪽 — GCS NGO — 청년중기봉사단(특수교육) 2기 활동" loading="lazy">
+          <span>6쪽 · GCS NGO — 청년중기봉사단 2기 활동</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(6)" aria-label="2026년 12월 하노이 쌀집이야기 7쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p7.jpg" alt="2026년 12월 하노이 쌀집이야기 7쪽 — GCS NGO — 나누고가게 컴퓨터 기증" loading="lazy">
+          <span>7쪽 · GCS NGO — 나누고가게 컴퓨터 기증</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(7)" aria-label="2026년 12월 하노이 쌀집이야기 8쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p8.jpg" alt="2026년 12월 하노이 쌀집이야기 8쪽 — 2026 성탄소식 — 곳곳의 성탄예배" loading="lazy">
+          <span>8쪽 · 2026 성탄소식 — 곳곳의 성탄예배</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(8)" aria-label="2026년 12월 하노이 쌀집이야기 9쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p9.jpg" alt="2026년 12월 하노이 쌀집이야기 9쪽 — 사역현장 소식 — 복음 들고 산을 넘는 자들" loading="lazy">
+          <span>9쪽 · 사역현장 소식 — 복음 들고 산을 넘는 자들</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(9)" aria-label="2026년 12월 하노이 쌀집이야기 10쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p10.jpg" alt="2026년 12월 하노이 쌀집이야기 10쪽 — 사역현장 소식 — 전도·심방 물품 배달" loading="lazy">
+          <span>10쪽 · 사역현장 소식 — 전도·심방 물품 배달</span>
+        </button>
+        <button class="pl-page" type="button" onclick="openHanoiPage(10)" aria-label="2026년 12월 하노이 쌀집이야기 11쪽 크게 보기">
+          <img decoding="async" src="images/missionary-hanoi-2026-12-p11.jpg" alt="2026년 12월 하노이 쌀집이야기 11쪽 — 감사와 축복 — 이사야 61:1-2" loading="lazy">
+          <span>11쪽 · 감사와 축복 — 이사야 61:1-2</span>
+        </button>
       </div>
       <p class="letter-meta">위 소식과 기도제목은 선교사님이 보내 주신 원문에서 옮긴 것입니다. 원문 전체는 각 편지의 「원문 열기」로 확인하실 수 있습니다.</p>
     </article>
@@ -3819,6 +3877,17 @@ const POSTS = {
       + '<div class="rc-actions"><a class="camp-btn solid" href="files/prayer-letter-2027-01.pdf?v=3" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
       + '<button type="button" class="camp-btn solid" onclick="closeModal();openLetterPage(0);">4쪽 이미지로 크게 보기</button>'
       + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
+      + '</div>'
+  },
+  hanoi202612: {
+    title: "2026년 12월 하노이 쌀집이야기 (하노이 쌀집 사역팀 · 2026년 12월)",
+    html: '<div class="rc-camp">'
+      + '<p class="rc-verse">하나님의 한결같은 은혜와 사랑에도 불구하고 늘 거역하고 배반하는 인간의 욕심으로 인하여 세상은 오늘도 평안하지 않습니다. 그래도 끝까지 하나님의 선하심과 자비와 긍휼을 믿으며, 어둔 세상에 작은 불꽃으로 살아가리라 다시 다짐하며 2026년의 마지막 12월을 보냅니다.</p>'
+      + '<p><strong>12월 소식</strong><br>· HIS(하노이국제신학교) — 성탄 장식·성탄 초청예배, 성경 1,000구절 암송 운동, 졸업생 개척 24개 교회<br>· VISION HOUSE — 지체들 소식, Vinh 목사님 1주기 추도예배<br>· 2026 여성사역자 세미나 — 베트남 7개 교단 140명, 김덕수 목사 「이마고 대화법」<br>· GCS NGO — 청년중기봉사단(특수교육) 2기 활동 종료, 나누고가게 컴퓨터 4대 기증<br>· 사역현장 — 곳곳의 성탄소식, 침례와 전도·심방 물품 배달</p>'
+      + '<p><strong>기도제목</strong><br>· 등록하지 않은 곳에서 예배·성경을 가르칠 수 없는 단속 가운데 있으니 학생들이 맘껏 공부하고 훈련받도록 안전을 지켜 주시도록<br>· 후원기관·후원교회·후원자들과 학교 운영 재정에 어려움이 없도록<br>· 이 땅 위정자들과 교회 지도자·성도들을 위해<br>· HIS 졸업생들이 개척한 24개 교회마다 새로운 사람들이 몰려오고 성도들이 하나님의 능력과 은혜를 경험하며 성숙해 가도록<br>· 종교정책의 압박 속에서도 성도들이 신앙을 떠나지 않고, 여성사역자들이 지치지 않도록</p>'
+      + '<div class="rc-actions"><a class="camp-btn solid" href="files/mission/hanoi-2026-12.pdf" target="_blank" rel="noopener">편지 원문 PDF 열기</a>'
+      + '<button type="button" class="camp-btn solid" onclick="closeModal();openHanoiPage(0);">11쪽 이미지로 크게 보기</button>'
+      + '<button type="button" class="camp-btn solid" onclick="closeModal();goMission();">선교 탭에서 기도제목 보기</button></div>'
       + '</div>'
   },
   thursday: {
@@ -4354,9 +4423,26 @@ var LETTER_PAGES = [
   { src: 'images/prayer-letter-2027-01-p3.jpg?v=3', cap: '2027년 1월 동역자 기도편지 · 3쪽 — 내 다짐이 무너져도 / 딸의 심장을 만들려던 아버지' },
   { src: 'images/prayer-letter-2027-01-p4.jpg?v=3', cap: '2027년 1월 동역자 기도편지 · 4쪽 — 가장 따뜻한 자리에서 자란 기적 / 보이지 않는 곳에서 약속, 신독' }
 ];
-var LP = { idx: 0 };
-function openLetterPage(i) {
-  LP.idx = Math.max(0, Math.min(LETTER_PAGES.length - 1, i || 0));
+/* 2026년 12월 하노이 쌀집이야기 · 11쪽 이미지 넘겨 보기 */
+var HANOI_PAGES = [
+  { src: 'images/missionary-hanoi-2026-12-p1.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 1쪽 — 표지와 12월 인사' },
+  { src: 'images/missionary-hanoi-2026-12-p2.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 2쪽 — HIS(하노이국제신학교) — 열정으로 성장하는 재학생들' },
+  { src: 'images/missionary-hanoi-2026-12-p3.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 3쪽 — 성탄 장식 · 성탄예배와 새로운 가정' },
+  { src: 'images/missionary-hanoi-2026-12-p4.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 4쪽 — VISION HOUSE — 지체들 소식 · Vinh 목사님 1주기 추도예배' },
+  { src: 'images/missionary-hanoi-2026-12-p5.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 5쪽 — 2026 여성사역자 세미나 — 이마고 대화법' },
+  { src: 'images/missionary-hanoi-2026-12-p6.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 6쪽 — GCS NGO — 청년중기봉사단(특수교육) 2기 활동' },
+  { src: 'images/missionary-hanoi-2026-12-p7.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 7쪽 — GCS NGO — 나누고가게 컴퓨터 기증' },
+  { src: 'images/missionary-hanoi-2026-12-p8.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 8쪽 — 2026 성탄소식 — 곳곳의 성탄예배' },
+  { src: 'images/missionary-hanoi-2026-12-p9.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 9쪽 — 사역현장 소식 — 복음 들고 산을 넘는 자들' },
+  { src: 'images/missionary-hanoi-2026-12-p10.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 10쪽 — 사역현장 소식 — 전도·심방 물품 배달' },
+  { src: 'images/missionary-hanoi-2026-12-p11.jpg', cap: '2026년 12월 하노이 쌀집이야기 · 11쪽 — 감사와 축복 — 이사야 61:1-2' }
+];
+var LP = { idx: 0, pages: LETTER_PAGES };
+function openLetterPage(i) { openPageViewer(LETTER_PAGES, i); }
+function openHanoiPage(i) { openPageViewer(HANOI_PAGES, i); }
+function openPageViewer(pages, i) {
+  LP.pages = pages;
+  LP.idx = Math.max(0, Math.min(pages.length - 1, i || 0));
   var lb = document.getElementById('lightbox');
   if (!lb) return;
   lb.classList.remove('dw');
@@ -4365,18 +4451,20 @@ function openLetterPage(i) {
   lpRender();
 }
 function lpRender() {
-  var p = LETTER_PAGES[LP.idx];
+  var pages = LP.pages || LETTER_PAGES;
+  var p = pages[LP.idx];
   if (!p) return;
   var img = document.getElementById('lightbox-img');
   if (img) { img.src = p.src; img.alt = p.cap; }
   var cap = document.getElementById('lightbox-cap');
-  if (cap) cap.innerHTML = '<b>' + p.cap + '</b>' + (LP.idx + 1) + ' / ' + LETTER_PAGES.length;
+  if (cap) cap.innerHTML = '<b>' + p.cap + '</b>' + (LP.idx + 1) + ' / ' + pages.length;
   var prev = document.getElementById('lb-prev'), next = document.getElementById('lb-next');
   if (prev) { prev.disabled = (LP.idx === 0); prev.setAttribute('aria-label', '이전 쪽 (기도편지)'); }
-  if (next) { next.disabled = (LP.idx === LETTER_PAGES.length - 1); next.setAttribute('aria-label', '다음 쪽 (기도편지)'); }
+  if (next) { next.disabled = (LP.idx === pages.length - 1); next.setAttribute('aria-label', '다음 쪽 (기도편지)'); }
 }
 function lpStep(n) {
-  LP.idx = Math.max(0, Math.min(LETTER_PAGES.length - 1, LP.idx + n));
+  var pages = LP.pages || LETTER_PAGES;
+  LP.idx = Math.max(0, Math.min(pages.length - 1, LP.idx + n));
   lpRender();
 }
 function lbNavStep(n) {

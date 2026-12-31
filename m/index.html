@@ -884,11 +884,11 @@ var SF_DEFAULT_VIEW = 'mobile';
 
   /* ===== 믿음의 세대 선교회 새 캘리그라피 배너 (2026-12-31) ===== */
   .faith-banner .odm-banner-art img { max-width: 420px; }
-  .school-cover.faith-cover img { max-width: 660px; }
+  .school-cover.faith-cover img { max-width: none; width: 100%; }
   @media (max-width: 640px) {
-    .school-cover.faith-cover img { width: 92%; }
+    .school-cover.faith-cover img { width: 100%; }
   }
-  html[data-view="mobile"] .school-cover.faith-cover img { width: 92%; }
+  html[data-view="mobile"] .school-cover.faith-cover img { width: 100%; }
 
   /* 다음세대 탭 school-card 상단 커버 */
   .school-cover { display: block; background: #fff; border-bottom: 1px solid var(--line); }
@@ -2425,7 +2425,7 @@ var SF_DEFAULT_VIEW = 'mobile';
       <div class="odm-banner-body">
         <span class="odm-banner-kicker">청소년 사역 · 지정기부금 단체</span>
         <h2 class="odm-banner-title">믿음의 세대 선교회</h2>
-        <p class="odm-banner-sub">영혼구원과 다음세대와 참된예배자를 세우는 공동체 — 2027 믿음의 세대 제16차 청소년 겨울 캠프 RE-STORE · 2027. 1. 28(목)~30(토) · 순천시 청소년 수련원</p>
+        <p class="odm-banner-sub">영혼구원과 다음세대와 참된예배자를 세우는 공동체 — 제16차 청소년 겨울 캠프 RE-STORE · 1/28(목)~30(토) · 순천시 청소년 수련원</p>
         <div class="odm-banner-actions">
           <a class="school-btn" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">믿음의 세대 홈페이지 <span aria-hidden="true">↗</span></a>
           <button class="school-btn ghost" type="button" onclick="goCamp()">2027 겨울캠프 안내</button>

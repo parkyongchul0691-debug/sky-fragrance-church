@@ -282,51 +282,28 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   html[data-view="mobile"] .affil-card { min-width: 0; }
 
-  /* ===== Hero — 어깨동무학교 배너와 같은 가로 2단 흰색 카드 (2026-12-29) =====
-     왼쪽: 캘리그라피 배너(2:1 그대로·모서리 둥글게), 오른쪽: 배지·제목·소개·
-     pill 버튼·캐러셀 점(왼쪽 정렬). 좁은 화면·모바일 보기에서는 한 카드 안에서
-     위(이미지)/아래(글·버튼)로 쌓인다. 캐러셀 동작(setSlide)은 그대로 둔다. */
+  /* ===== Hero — 어깨동무학교·믿음의세대 배너와 같은 가로 2단 흰색 카드 (2026-12-29 · 2026-12-31 크기 통일)
+     세 카드(교회 히어로 .hero-card · 어깨동무학교 #odm-banner · 믿음의 세대 #faith-banner)는
+     아래 '홈 캘리그라피 배너 3종 공용 규칙(2026-12-31)'을 함께 쓴다: 카드 폭·높이·패딩·모서리·
+     좌우 비율·왼쪽 2:1 캘리그라피 박스가 모두 같다. 오른쪽은 배지·제목·소개·pill 버튼·캐러셀 점.
+     좁은 화면·모바일 보기에서는 한 카드 안에서 위(이미지)/아래(글·버튼)로 쌓인다.
+     캐러셀 동작(setSlide)은 그대로 둔다. */
   .hero {
     position: relative;
     max-width: 1120px; margin: 0 auto;
     padding: 12px 12px 0;
   }
-  .hero-card {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-    align-items: center;
-    background: var(--surface-glass);
-    -webkit-backdrop-filter: blur(10px) saturate(1.05);
-    backdrop-filter: blur(10px) saturate(1.05);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden; box-shadow: var(--shadow);
-  }
-  .hero-art {
-    margin: 0; padding: 16px 0 16px 16px; min-width: 0;
-    line-height: 0;
-  }
-  .hero-art img {
-    display: block; width: 100%; height: auto;
-    border-radius: 12px;
-    box-shadow: 0 10px 24px rgba(30, 22, 56, 0.20);
-  }
-  .hero-caption {
-    min-width: 0;
-    padding: 18px 24px 16px;
-    display: flex; flex-direction: column; align-items: flex-start;
-    text-align: left;
-  }
   .hero-badge {
     display: inline-block;
     padding: 2px 9px; border-radius: 999px;
     background: var(--brand-soft); color: var(--brand);
-    font-size: 11px; font-weight: 800; letter-spacing: 0.02em;
-    margin-bottom: 6px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.5;
+    margin-bottom: 5px;
   }
   .hero-title {
     margin: 0 0 4px;
     font-family: Hahmlet, Pretendard, serif;
-    font-size: clamp(18px, 2.1vw, 23px);
+    font-size: 20px;
     font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
     color: var(--ink);
   }
@@ -339,7 +316,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   }
   .hero-pill {
     display: inline-flex; align-items: center; gap: 4px;
-    padding: 6px 12px; border-radius: 999px;
+    padding: 7px 12px; border-radius: 999px;
     font-size: 12px; font-weight: 700;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -361,11 +338,6 @@ var SF_DEFAULT_VIEW = 'mobile';
   .hero-dot.active { width: 15px; background: var(--brand); }
   @media (max-width: 760px) {
     .hero { padding: 10px 12px 0; }
-    .hero-card { grid-template-columns: minmax(0, 1fr); }
-    .hero-art { padding: 12px 12px 0; }
-    .hero-caption { padding: 12px 14px 13px; }
-    .hero-title { font-size: 17px; }
-    .hero-desc { font-size: 12px; }
   }
 
   /* ===== 2027년 새해 인사 카드 (2026-12-31 · v6) =====
@@ -849,41 +821,78 @@ var SF_DEFAULT_VIEW = 'mobile';
   .school-meta a { font-weight: 800; color: var(--brand); }
   .school-meta a:hover { text-decoration: underline; }
 
-  /* ===== 순천어깨동무학교 새 캘리그라피 배너 (2026-12-27) ===== */
+  /* ===== 홈 캘리그라피 배너 3종 공용 규칙 (2026-12-31 크기 통일) =====
+     순천하늘향기교회(.hero-card) · 순천어깨동무학교(#odm-banner) · 믿음의 세대(#faith-banner)
+     세 카드의 폭(max-width 1096px)·높이·패딩·모서리(16px)·좌우 그리드 비율(1 : 1.46)과
+     왼쪽 캘리그라피 이미지 박스(2:1 · padding 12px · radius 12px)를 똑같이 맞춘다.
+     세 이미지 모두 2:1이다 — 교회·어깨동무학교 1600×800, 믿음의 세대는 1600×604 원본에
+     위아래를 같은 살구색(#ebc089) 가장자리로 이어 붙인 1600×800 패딩본. */
+  .hero-card,
   .odm-banner {
-    --brand: #2d5240; --brand-deep: #1e3a2c; --accent: #b87b3d; --accent-soft: #f7efe5;
+    --brand: #2d5240; --brand-deep: #1e3a2c; --brand-soft: #e9f0ec;
+    --accent: #b87b3d; --accent-soft: #f7efe5;
     --ink: #1f2a24; --ink-muted: #5d6861;
 
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    margin: 0 0 14px; background: #fff; color: #1f2a24;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.46fr);
+    align-items: stretch;
+    width: 100%; max-width: 1096px; margin: 0 auto 14px; padding: 0;
+    background: #fff; color: #1f2a24;
     border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; box-shadow: var(--shadow);
   }
-  .odm-banner-art { display: flex; align-items: center; justify-content: center; background: #fff; }
-  .odm-banner-art img { display: block; width: 100%; max-width: 420px; height: auto; }
-  .odm-banner-body { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; }
-  .odm-banner-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--brand); }
-  .odm-banner-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #1f2a24; line-height: 1.3; }
-  .odm-banner-sub { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
+  .hero .hero-card { margin-bottom: 0; }
+  .hero-art,
+  .odm-banner-art {
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 12px; min-width: 0; line-height: 0;
+    background: #fff; text-decoration: none;
+  }
+  .hero-art img,
+  .odm-banner-art img {
+    display: block; width: 100%; max-width: none; height: auto;
+    aspect-ratio: 2 / 1; object-fit: cover; object-position: center;
+    border-radius: 12px; box-shadow: 0 2px 8px rgba(31, 42, 36, 0.10);
+  }
+  .hero-caption,
+  .odm-banner-body {
+    min-width: 0; padding: 16px 22px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    text-align: left;
+  }
+  .odm-banner-kicker {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.5;
+    margin-bottom: 5px;
+  }
+  .odm-banner-title {
+    margin: 0 0 4px;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+    color: var(--ink);
+  }
+  .odm-banner-sub { margin: 0 0 10px; font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
   .odm-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .odm-banner .school-btn { padding: 8px 13px; font-size: 12px; }
+  .odm-banner .school-btn { padding: 7px 12px; font-size: 12px; }
   .odm-banner .school-btn.ghost { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
   .odm-banner .school-btn.ghost:hover { background: var(--brand-soft); }
-  @media (max-width: 760px) {
-    .odm-banner { grid-template-columns: minmax(0, 1fr); }
-    .odm-banner-art { padding: 10px 14px 0; }
-    .odm-banner-body { padding: 12px 14px 14px; }
-    .odm-banner-title { font-size: 17px; }
+  @media (max-width: 1060px) {
+    .hero-card, .odm-banner { grid-template-columns: minmax(0, 1fr); }
+    .hero-art, .odm-banner-art { padding: 12px 12px 0; }
+    .hero-caption, .odm-banner-body { padding: 12px 14px 14px; }
+    .hero-title, .odm-banner-title { font-size: 17px; }
+    .hero-desc, .odm-banner-sub { font-size: 12px; }
+    .hero-pill, .odm-banner .school-btn { padding: 7px 11px; font-size: 11.5px; }
   }
-  html[data-view="mobile"] .odm-banner { grid-template-columns: minmax(0, 1fr); }
-  html[data-view="mobile"] .odm-banner-art { padding: 10px 12px 0; }
-  html[data-view="mobile"] .odm-banner-body { padding: 12px 14px 14px; }
-  html[data-view="mobile"] .odm-banner-title { font-size: 16px; }
-  html[data-view="mobile"] .odm-banner-sub { font-size: 11.5px; }
-  html[data-view="mobile"] .odm-banner .school-btn { padding: 7px 11px; font-size: 11.5px; }
+  html[data-view="mobile"] .hero-card, html[data-view="mobile"] .odm-banner { grid-template-columns: minmax(0, 1fr); }
+  html[data-view="mobile"] .hero-art, html[data-view="mobile"] .odm-banner-art { padding: 12px 12px 0; }
+  html[data-view="mobile"] .hero-caption, html[data-view="mobile"] .odm-banner-body { padding: 12px 14px 14px; }
+  html[data-view="mobile"] .hero-title, html[data-view="mobile"] .odm-banner-title { font-size: 17px; }
+  html[data-view="mobile"] .hero-desc, html[data-view="mobile"] .odm-banner-sub { font-size: 12px; }
+  html[data-view="mobile"] .hero-pill, html[data-view="mobile"] .odm-banner .school-btn { padding: 7px 11px; font-size: 11.5px; }
 
-  /* ===== 믿음의 세대 선교회 새 캘리그라피 배너 (2026-12-31) ===== */
-  .faith-banner .odm-banner-art img { max-width: 420px; }
+  /* ===== 믿음의 세대 선교회 배너(2:1 패딩본) · 다음세대 탭 커버 ===== */
+  .faith-banner .odm-banner-art img { max-width: none; }
   .school-cover.faith-cover img { max-width: none; width: 100%; }
   @media (max-width: 640px) {
     .school-cover.faith-cover img { width: 100%; }
@@ -1055,14 +1064,8 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="mobile"] .nav-desktop { display: none !important; }
   html[data-view="mobile"] .nav-mobile { display: flex !important; }
   html[data-view="mobile"] .hero { padding: 10px 10px 0; }
-  html[data-view="mobile"] .hero-card { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
-  html[data-view="mobile"] .hero-art { padding: 12px 12px 0; }
   html[data-view="mobile"] .school-cover img { width: 66%; }
-  html[data-view="mobile"] .hero-caption { padding: 12px 14px 13px; }
-  html[data-view="mobile"] .hero-title { font-size: 17px; }
-  html[data-view="mobile"] .hero-desc { font-size: 12px; }
-  html[data-view="mobile"] .hero-pill { padding: 6px 11px; font-size: 12px; }
-  html[data-view="mobile"] .hero-dots { margin-top: 9px; }
+  html[data-view="mobile"] .hero-dots { margin-top: 10px; }
   html[data-view="mobile"] .container { padding: 14px 12px calc(34px + env(safe-area-inset-bottom)); }
   html[data-view="mobile"] .bento-grid { grid-template-columns: 1fr !important; gap: 12px; }
   html[data-view="mobile"] .worship-strip { grid-template-columns: 1fr !important; padding: 14px; }
@@ -1082,7 +1085,7 @@ var SF_DEFAULT_VIEW = 'mobile';
   html[data-view="pc"] .worship-strip, html.force-pc .worship-strip { grid-template-columns: 1.4fr 1fr !important; align-items: center; }
   html[data-view="pc"] .worship-times, html.force-pc .worship-times { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   html[data-view="pc"] .info-grid, html.force-pc .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: clamp(18px, 2.1vw, 23px); }
+  html[data-view="pc"] .hero-title, html.force-pc .hero-title { font-size: 20px; }
   html[data-view="pc"] body, html.force-pc body { max-width: none; }
   html[data-view="pc"] .mobile-quickbar, html.force-pc .mobile-quickbar { display: none !important; }
 
@@ -2296,7 +2299,7 @@ var SF_DEFAULT_VIEW = 'mobile';
 <section class="hero" aria-label="순천하늘향기교회 메인 배너">
   <div class="hero-card">
     <figure class="hero-art">
-      <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 92vw, 460px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
+      <img src="../images/hero-sky-fragrance-20261227.jpg?v=20261227" srcset="../images/hero-sky-fragrance-20261227-m.jpg?v=20261227 960w, ../images/hero-sky-fragrance-20261227.jpg?v=20261227 1600w" sizes="(max-width: 1060px) 92vw, 421px" alt="순천하늘향기교회 — 사람을 세우는 공동체 (붓글씨 캘리그라피와 예수님의 손)" width="1600" height="800" fetchpriority="high" decoding="async">
     </figure>
     <div class="hero-caption">
       <span class="hero-badge" id="hero-badge">2026 교회 표어 · 순천노회 소속</span>
@@ -2403,7 +2406,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 순천어깨동무학교 새 캘리그라피 배너 (2026-12-27) -->
     <article class="odm-banner" id="odm-banner" aria-label="순천어깨동무학교">
       <a class="odm-banner-art" href="https://schfch.kr/school/">
-        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 760px) 384px, 420px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
+        <img src="../images/banner-shoulder-school-20261227.jpg?v=20261227" srcset="../images/banner-shoulder-school-20261227-m.jpg?v=20261227 960w, ../images/banner-shoulder-school-20261227.jpg?v=20261227 1600w" sizes="(max-width: 1060px) 92vw, 421px" alt="어깨동무학교 — 시대를 책임지는 사람을 세우는 공동체 (십자가를 든 손과 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
       </a>
       <div class="odm-banner-body">
         <span class="odm-banner-kicker">대안교육 공동체 · 지정기부금 단체</span>
@@ -2420,7 +2423,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 믿음의 세대 선교회 새 캘리그라피 배너 (2026-12-31) -->
     <article class="odm-banner faith-banner" id="faith-banner" aria-label="믿음의 세대 선교회">
       <a class="odm-banner-art" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">
-        <img src="../images/banner-faith-generation-20261231.jpg?v=20261231" srcset="../images/banner-faith-generation-20261231-m.jpg?v=20261231 960w, ../images/banner-faith-generation-20261231.jpg?v=20261231 1600w" sizes="(max-width: 760px) 384px, 420px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="604" loading="lazy" decoding="async">
+        <img src="../images/banner-faith-generation-20261231.jpg?v=20261231b" srcset="../images/banner-faith-generation-20261231-m.jpg?v=20261231b 960w, ../images/banner-faith-generation-20261231.jpg?v=20261231b 1600w" sizes="(max-width: 1060px) 92vw, 421px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
       </a>
       <div class="odm-banner-body">
         <span class="odm-banner-kicker">청소년 사역 · 지정기부금 단체</span>
@@ -3040,7 +3043,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 2027 겨울캠프 상세 -->
     <article class="page-card camp-panel" id="camp-2027">
       <a class="school-cover faith-cover" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer" aria-label="믿음의 세대 선교회 홈페이지">
-        <img src="../images/banner-faith-generation-20261231.jpg?v=20261231" srcset="../images/banner-faith-generation-20261231-m.jpg?v=20261231 960w, ../images/banner-faith-generation-20261231.jpg?v=20261231 1600w" sizes="(max-width: 760px) 92vw, 660px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="604" loading="lazy" decoding="async">
+        <img src="../images/banner-faith-generation-20261231.jpg?v=20261231b" srcset="../images/banner-faith-generation-20261231-m.jpg?v=20261231b 960w, ../images/banner-faith-generation-20261231.jpg?v=20261231b 1600w" sizes="(max-width: 760px) 92vw, 660px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="800" loading="lazy" decoding="async">
       </a>
       <div class="camp-banner">
         <div class="camp-banner-txt">

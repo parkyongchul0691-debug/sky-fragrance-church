@@ -1482,7 +1482,7 @@ var SF_DEFAULT_VIEW = 'mobile';
     word-break: keep-all; overflow-wrap: anywhere;
   }
 
-  /* ===== 12월 동역자 기도편지 · 성탄 인사 ===== */
+  /* ===== 동역자 기도편지 · 인사 카드 ===== */
   .letter-strip, .event-strip {
     display: grid; grid-template-columns: 1fr; gap: 14px;
     margin-top: 16px; padding: 16px;
@@ -2486,7 +2486,6 @@ var SF_DEFAULT_VIEW = 'mobile';
         <ul class="post-list">
           <li><button class="post-item" onclick="openPost('camp')"><span class="post-date">캠프</span><span class="post-txt">2027 믿음의 세대 겨울캠프 RE-STORE · 1/28~30 참가 신청</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('letter202701')"><span class="post-date">1월</span><span class="post-txt">2027년 1월 동역자 기도편지 · 1월 인사말</span><span class="new-badge">N</span></button></li>
-          <li><button class="post-item" onclick="openPost('letter')"><span class="post-date">12월</span><span class="post-txt">12월 동역자 기도편지 · 성탄 인사 카드</span></button></li>
           <li><button class="post-item" onclick="goThursday()"><span class="post-date">12.17</span><span class="post-txt">목요열린예배 · 박용철 담당목사 · 하나님이 나를 버리신 걸까?</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news2')"><span class="post-date">12월</span><span class="post-txt">순천 어깨동무학교 CMS 200구좌 후원 기도제목</span><span class="new-badge">N</span></button></li>
           <li><button class="post-item" onclick="openPost('news3')"><span class="post-date">12.15</span><span class="post-txt">순천노회 교육훈련부 전체모임 및 부서 사역</span></button></li>
@@ -2494,7 +2493,7 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><button class="post-item" onclick="openPost('news5')"><span class="post-date">선교</span><span class="post-txt">필리핀 3개 선교지 &amp; 순천 CYA · 번개탄TV 협력 후원</span></button></li>
         </ul>
         <div class="card-fill cf-row">
-          <img class="cf-thumb" src="../images/thumb/prayer-letter-2027-01.jpg" alt="2027년 1월 동역자 기도편지 1쪽 표지" loading="lazy" decoding="async">
+          <img class="cf-thumb" src="../images/thumb/prayer-letter-2027-01.jpg?v=2" alt="2027년 1월 동역자 기도편지 1쪽 표지" loading="lazy" decoding="async">
           <div>
             <div class="cf-head"><span class="cf-tag">1월</span>동역자 기도편지</div>
             <p class="cf-sub">2027년 새해 첫 달, 어깨동무학교 입학설명회와 신년 교사 세미나, 제16차 겨울 청소년 캠프로 새해를 엽니다.</p>
@@ -2503,21 +2502,9 @@ var SF_DEFAULT_VIEW = 'mobile';
               <li>믿음의 세대 — 제16차 겨울 캠프 RE-STORE(1/28~30)</li>
             </ul>
             <div style="display:flex;flex-wrap:wrap;gap:5px">
-              <a class="cf-btn" href="../files/prayer-letter-2027-01.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
+              <a class="cf-btn" href="../files/prayer-letter-2027-01.pdf?v=2" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
               <button class="cf-btn ghost" type="button" onclick="openLetterPage(0)">🖼 4쪽 보기</button>
             </div>
-          </div>
-        </div>
-        <div class="card-fill cf-row">
-          <img class="cf-thumb" src="../images/thumb/december-greeting-2026.jpg" alt="12월 동역자 기도편지 · 성탄 인사 카드" loading="lazy" decoding="async">
-          <div>
-            <div class="cf-head"><span class="cf-tag">12월</span>동역자 기도편지</div>
-            <p class="cf-sub">성탄의 기쁨과 평강이 동역자 여러분의 가정에 가득하기를 기도합니다.</p>
-            <ul class="cf-list">
-              <li>어깨동무학교 — 2027 신입생 모집·등록 정비</li>
-              <li>믿음의 세대 — 제16차 겨울캠프 준비</li>
-            </ul>
-            <a class="cf-btn" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
           </div>
         </div>
         <div class="card-fill ml-fill">
@@ -2759,8 +2746,8 @@ var SF_DEFAULT_VIEW = 'mobile';
     <!-- 2027년 1월 동역자 기도편지 · 1월 인사말 (2026-12-31) -->
     <div class="letter-strip" id="letter-home-2027-01">
       <div class="letter-media">
-        <button type="button" onclick="openLightbox('../images/january-greeting-2027.jpg', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">
-          <img decoding="async" src="../images/thumb/january-greeting-2027.jpg" alt="2027년 1월 인사말 — 12월 한 달도 수고 많으셨어요! 1월 새해 복 많이 받으세요!" loading="lazy">
+        <button type="button" onclick="openLightbox('../images/january-greeting-2027.jpg?v=2', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">
+          <img decoding="async" src="../images/thumb/january-greeting-2027.jpg?v=2" alt="2027년 1월 인사말 — 12월 한 달도 수고 많으셨어요! 1월 새해 복 많이 받으세요!" loading="lazy">
         </button>
       </div>
       <div class="letter-body">
@@ -2768,30 +2755,13 @@ var SF_DEFAULT_VIEW = 'mobile';
         <h2 class="letter-title">2027년 1월 동역자 기도편지 · 1월 인사말</h2>
         <p class="letter-text">2027년 새해가 밝았습니다. 1월에는 어깨동무학교 입학설명회(1월 16일)와 신년 교사 세미나(1월 8~9일), 제16차 겨울 청소년 캠프 RE-STORE(1월 28~30일)로 새해를 시작합니다. 하나님께서 예비하신 다음세대를 세우는 일에 변함없이 함께해 주시기를 부탁드립니다.</p>
         <div class="letter-actions">
-          <a class="file-btn solid" href="../files/prayer-letter-2027-01.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 보기</a>
+          <a class="file-btn solid" href="../files/prayer-letter-2027-01.pdf?v=2" target="_blank" rel="noopener">📄 기도편지 PDF 보기</a>
           <button class="file-btn" type="button" onclick="openLetterPage(0)">🖼 4쪽 이미지로 크게 보기</button>
           <button class="file-btn" type="button" onclick="goLetter()">기도제목 · 소식 자세히</button>
         </div>
       </div>
     </div>
 
-    <!-- 12월 동역자 기도편지 · 성탄 인사 -->
-    <div class="letter-strip" id="letter-home">
-      <div class="letter-media">
-        <button type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드 · 다음세대 선교사 박용철 목사')">
-          <img decoding="async" src="../images/thumb/december-greeting-2026.jpg" alt="2026년 12월 성탄 인사 카드" loading="lazy">
-        </button>
-      </div>
-      <div class="letter-body">
-        <p class="letter-sub">2026년 12월 동역자 소식</p>
-        <h2 class="letter-title">12월 동역자 기도편지 · 성탄 인사</h2>
-        <p class="letter-text">한 해의 마지막 달, 어깨동무학교 우수프로그램과 2027학년도 신입생 모집을 준비하고, 제16차 믿음의 세대 겨울 청소년 캠프를 임원과 스텝들이 발로 뛰며 준비하고 있습니다. 남은 시간이 더 많이 따뜻하고 행복한 결실로 가득하시길 소망합니다.</p>
-        <div class="letter-actions">
-          <a class="file-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 보기</a>
-          <button class="file-btn" type="button" onclick="goLetter()">기도제목 · 소식 자세히</button>
-        </div>
-      </div>
-    </div>
 
     <!-- 하단 연락처 & 지도 -->
     <div class="contact-bar">
@@ -3465,17 +3435,17 @@ var SF_DEFAULT_VIEW = 'mobile';
 
       <div class="letter-strip plain">
         <div class="letter-media">
-          <button type="button" onclick="openLightbox('../images/january-greeting-2027.jpg', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">
-            <img decoding="async" src="../images/thumb/january-greeting-2027.jpg" alt="2027년 1월 인사말 — 12월 한 달도 수고 많으셨어요! 1월 새해 복 많이 받으세요!" loading="lazy">
+          <button type="button" onclick="openLightbox('../images/january-greeting-2027.jpg?v=2', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">
+            <img decoding="async" src="../images/thumb/january-greeting-2027.jpg?v=2" alt="2027년 1월 인사말 — 12월 한 달도 수고 많으셨어요! 1월 새해 복 많이 받으세요!" loading="lazy">
           </button>
         </div>
         <div class="letter-body">
           <p class="letter-text">할렐루야! 2027년 새해가 밝았습니다. 지난 한 해 보이지 않는 곳에서도 쉬지 않고 일하시며 이 사역의 길을 신실하게 이끄신 하나님께 감사를 올려 드립니다. 2026년은 눈에 띄는 열매보다 조용한 순종이 많았던 한 해였고, 무엇보다 동역자 여러분이 보내 주신 기도와 후원이 있었기에 오늘 이 자리에 설 수 있었습니다. 새해 첫 달, 여러분의 가정과 삶의 터전 위에 하늘의 위로와 평강이 가득하기를 기도합니다. 2027년에도 하나님께서 예비하신 다음세대를 세우는 일에 변함없이 함께해 주시기를 부탁드립니다.</p>
           <div class="letter-actions">
-            <a class="file-btn solid" href="../files/prayer-letter-2027-01.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
-            <a class="file-btn" href="../files/prayer-letter-2027-01.pdf" download="2027-01-prayer-letter.pdf">PDF 내려받기</a>
-            <button class="file-btn" type="button" onclick="openLightbox('../images/january-greeting-2027.jpg', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">인사말 카드 크게 보기</button>
-            <a class="file-btn" href="../images/january-greeting-2027.jpg" download="2027-1월-인사말-박용철목사.jpg">⬇ 인사말 카드 저장</a>
+            <a class="file-btn solid" href="../files/prayer-letter-2027-01.pdf?v=2" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
+            <a class="file-btn" href="../files/prayer-letter-2027-01.pdf?v=2" download="2027-01-prayer-letter.pdf">PDF 내려받기</a>
+            <button class="file-btn" type="button" onclick="openLightbox('../images/january-greeting-2027.jpg?v=2', '2027년 1월 인사말 · 다음세대 선교사 박용철 목사')">인사말 카드 크게 보기</button>
+            <a class="file-btn" href="../images/january-greeting-2027.jpg?v=2" download="2027-1월-인사말-박용철목사.jpg">⬇ 인사말 카드 저장</a>
           </div>
         </div>
       </div>
@@ -3484,19 +3454,19 @@ var SF_DEFAULT_VIEW = 'mobile';
       <p class="page-sub" style="margin: -6px 0 0;">이미지를 누르면 크게 보며 좌우 버튼으로 1~4쪽을 넘겨 볼 수 있습니다.</p>
       <div class="pl-gallery">
         <button class="pl-page" type="button" onclick="openLetterPage(0)" aria-label="2027년 1월 동역자 기도편지 1쪽 크게 보기">
-          <img decoding="async" src="../images/prayer-letter-2027-01-p1.jpg" alt="2027년 1월 동역자 기도편지 1쪽 — 1월 동역자 소식과 이 달의 필독서" loading="lazy">
+          <img decoding="async" src="../images/prayer-letter-2027-01-p1.jpg?v=2" alt="2027년 1월 동역자 기도편지 1쪽 — 1월 동역자 소식과 이 달의 필독서" loading="lazy">
           <span>1쪽 · 새해 인사와 사역 소식</span>
         </button>
         <button class="pl-page" type="button" onclick="openLetterPage(1)" aria-label="2027년 1월 동역자 기도편지 2쪽 크게 보기">
-          <img decoding="async" src="../images/prayer-letter-2027-01-p2.jpg" alt="2027년 1월 동역자 기도편지 2쪽 — 박용철 목사를 위한 기도와 1월 일정" loading="lazy">
+          <img decoding="async" src="../images/prayer-letter-2027-01-p2.jpg?v=2" alt="2027년 1월 동역자 기도편지 2쪽 — 박용철 목사를 위한 기도와 1월 일정" loading="lazy">
           <span>2쪽 · 기도제목과 1월 일정</span>
         </button>
         <button class="pl-page" type="button" onclick="openLetterPage(2)" aria-label="2027년 1월 동역자 기도편지 3쪽 크게 보기">
-          <img decoding="async" src="../images/prayer-letter-2027-01-p3.jpg" alt="2027년 1월 동역자 기도편지 3쪽 — 내 다짐이 무너져도 · 딸의 심장을 만들려던 아버지" loading="lazy">
+          <img decoding="async" src="../images/prayer-letter-2027-01-p3.jpg?v=2" alt="2027년 1월 동역자 기도편지 3쪽 — 내 다짐이 무너져도 · 딸의 심장을 만들려던 아버지" loading="lazy">
           <span>3쪽 · 내 다짐이 무너져도 / 딸의 심장을 만들려던 아버지</span>
         </button>
         <button class="pl-page" type="button" onclick="openLetterPage(3)" aria-label="2027년 1월 동역자 기도편지 4쪽 크게 보기">
-          <img decoding="async" src="../images/prayer-letter-2027-01-p4.jpg" alt="2027년 1월 동역자 기도편지 4쪽 — 가장 따뜻한 자리에서 자란 기적 · 보이지 않는 곳에서 약속, 신독" loading="lazy">
+          <img decoding="async" src="../images/prayer-letter-2027-01-p4.jpg?v=2" alt="2027년 1월 동역자 기도편지 4쪽 — 가장 따뜻한 자리에서 자란 기적 · 보이지 않는 곳에서 약속, 신독" loading="lazy">
           <span>4쪽 · 가장 따뜻한 자리에서 자란 기적 / 신독</span>
         </button>
       </div>
@@ -3522,8 +3492,8 @@ var SF_DEFAULT_VIEW = 'mobile';
         <div class="prayer-box">
           <h4>순천하늘향기교회 — 다음세대를 섬기며 선교를 후원하는 공동체</h4>
           <ul>
-            <li>1월 8일(금)~9일(토) 신년 교사 세미나에서 한 해의 방향을 말씀 앞에서 다시 확인하고 교사들의 마음과 손을 하나로 묶도록</li>
-            <li>홈페이지 온라인 주보·후원 신청을 통해 이 지역과 열방을 섬기는 걸음이 이어지도록</li>
+            <li>1월 8일(금)~9일(토) 신년 교사 세미나에서 순천노회 교육훈련부 부장으로 개회예배 설교를 잘 준비해 선포하고, 한 해의 방향을 말씀 앞에서 다시 확인하며 교사들의 마음과 손을 하나로 묶도록</li>
+            <li>피클 AI로 새롭게 단장한 교회 홈페이지(schfch.kr)에서 교회 소식과 매주일 온라인 주보, 다음세대 사역 후원 신청이 이어지며 이 지역의 다음세대와 청년, 열방을 섬기는 걸음이 이어지도록</li>
             <li>2027년 교회 사역과 어깨동무학교, 믿음의 세대 사역이 하나님의 인도하심 가운데 자라도록</li>
           </ul>
         </div>
@@ -3542,7 +3512,7 @@ var SF_DEFAULT_VIEW = 'mobile';
         <img class="book-detail-cover" src="../images/monthly-book-2026-12.jpg" alt="《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》 표지 — 조재욱 지음 · 두란노" width="440" height="721" loading="lazy" decoding="async">
         <h4>이 달의 필독서 — 인생을 만나다 (조재욱 · 두란노)</h4>
         <ul>
-          <li><strong>《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》</strong> · 조재욱 지음 · 두란노 — “많은 사람이 예수님에 대해서 알고 있지만 예수님을 모릅니다.” 부조리와 무기력, 텅 빈 마음, 고통과 불안, 방황과 분노 — 인생의 일곱 가지 순간마다 예수님이 찾아옵니다.</li>
+          <li><strong>《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》</strong> · 조재욱 지음 · 두란노 — “이 책은 예수님과 그분을 만난 사람들의 이야기를 통해 예수님이 어떤 분인지, 예수님이 우리의 삶에 찾아온다는 것은 어떤 것인지에 대해 이야기합니다. 예수님은 오늘날에도 여전히 우리에게 찾아오십니다.” 부조리하고 무기력하며 텅 빈, 고통스러운 마음 불안하고 방황하며 분노 가득한 순간 — 인생의 일곱 가지 순간마다 예수님이 찾아오십니다.</li>
         </ul>
       </div>
       <div class="prayer-box" style="margin-top: 10px;">
@@ -3554,92 +3524,9 @@ var SF_DEFAULT_VIEW = 'mobile';
           <li><strong>보이지 않는 곳에서 약속, 신독</strong> — 본립도생(本立道生) 기본이 바로 서면, 나아갈 길이 보인다. (논어 학이편)</li>
         </ul>
       </div>
-      <p class="letter-meta">기도편지 전문(4쪽)은 <a href="../files/prayer-letter-2027-01.pdf" target="_blank" rel="noopener">PDF로 확인</a>하실 수 있습니다. · 2027년 1월 후원 기도 편지</p>
+      <p class="letter-meta">기도편지 전문(4쪽)은 <a href="../files/prayer-letter-2027-01.pdf?v=2" target="_blank" rel="noopener">PDF로 확인</a>하실 수 있습니다. · 2027년 1월 후원 기도 편지</p>
     </div>
 
-    <!-- 12월 동역자 기도편지 -->
-    <div class="page-card" id="prayer-letter">
-      <h2 class="page-title">12월 동역자 기도편지 &amp; 성탄 인사</h2>
-      <p class="page-sub">2026년 12월 · 다음세대 선교사 박용철 목사 · 순천하늘향기교회 · 순천어깨동무학교 · 믿음의 세대</p>
-
-      <div class="letter-strip plain">
-        <div class="letter-media">
-          <button type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드 · 다음세대 선교사 박용철 목사')">
-            <img decoding="async" src="../images/thumb/december-greeting-2026.jpg" alt="2026년 12월 성탄 인사 카드" loading="lazy">
-          </button>
-        </div>
-        <div class="letter-body">
-          <p class="letter-text">할렐루야! 어느덧 한 해의 마지막 달, 12월입니다. 한 해 동안 보이지 않는 곳에서도 쉬지 않고 일하시며 모든 계절을 신실하게 이끄신 하나님의 은혜와 성탄의 기쁨, 평강이 동역자 여러분의 가정과 삶의 터전 위에 가득하기를 기도합니다. 11월 한 달도 여러분의 기도 덕분에 사역의 현장에서 믿음의 발걸음을 이어 갈 수 있었습니다. “여호와께서 우리를 위하여 큰 일을 행하셨다”는 고백으로 감사를 올려 드립니다.</p>
-          <div class="letter-actions">
-            <a class="file-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">📄 기도편지 PDF 열기</a>
-            <a class="file-btn" href="../files/prayer-letter-2026-12.pdf" download>PDF 내려받기</a>
-            <button class="file-btn" type="button" onclick="openLightbox('../images/december-greeting-2026.jpg', '2026년 12월 성탄 인사 카드')">인사 카드 크게 보기</button>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="camp-sec-title">12월 기도제목</h3>
-      <div class="prayer-grid">
-        <div class="prayer-box">
-          <h4>순천어깨동무학교 — 우수프로그램과 행정절차를 준비하는 12월</h4>
-          <ul>
-            <li>전남광주통합특별시 교육청 등록기관(학력 미인정)으로 정비되며 유인물·홍보물을 수정하는 과정을 지혜롭게 마치도록</li>
-            <li>11월 25일 교육청 우수프로그램 행정절차 연수를 토대로 2027년 우수프로그램 등록과 신입생·편입생 모집 절차를 잘 감당하도록</li>
-            <li>하나님께서 예비하신 신입생(10명)과 편입생을 귀한 만남 가운데 만나도록</li>
-          </ul>
-        </div>
-        <div class="prayer-box">
-          <h4>믿음의 세대 선교회 — 제16차 겨울 청소년 캠프를 준비하는 12월</h4>
-          <ul>
-            <li>매주 임원모임과 매달 정기모임, 매주 목요일 열린예배를 통해 영혼 구원과 참된 예배자를 세우는 걸음이 계속되도록</li>
-            <li>“RE-STORE 다시, 살아나다” 제16차 겨울 캠프를 위해 임원과 스텝들이 캠프를 알리고 우편물을 정성껏 준비·발송하도록</li>
-            <li>지친 다음세대가 하나님 안에서 다시 일어나 새 힘을 얻는 시간이 되도록</li>
-          </ul>
-        </div>
-        <div class="prayer-box">
-          <h4>순천하늘향기교회 — 가족교회로 다음세대를 섬기는 공동체</h4>
-          <ul>
-            <li>어깨동무학교와 믿음의 세대 선교회를 후원하며 함께 걸어가는 작지만 강한 선교적 공동체로 남도록</li>
-            <li>하나님께서 맡기신 시대적 사명을 끝까지 온전히 감당하도록</li>
-            <li>2026년 교회 사역과 학교 사역, 믿음의 세대 사역을 잘 마무리하고 2027년을 잘 준비하도록</li>
-          </ul>
-        </div>
-        <div class="prayer-box">
-          <h4>함께 기도해 주세요</h4>
-          <ul>
-            <li>순천노회 교육훈련부 부장으로 섬기게 된 사역을 지혜와 명철로 감당하고, 하나님보다 앞서지 않도록</li>
-            <li>함께 동역하는 사역자들(임우현·박흥주·주영강 목사, 양민호 사역자)과 팀웍을 이루어 귀한 사역을 감당하도록</li>
-            <li>가정과 자녀들의 건강과 진로, 사모의 건강과 새 일터, 함께하는 이들의 건강을 위해</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 class="camp-sec-title">이 달의 필독서 · 칼럼</h3>
-      <div class="prayer-box book-detail">
-        <img class="book-detail-cover" src="../images/monthly-book-2026-12.jpg" alt="《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》 표지 — 조재욱 지음 · 두란노" width="440" height="721" loading="lazy" decoding="async">
-        <h4>이 달의 필독서 — 인생을 만나다 (조재욱 · 두란노)</h4>
-        <ul>
-          <li><strong>《인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들》</strong> · 조재욱 지음 · 두란노 (2024.12.11 초판)<br>“많은 사람이 예수님에 대해서 알고 있지만 예수님을 모릅니다.” — 알면서도 정작 모르는 예수님을, 인생의 일곱 가지 순간에 찾아오시는 예수님으로 만나게 합니다.</li>
-          <li><strong>1장 부조리한 인생에서 예수를 만나다</strong> (p.21) — 사마리아 여인 · 요한복음 4:7~26. 시지프의 바위처럼 되풀이되는 삶, 무거운 물동이 같은 인생 한가운데로 찾아오셔서 “생수”를 주시는 예수님</li>
-          <li><strong>2장 무기력한 인생에서 예수를 만나다</strong> (p.55) — 베데스다 연못의 38년 병자 · 요한복음 5:1~20. “네가 낫고 싶으냐?” 잘못된 소망의 자리에서 일어나라고 말씀하시는 예수님</li>
-          <li><strong>3장 텅 빈 인생에서 예수를 만나다</strong> (p.91) — 베드로 · 누가복음 5:1~11. 밤새 수고하고도 아무것도 잡지 못한 손에 “깊은 데로 나가 그물을 내려라” 하시는 예수님</li>
-          <li><strong>4장 고통스러운 인생에서 예수를 만나다</strong> (p.129) — 회당장 야이로와 12년 혈루증 여인 · 마가복음 5:21~43. 고통 가운데로 기꺼이 내려오셔서 “두려워하지 말고 믿기만 하여라” 하시는 예수님</li>
-          <li><strong>5장 불안한 인생에서 예수를 만나다</strong> (p.169) — 니고데모 · 요한복음 3:1~15. “다시 태어나는 것 말고 답이 없다” — 십자가 앞에서 흔들리지 않는 정체성을 주시는 예수님</li>
-          <li><strong>6장 길 잃은 인생에서 예수를 만나다</strong> (p.209) — 광야의 무리 · 마가복음 6:30~44. 목자 없는 양 같은 우리에게 참된 목자로 오셔서 가르치고 먹이시며 “내가 생명의 빵이다” 하시는 예수님</li>
-          <li><strong>7장 분노 가득한 인생에서 예수를 만나다</strong> (p.243) — 바울(사울) · 사도행전 9:1~29. 다마스쿠스에서 자기중심적 신념이 사랑과 섬김의 신념으로 바뀌는 회복</li>
-        </ul>
-      </div>
-      <div class="prayer-box" style="margin-top: 10px;">
-        <h4>12월 칼럼 · 오늘의 명언</h4>
-        <ul>
-          <li><strong>나를 지키기 위한 거리 두기</strong> — 가장 좋은 방어는 그 자리에 있지 않는 것이다. (영화 『베스트 키드』)</li>
-          <li><strong>주사바늘 보다 무서운 것</strong> — 우리가 두려워해야 할 유일한 것은 두려움 그 자체다. (프랭클린 D. 루스벨트)</li>
-          <li><strong>도로 위의 정신, 가정 안의 행복선</strong> — 사랑, 이해, 용서라는 세 가지 빛깔. (칼럼 저브란)</li>
-          <li><strong>3천 명의 아이들을 품은 어머니</strong> — 우리는 이 세상에서 위대한 일을 할 수는 없습니다. 다만 위대한 사랑으로 작은 일들을 할 수 있을 뿐입니다. (마더 테레사)</li>
-        </ul>
-      </div>
-      <p class="letter-meta">기도편지 전문(4쪽)은 <a href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">PDF로 확인</a>하실 수 있습니다. · 2026년 12월 후원 기도 편지</p>
-    </div>
   </section>
 
   <!-- VISIT & REQUEST VIEW -->
@@ -3929,18 +3816,8 @@ const POSTS = {
       + '<p class="rc-verse">할렐루야! 2027년 새해가 밝았습니다. 지난 한 해 보이지 않는 곳에서도 쉬지 않고 일하시며 이 사역의 길을 신실하게 이끄신 하나님께 감사를 올려 드립니다. 새해 첫 달, 여러분의 가정과 삶의 터전 위에 하늘의 위로와 평강이 가득하기를 기도합니다.</p>'
       + '<p><strong>1월 기도제목</strong><br>· 순천어깨동무학교 — 1/16 입학설명회, 2027학년도 신·편입생 모집<br>· 믿음의 세대 — 제16차 겨울 청소년 캠프 RE-STORE(1/28~30) 준비<br>· 순천하늘향기교회 — 신년 교사 세미나(1/8~9), 다음세대를 섬기며 선교를 후원하는 공동체<br>· 함께 — 동역 사역자들과 팀웍, 가정과 건강(당뇨·간), 사모의 부모님 돌봄과 새 일터</p>'
       + '<p><strong>이 달의 필독서</strong> 인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들 (조재욱 · 두란노) · <strong>1월 칼럼</strong> 내 다짐이 무너져도 / 딸의 심장을 만들려던 아버지 / 가장 따뜻한 자리에서 자란 기적 / 보이지 않는 곳에서 약속, 신독</p>'
-      + '<div class="rc-actions"><a class="camp-btn solid" href="../files/prayer-letter-2027-01.pdf" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
+      + '<div class="rc-actions"><a class="camp-btn solid" href="../files/prayer-letter-2027-01.pdf?v=2" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
       + '<button type="button" class="camp-btn solid" onclick="closeModal();openLetterPage(0);">4쪽 이미지로 크게 보기</button>'
-      + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
-      + '</div>'
-  },
-  letter: {
-    title: "12월 동역자 기도편지 · 성탄 인사 (2026년 12월)",
-    html: '<div class="rc-camp">'
-      + '<p class="rc-verse">할렐루야! 어느덧 한 해의 마지막 달, 12월입니다. 한 해 동안 보이지 않는 곳에서도 쉬지 않고 일하시며 모든 계절을 신실하게 이끄신 하나님의 은혜와 성탄의 기쁨, 평강이 동역자 여러분의 가정과 삶의 터전 위에 가득하기를 기도합니다.</p>'
-      + '<p><strong>12월 기도제목</strong><br>· 순천어깨동무학교 — 교육청 등록기관 정비, 2027년 우수프로그램 등록과 신입생 모집<br>· 믿음의 세대 — 제16차 겨울 청소년 캠프 RE-STORE 준비와 임원·스텝들의 홍보 사역<br>· 순천하늘향기교회 — 가족교회로 다음세대를 섬기며 선교를 후원하는 공동체<br>· 함께 — 순천노회 교육훈련부 사역, 동역 사역자들과 가정</p>'
-      + '<p><strong>이 달의 필독서</strong> 인생을 만나다 — 예수님이 찾아오시는 일곱 가지 순간들 (조재욱 · 두란노) · <strong>칼럼</strong> 나를 지키기 위한 거리 두기 / 주사바늘 보다 무서운 것 / 도로 위의 정신, 가정 안의 행복선 / 3천 명의 아이들을 품은 어머니</p>'
-      + '<div class="rc-actions"><a class="camp-btn solid" href="../files/prayer-letter-2026-12.pdf" target="_blank" rel="noopener">기도편지 PDF 열기</a>'
       + '<button type="button" class="camp-btn solid" onclick="closeModal();goLetter();">기도제목 · 칼럼 자세히 보기</button></div>'
       + '</div>'
   },
@@ -4047,7 +3924,7 @@ function goCampVideo() {
 function goLetter() {
   closeModal();
   goTab('bulletin');
-  const el = document.getElementById('prayer-letter-2027-01') || document.getElementById('prayer-letter');
+  const el = document.getElementById('prayer-letter-2027-01');
   if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 }
 
@@ -4472,10 +4349,10 @@ function closeLightbox() {
 
 /* 2027년 1월 동역자 기도편지 · 4쪽 이미지 넘겨 보기 */
 var LETTER_PAGES = [
-  { src: '../images/prayer-letter-2027-01-p1.jpg', cap: '2027년 1월 동역자 기도편지 · 1쪽 — 새해 인사와 사역 소식' },
-  { src: '../images/prayer-letter-2027-01-p2.jpg', cap: '2027년 1월 동역자 기도편지 · 2쪽 — 기도제목과 1월 일정' },
-  { src: '../images/prayer-letter-2027-01-p3.jpg', cap: '2027년 1월 동역자 기도편지 · 3쪽 — 내 다짐이 무너져도 / 딸의 심장을 만들려던 아버지' },
-  { src: '../images/prayer-letter-2027-01-p4.jpg', cap: '2027년 1월 동역자 기도편지 · 4쪽 — 가장 따뜻한 자리에서 자란 기적 / 보이지 않는 곳에서 약속, 신독' }
+  { src: '../images/prayer-letter-2027-01-p1.jpg?v=2', cap: '2027년 1월 동역자 기도편지 · 1쪽 — 새해 인사와 사역 소식' },
+  { src: '../images/prayer-letter-2027-01-p2.jpg?v=2', cap: '2027년 1월 동역자 기도편지 · 2쪽 — 기도제목과 1월 일정' },
+  { src: '../images/prayer-letter-2027-01-p3.jpg?v=2', cap: '2027년 1월 동역자 기도편지 · 3쪽 — 내 다짐이 무너져도 / 딸의 심장을 만들려던 아버지' },
+  { src: '../images/prayer-letter-2027-01-p4.jpg?v=2', cap: '2027년 1월 동역자 기도편지 · 4쪽 — 가장 따뜻한 자리에서 자란 기적 / 보이지 않는 곳에서 약속, 신독' }
 ];
 var LP = { idx: 0 };
 function openLetterPage(i) {

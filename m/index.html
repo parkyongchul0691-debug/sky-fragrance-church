@@ -368,6 +368,65 @@ var SF_DEFAULT_VIEW = 'mobile';
     .hero-desc { font-size: 12px; }
   }
 
+  /* ===== 2027년 새해 인사 카드 (2026-12-31 · v6) =====
+     히어로 카드 바로 아래 홈 첫 카드. 왼쪽: 세로형 새해 인사 포스터(2:3 원본 비율 그대로),
+     오른쪽: 2027 새해 인사 문구·말씀·버튼. 좁은 화면·모바일은 위(이미지)/아래(글)로 쌓인다.
+     히어로 카드(.hero-card)와 캐러셀은 건드리지 않는다. */
+  .ny-greet {
+    display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    align-items: center; gap: 26px;
+    margin: 0 0 12px; padding: 18px 26px 18px 18px;
+    background: linear-gradient(135deg, #fffdf9 0%, #fff7ef 58%, #fcefe4 100%);
+    border: 1px solid #efd9c2; border-radius: var(--radius);
+    box-shadow: var(--shadow); color: #2c2118;
+  }
+  .ny-greet-media {
+    display: block; width: 100%; max-width: 280px; margin: 0 auto; padding: 0;
+    border: 0; background: none; cursor: zoom-in; line-height: 0;
+  }
+  .ny-greet-media img {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    border: 1px solid #efd9c2; box-shadow: 0 10px 26px rgba(130, 88, 46, 0.18);
+  }
+  .ny-greet-body { min-width: 0; }
+  .ny-greet-kicker {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: #fbe8d3; color: #a8622b;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .ny-greet-title {
+    margin: 9px 0 8px; font-family: Hahmlet, Pretendard, serif;
+    font-size: clamp(19px, 2.1vw, 25px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3;
+    color: #2c2118; word-break: keep-all;
+  }
+  .ny-greet-title .ny-greet-who { font-size: 0.62em; font-weight: 700; color: #7c5a3a; }
+  .ny-greet-text {
+    margin: 0 0 11px; font-size: 13.5px; line-height: 1.75; color: #4b3d31; word-break: keep-all;
+  }
+  .ny-greet-verse {
+    margin: 0; padding-left: 11px; border-left: 3px solid #d59a52;
+    font-family: Hahmlet, Pretendard, serif; font-size: 14.5px; font-weight: 700; line-height: 1.55;
+    color: #8a4f1e; word-break: keep-all;
+  }
+  .ny-greet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ny-greet .file-btn { padding: 9px 14px; font-size: 12.5px; }
+  .ny-greet .ny-btn-main { background: #b0722f; border-color: #b0722f; color: #fff; }
+  .ny-greet .ny-btn-main:hover { background: #8f5a22; border-color: #8f5a22; color: #fff; }
+  .ny-greet .ny-btn-save { background: #fff; border-color: #e6ccae; color: #8a4f1e; }
+  .ny-greet .ny-btn-save:hover { border-color: #b0722f; color: #8a4f1e; }
+  @media (max-width: 760px) {
+    .ny-greet { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 14px; }
+    .ny-greet-media { max-width: 330px; }
+    .ny-greet-title { font-size: 18px; }
+    .ny-greet-text { font-size: 12.5px; }
+    .ny-greet-verse { font-size: 13.5px; }
+  }
+  html[data-view="mobile"] .ny-greet { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 12px 14px; }
+  html[data-view="mobile"] .ny-greet-media { max-width: 330px; }
+  html[data-view="mobile"] .ny-greet-title { font-size: 18px; }
+  html[data-view="mobile"] .ny-greet-text { font-size: 12.5px; }
+  html[data-view="mobile"] .ny-greet-verse { font-size: 13.5px; }
+
   /* Main Container */
   .container {
     max-width: 1120px; margin: 0 auto;
@@ -2240,6 +2299,23 @@ var SF_DEFAULT_VIEW = 'mobile';
 <main class="container">
   <!-- HOME VIEW -->
   <section id="view-home" class="view-section active">
+    <!-- 2027년 새해 인사 카드 (2026-12-31 · v6) -->
+    <article class="ny-greet" id="newyear-greeting" aria-label="2027년 새해 인사">
+      <button class="ny-greet-media" type="button" onclick="openLightbox('../images/newyear-greeting-2027.jpg', '2027년 새해 인사 · 다음세대 선교사 박용철 목사')" aria-label="2027년 새해 인사 카드 크게 보기">
+        <img src="../images/newyear-greeting-2027-540.jpg?v=20261231" srcset="../images/newyear-greeting-2027-540.jpg?v=20261231 540w, ../images/newyear-greeting-2027.jpg?v=20261231 1080w" sizes="(max-width: 760px) 330px, 280px" width="1080" height="1600" alt="2027년 새해 인사 — Happy New Year 2027 · “보라 내가 새 일을 행하리니 이제 나타낼 것이라” (사 43:19) · 다음세대 선교사 박용철 목사" fetchpriority="high" decoding="async">
+      </button>
+      <div class="ny-greet-body">
+        <span class="ny-greet-kicker">새해 인사 · HAPPY NEW YEAR 2027</span>
+        <h2 class="ny-greet-title">2027년 새해 인사 <span class="ny-greet-who">· 다음세대 선교사 박용철 목사</span></h2>
+        <p class="ny-greet-text">다사다난했던 2026년 한 해를 돌아보며 함께 기도하고 동역해 주신 모든 분들께 진심으로 감사를 드립니다. 2027년 새해에는 주님의 평안과 기쁨이 가정과 일터마다 넘쳐나길 기도합니다.</p>
+        <p class="ny-greet-verse">— “보라 내가 새 일을 행하리니 이제 나타낼 것이라” (사 43:19)</p>
+        <div class="ny-greet-actions">
+          <button class="file-btn ny-btn-main" type="button" onclick="openLightbox('../images/newyear-greeting-2027.jpg', '2027년 새해 인사 · 다음세대 선교사 박용철 목사')">🖼 새해 인사 카드 크게 보기</button>
+          <a class="file-btn ny-btn-save" href="../images/newyear-greeting-2027.jpg" download="2027-새해인사-박용철목사.jpg">⬇ 인사 카드 저장</a>
+        </div>
+      </div>
+    </article>
+
     <!-- 홈 스포트라이트 반반: 2027 겨울캠프 · 다음세대 후원 요청서 -->
     <!-- 한눈에 보는 교회 · 빠른 길잡이 (2026-12-11) -->
     <section class="quick-guide" aria-label="한눈에 보는 순천하늘향기교회 · 빠른 길잡이">

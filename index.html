@@ -882,6 +882,14 @@ var SF_DEFAULT_VIEW = 'auto';
   html[data-view="mobile"] .odm-banner-sub { font-size: 11.5px; }
   html[data-view="mobile"] .odm-banner .school-btn { padding: 7px 11px; font-size: 11.5px; }
 
+  /* ===== 믿음의 세대 선교회 새 캘리그라피 배너 (2026-12-31) ===== */
+  .faith-banner .odm-banner-art img { max-width: 420px; }
+  .school-cover.faith-cover img { max-width: 660px; }
+  @media (max-width: 640px) {
+    .school-cover.faith-cover img { width: 92%; }
+  }
+  html[data-view="mobile"] .school-cover.faith-cover img { width: 92%; }
+
   /* 다음세대 탭 school-card 상단 커버 */
   .school-cover { display: block; background: #fff; border-bottom: 1px solid var(--line); }
   .school-cover img { display: block; width: 100%; max-width: 660px; height: auto; margin: 0 auto; }
@@ -2409,6 +2417,23 @@ var SF_DEFAULT_VIEW = 'auto';
       </div>
     </article>
 
+    <!-- 믿음의 세대 선교회 새 캘리그라피 배너 (2026-12-31) -->
+    <article class="odm-banner faith-banner" id="faith-banner" aria-label="믿음의 세대 선교회">
+      <a class="odm-banner-art" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">
+        <img src="images/banner-faith-generation-20261231.jpg?v=20261231" srcset="images/banner-faith-generation-20261231-m.jpg?v=20261231 960w, images/banner-faith-generation-20261231.jpg?v=20261231 1600w" sizes="(max-width: 760px) 384px, 420px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="604" loading="lazy" decoding="async">
+      </a>
+      <div class="odm-banner-body">
+        <span class="odm-banner-kicker">청소년 사역 · 지정기부금 단체</span>
+        <h2 class="odm-banner-title">믿음의 세대 선교회</h2>
+        <p class="odm-banner-sub">영혼구원과 다음세대와 참된예배자를 세우는 공동체 — 2027 믿음의 세대 제16차 청소년 겨울 캠프 RE-STORE · 2027. 1. 28(목)~30(토) · 순천시 청소년 수련원</p>
+        <div class="odm-banner-actions">
+          <a class="school-btn" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer">믿음의 세대 홈페이지 <span aria-hidden="true">↗</span></a>
+          <button class="school-btn ghost" type="button" onclick="goCamp()">2027 겨울캠프 안내</button>
+          <a class="school-btn donate" href="https://schfch.kr/support/"><span aria-hidden="true">💝</span> 후원 신청</a>
+        </div>
+      </div>
+    </article>
+
     <div class="bento-grid">
       <!-- 1. 생명의 말씀들 -->
       <article class="card">
@@ -3014,6 +3039,9 @@ var SF_DEFAULT_VIEW = 'auto';
   <section id="view-nextgen" class="view-section">
     <!-- 2027 겨울캠프 상세 -->
     <article class="page-card camp-panel" id="camp-2027">
+      <a class="school-cover faith-cover" href="https://gofaith.co.kr" target="_blank" rel="noopener noreferrer" aria-label="믿음의 세대 선교회 홈페이지">
+        <img src="images/banner-faith-generation-20261231.jpg?v=20261231" srcset="images/banner-faith-generation-20261231-m.jpg?v=20261231 960w, images/banner-faith-generation-20261231.jpg?v=20261231 1600w" sizes="(max-width: 760px) 92vw, 660px" alt="믿음의 세대 선교회 — 영혼구원과 다음세대와 참된예배자를 세우는 공동체 (흰 십자가와 붓글씨 캘리그라피)" width="1600" height="604" loading="lazy" decoding="async">
+      </a>
       <div class="camp-banner">
         <div class="camp-banner-txt">
           <div class="camp-brand"><img src="images/logo-faith-mark.png" alt="믿음의 세대 로고" width="52" height="50" loading="lazy" decoding="async"></div>
